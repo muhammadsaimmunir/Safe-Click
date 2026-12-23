@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeClick — Fullscreen Interruption Overlay</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-dim": "#d8dadc",
+            "on-tertiary-fixed-variant": "#005047",
+            "on-tertiary-container": "#84ffeb",
+            "on-primary-fixed-variant": "#00504a",
+            "surface-container-highest": "#e0e3e5",
+            "secondary": "#565e71",
+            "tertiary-container": "#00776a",
+            "primary": "#005c55",
+            "outline-variant": "#bdc9c6",
+            "on-surface-variant": "#3e4947",
+            "on-tertiary-fixed": "#00201c",
+            "surface-variant": "#e0e3e5",
+            "inverse-primary": "#80d5cb",
+            "on-secondary-fixed": "#141b2c",
+            "on-surface": "#191c1e",
+            "primary-container": "#0f766e",
+            "background": "#f7f9fb",
+            "error-container": "#ffdad6",
+            "on-background": "#191c1e",
+            "surface-container": "#eceef0",
+            "secondary-fixed": "#dbe2f9",
+            "tertiary-fixed-dim": "#3cddc7",
+            "outline": "#6e7977",
+            "on-error-container": "#93000a",
+            "surface-container-lowest": "#ffffff",
+            "surface": "#f7f9fb",
+            "on-error": "#ffffff",
+            "on-primary-container": "#a3faef",
+            "inverse-on-surface": "#eff1f3",
+            "error": "#ba1a1a",
+            "on-primary-fixed": "#00201d",
+            "tertiary": "#005c52",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#5c6477",
+            "surface-tint": "#006a63",
+            "on-tertiary": "#ffffff",
+            "primary-fixed-dim": "#80d5cb",
+            "surface-container-high": "#e6e8ea",
+            "on-secondary-fixed-variant": "#3f4759",
+            "surface-container-low": "#f2f4f6",
+            "secondary-container": "#dbe2f9",
+            "tertiary-fixed": "#62fae3",
+            "secondary-fixed-dim": "#bfc6dc",
+            "primary-fixed": "#9cf2e8",
+            "inverse-surface": "#2d3133",
+            "on-primary": "#ffffff",
+            "surface-bright": "#f7f9fb"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Inter"
+            ],
+            "display": [
+              "Inter"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen overflow-hidden select-none">
+<div aria-hidden="true" class="relative min-h-screen flex flex-col pointer-events-none">
+<header class="docked full-width top-0 h-14 bg-inverse-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline flex justify-between items-center w-full px-6 shrink-0">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2.5">
+<svg class="w-5 h-5 text-inverse-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+<path d="m9 12 2 2 4-4"></path>
+</svg>
+<span class="text-base font-bold text-inverse-on-surface dark:text-inverse-on-surface tracking-tight">SafeClick</span>
+</div>
+<span class="h-4 w-px bg-outline/40"></span>
+<span class="font-body text-sm font-medium text-surface-variant">CS-204 Midterm Examination</span>
+</div>
+<div class="flex items-center gap-5">
+<div class="flex items-center gap-2 px-3 py-1 rounded-lg bg-on-secondary-fixed/60 border border-outline/30">
+<i class="w-4 h-4 text-inverse-primary" data-lucide="clock" stroke-width="1.75"></i>
+<span class="font-body text-sm font-medium tabular-nums text-inverse-on-surface">00:42:18</span>
+</div>
+<button class="px-3.5 py-1.5 rounded-lg bg-primary-container text-on-primary font-body text-sm font-medium" type="button">
+          Submit Exam
+        </button>
+</div>
+</header>
+<main class="flex-1 max-w-[1440px] w-full mx-auto px-8 py-8 grid grid-cols-12 gap-8">
+<section class="col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-8 space-y-6">
+<div class="flex items-center justify-between border-b border-outline-variant/60 pb-4">
+<span class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Question 14 of 30</span>
+<span class="text-xs font-medium text-on-surface-variant tabular-nums">4 Points</span>
+</div>
+<div class="space-y-3">
+<div class="h-4 bg-surface-container-high rounded w-11/12"></div>
+<div class="h-4 bg-surface-container-high rounded w-4/5"></div>
+<div class="h-4 bg-surface-container-high rounded w-2/3"></div>
+</div>
+<div class="space-y-3 pt-4">
+<div class="h-12 bg-surface-container-low border border-outline-variant/60 rounded-lg"></div>
+<div class="h-12 bg-surface-container-low border border-outline-variant/60 rounded-lg"></div>
+<div class="h-12 bg-surface-container-low border border-outline-variant/60 rounded-lg"></div>
+<div class="h-12 bg-surface-container-low border border-outline-variant/60 rounded-lg"></div>
+</div>
+</section>
+<aside class="col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 space-y-5">
+<div class="flex items-center justify-between">
+<span class="text-sm font-semibold text-on-surface">Question Navigator</span>
+<span class="text-xs font-medium text-on-surface-variant tabular-nums">13 / 30 Answered</span>
+</div>
+<div class="grid grid-cols-5 gap-2.5">
+<div class="h-9 rounded-lg bg-primary-container/20 border border-primary-container/40"></div>
+<div class="h-9 rounded-lg bg-primary-container/20 border border-primary-container/40"></div>
+<div class="h-9 rounded-lg bg-primary-container/20 border border-primary-container/40"></div>
+<div class="h-9 rounded-lg bg-surface-container-low border border-outline-variant/60"></div>
+<div class="h-9 rounded-lg bg-primary-container/20 border border-primary-container/40"></div>
+<div class="h-9 rounded-lg bg-surface-container-low border border-outline-variant/60"></div>
+<div class="h-9 rounded-lg bg-surface-container-low border border-outline-variant/60"></div>
+<div class="h-9 rounded-lg bg-surface-container-low border border-outline-variant/60"></div>
+<div class="h-9 rounded-lg bg-surface-container-low border border-outline-variant/60"></div>
+<div class="h-9 rounded-lg bg-surface-container-low border border-outline-variant/60"></div>
+</div>
+</aside>
+</main>
+</div>
+<div aria-labelledby="interruption-heading" aria-modal="true" class="fixed inset-0 z-50 bg-on-secondary-fixed/95 backdrop-blur-md flex items-center justify-center p-6" role="dialog">
+<div class="w-full max-w-[480px] bg-surface-container-lowest border border-outline-variant rounded-xl p-8 flex flex-col items-center text-center shadow-2xl">
+<div class="w-12 h-12 rounded-full bg-error-container text-on-error-container flex items-center justify-center mb-5">
+<i class="w-6 h-6" data-lucide="shield-alert" stroke-width="1.75"></i>
+</div>
+<h1 class="text-xl font-semibold text-on-surface tracking-tight mb-2.5" id="interruption-heading">
+        Fullscreen Mode Exited
+      </h1>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-6">
+        You exited fullscreen mode during an active Secure Exam session. This event has been recorded for your instructor to review. Please wait for the countdown before resuming.
+      </p>
+<div class="w-full bg-surface-container-low border border-outline-variant rounded-xl py-5 px-4 mb-5 flex flex-col items-center justify-center">
+<div class="text-4xl font-bold text-on-surface tabular-nums tracking-tight mb-1.5" id="countdown-display">
+          00:08
+        </div>
+<p class="text-xs font-medium text-on-surface-variant tabular-nums" id="countdown-subtext">
+          8 seconds remaining before resume unlocks
+        </p>
+</div>
+<div class="w-full bg-surface border border-outline-variant rounded-lg p-3.5 mb-6 flex items-start gap-3 text-left">
+<i class="w-4 h-4 text-primary-container shrink-0 mt-0.5" data-lucide="info" stroke-width="1.75"></i>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+          Note: Your authoritative exam timer continues running during this interruption per institutional policy. Saved answers remain preserved.
+        </p>
+</div>
+<button class="w-full py-2.5 px-4 rounded-lg bg-surface-container-high text-on-surface-variant/60 border border-outline-variant font-medium text-sm cursor-not-allowed transition-colors duration-150 flex items-center justify-center gap-2" disabled="" id="resume-btn" type="button">
+<i class="w-4 h-4" data-lucide="maximize-2" stroke-width="1.75"></i>
+<span id="resume-btn-label">Return to Fullscreen (Wait 8s)</span>
+</button>
+<p class="mt-4 text-xs text-on-surface-variant leading-relaxed">
+        Once 0s is reached, <span class="font-semibold text-primary-container">Return to Fullscreen</span> activates — requires your click; automatic fullscreen restoration is not used.
+      </p>
+</div>
+</div>
+<script>
+    lucide.createIcons();
+
+    let remaining = 8;
+    const display = document.getElementById('countdown-display');
+    const subtext = document.getElementById('countdown-subtext');
+    const btn = document.getElementById('resume-btn');
+    const btnLabel = document.getElementById('resume-btn-label');
+
+    const timer = setInterval(() => {
+      remaining -= 1;
+      if (remaining > 0) {
+        display.textContent = `00:0${remaining}`;
+        subtext.textContent = `${remaining} second${remaining === 1 ? '' : 's'} remaining before resume unlocks`;
+        btnLabel.textContent = `Return to Fullscreen (Wait ${remaining}s)`;
+      } else {
+        clearInterval(timer);
+        display.textContent = '00:00';
+        subtext.textContent = 'Resume unlocked — click below to re-enter fullscreen';
+        btn.disabled = false;
+        btn.className = 'w-full py-2.5 px-4 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-medium text-sm cursor-pointer transition-colors duration-150 flex items-center justify-center gap-2';
+        btnLabel.textContent = 'Return to Fullscreen';
+      }
+    }, 1000);
+  </script>
+</body></html>

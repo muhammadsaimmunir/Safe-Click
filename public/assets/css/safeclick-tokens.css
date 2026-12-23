@@ -1,0 +1,134 @@
+/* ==========================================================================
+   SafeClick Design Tokens & Bootstrap 5 Override Baseline
+   ========================================================================== */
+
+:root {
+  /* Brand Palette */
+  --sc-primary: #0F766E;
+  --sc-primary-hover: #115E59;
+  --sc-primary-active: #134E4A;
+  --sc-primary-subtle: #F0FDFA;
+  --sc-primary-subtle-border: #99F6E4;
+
+  --sc-navy: #101828;
+  --sc-navy-soft: #1E293B;
+  --sc-accent: #2DD4BF;
+  --sc-accent-muted: #5EEAD4;
+
+  /* Surfaces & Neutrals */
+  --sc-bg: #F8FAFC;
+  --sc-surface: #FFFFFF;
+  --sc-surface-muted: #F1F5F9;
+  --sc-border: #E2E8F0;
+  --sc-border-strong: #CBD5E1;
+
+  --sc-text: #101828;
+  --sc-text-secondary: #64748B;
+  --sc-text-muted: #94A3B8;
+  --sc-text-inverse: #F8FAFC;
+
+  /* Semantic Status */
+  --sc-success-text: #065F46;
+  --sc-success-bg: #ECFDF5;
+  --sc-success-border: #A7F3D0;
+
+  --sc-warning-text: #92400E;
+  --sc-warning-bg: #FFFBEB;
+  --sc-warning-border: #FDE68A;
+
+  --sc-danger-text: #991B1B;
+  --sc-danger-bg: #FEF2F2;
+  --sc-danger-border: #FECACA;
+
+  --sc-info-text: #1E40AF;
+  --sc-info-bg: #EFF6FF;
+  --sc-info-border: #BFDBFE;
+
+  /* Typography */
+  --sc-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --sc-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* 4/8px Spacing Scale */
+  --sc-space-1: 4px;
+  --sc-space-2: 8px;
+  --sc-space-3: 12px;
+  --sc-space-4: 16px;
+  --sc-space-5: 20px;
+  --sc-space-6: 24px;
+  --sc-space-8: 32px;
+  --sc-space-10: 40px;
+  --sc-space-12: 48px;
+
+  /* Border Radius (8-12px) */
+  --sc-radius-control: 8px;
+  --sc-radius-card: 10px;
+  --sc-radius-dialog: 12px;
+  --sc-radius-pill: 9999px;
+
+  /* Minimal Shadows & Focus */
+  --sc-shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --sc-shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.04);
+  --sc-shadow-dialog: 0 12px 28px -4px rgba(16, 24, 40, 0.12), 0 4px 8px -2px rgba(16, 24, 40, 0.06);
+  --sc-focus-ring: 0 0 0 3px rgba(15, 118, 110, 0.22);
+
+  /* Layout Dimensions */
+  --sc-sidebar-width: 240px;
+  --sc-topbar-height: 60px;
+
+  /* Bootstrap 5 Variable Overrides */
+  --bs-primary: #0F766E;
+  --bs-primary-rgb: 15, 118, 110;
+  --bs-body-bg: #F8FAFC;
+  --bs-body-color: #101828;
+  --bs-body-font-family: var(--sc-font-sans);
+  --bs-body-font-size: 0.875rem;
+  --bs-border-color: #E2E8F0;
+  --bs-border-radius: 8px;
+  --bs-border-radius-lg: 10px;
+  --bs-border-radius-xl: 12px;
+}
+
+/* Global Base & Keyboard Focus */
+body {
+  background-color: var(--sc-bg);
+  color: var(--sc-text);
+  font-family: var(--sc-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sc-primary);
+  outline-offset: 2px;
+  box-shadow: var(--sc-focus-ring);
+}
+
+.sc-tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Card & Surface Primitives */
+.sc-card {
+  background-color: var(--sc-surface);
+  border: 1px solid var(--sc-border);
+  border-radius: var(--sc-radius-card);
+  box-shadow: var(--sc-shadow-xs);
+}
+
+/* Skeleton Loader */
+.sc-skeleton {
+  background: linear-gradient(90deg, #F1F5F9 25%, #E2E8F0 50%, #F1F5F9 75%);
+  background-size: 200% 100%;
+  animation: sc-shimmer 1.4s ease-in-out infinite;
+  border-radius: 6px;
+}
+
+@keyframes sc-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-skeleton {
+    animation: none;
+  }
+}

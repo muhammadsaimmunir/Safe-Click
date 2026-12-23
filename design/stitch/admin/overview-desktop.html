@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeClick — Administrator Portal</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-low": "#f2f4f6",
+            "on-primary-fixed-variant": "#00504a",
+            "on-tertiary": "#ffffff",
+            "on-surface": "#191c1e",
+            "surface-container-highest": "#e0e3e5",
+            "error-container": "#ffdad6",
+            "background": "#f7f9fb",
+            "on-primary-fixed": "#00201d",
+            "outline-variant": "#bdc9c6",
+            "primary-fixed-dim": "#80d5cb",
+            "surface-tint": "#006a63",
+            "secondary": "#565e71",
+            "surface-container-high": "#e6e8ea",
+            "on-primary-container": "#a3faef",
+            "on-surface-variant": "#3e4947",
+            "on-secondary-container": "#5c6477",
+            "tertiary": "#005c52",
+            "inverse-surface": "#2d3133",
+            "surface-dim": "#d8dadc",
+            "surface-variant": "#e0e3e5",
+            "on-tertiary-fixed": "#00201c",
+            "inverse-primary": "#80d5cb",
+            "on-error": "#ffffff",
+            "surface-container": "#eceef0",
+            "tertiary-fixed-dim": "#3cddc7",
+            "on-background": "#191c1e",
+            "secondary-fixed-dim": "#bfc6dc",
+            "primary-container": "#0f766e",
+            "primary-fixed": "#9cf2e8",
+            "secondary-container": "#dbe2f9",
+            "tertiary-fixed": "#62fae3",
+            "inverse-on-surface": "#eff1f3",
+            "on-secondary-fixed": "#141b2c",
+            "on-tertiary-fixed-variant": "#005047",
+            "tertiary-container": "#00776a",
+            "outline": "#6e7977",
+            "on-secondary-fixed-variant": "#3f4759",
+            "on-tertiary-container": "#84ffeb",
+            "secondary-fixed": "#dbe2f9",
+            "primary": "#005c55",
+            "on-secondary": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-container-lowest": "#ffffff",
+            "on-primary": "#ffffff",
+            "error": "#ba1a1a",
+            "surface": "#f7f9fb",
+            "surface-bright": "#f7f9fb"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": ["Inter"],
+            "display": ["Inter"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .sidebar-collapsed {
+      width: 72px !important;
+    }
+    .sidebar-collapsed .nav-label,
+    .sidebar-collapsed .brand-wordmark {
+      display: none;
+    }
+    .sidebar-collapsed .nav-item {
+      justify-content: center;
+      padding-left: 0;
+      padding-right: 0;
+    }
+    .sidebar-collapsed .sidebar-header {
+      justify-content: center;
+      padding-left: 0;
+      padding-right: 0;
+    }
+    .sidebar-collapsed .collapse-btn {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="min-h-screen flex">
+<aside class="w-[240px] shrink-0 bg-surface-container-lowest border-r border-outline-variant/60 flex flex-col transition-all duration-200" id="sidebar">
+<div class="sidebar-header h-[60px] px-4 flex items-center justify-between border-b border-outline-variant/60">
+<a class="flex items-center gap-2.5 group" href="#" onclick="toggleSidebarIfCollapsed(event)">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
+<svg class="w-4 h-4 text-on-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+<polygon fill="currentColor" points="10 9 15 12 10 15 10 9" stroke="none"></polygon>
+</svg>
+</div>
+<span class="brand-wordmark text-base font-bold tracking-tight text-on-surface">SafeClick</span>
+</a>
+<button class="collapse-btn p-1.5 rounded-lg text-secondary hover:text-on-surface hover:bg-surface-container-low transition-colors" id="collapseToggle" title="Collapse sidebar" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<rect height="18" rx="2" width="18" x="3" y="3"></rect>
+<path d="M9 3v18"></path>
+<path d="m16 15-3-3 3-3"></path>
+</svg>
+</button>
+</div>
+<nav aria-label="Primary Navigation" class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+<a class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium bg-primary-fixed/30 text-primary-container transition-colors" href="#">
+<svg class="w-[18px] h-[18px] shrink-0 text-primary-container" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<rect height="9" rx="1" width="7" x="3" y="3"></rect>
+<rect height="5" rx="1" width="7" x="14" y="3"></rect>
+<rect height="9" rx="1" width="7" x="14" y="12"></rect>
+<rect height="5" rx="1" width="7" x="3" y="16"></rect>
+</svg>
+<span class="nav-label truncate">Overview</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" href="#">
+<svg class="w-[18px] h-[18px] shrink-0 text-secondary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+<circle cx="9" cy="7" r="4"></circle>
+<path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+<path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+</svg>
+<span class="nav-label truncate">Users</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" href="#">
+<svg class="w-[18px] h-[18px] shrink-0 text-secondary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+<path d="m9 12 2 2 4-4"></path>
+</svg>
+<span class="nav-label truncate">Roles &amp; Permissions</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" href="#">
+<svg class="w-[18px] h-[18px] shrink-0 text-secondary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+</svg>
+<span class="nav-label truncate">Subjects</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" href="#">
+<svg class="w-[18px] h-[18px] shrink-0 text-secondary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+<path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+</svg>
+<span class="nav-label truncate">Domains &amp; Topics</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" href="#">
+<svg class="w-[18px] h-[18px] shrink-0 text-secondary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+<circle cx="9" cy="7" r="4"></circle>
+<path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+<path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+</svg>
+<span class="nav-label truncate">Classes &amp; Groups</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" href="#">
+<svg class="w-[18px] h-[18px] shrink-0 text-secondary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+<polyline points="14 2 14 8 20 8"></polyline>
+<line x1="16" x2="8" y1="13" y2="13"></line>
+<line x1="16" x2="8" y1="17" y2="17"></line>
+<line x1="10" x2="8" y1="9" y2="9"></line>
+</svg>
+<span class="nav-label truncate">Examinations</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" href="#">
+<svg class="w-[18px] h-[18px] shrink-0 text-secondary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<line x1="18" x2="18" y1="20" y2="10"></line>
+<line x1="12" x2="12" y1="20" y2="4"></line>
+<line x1="6" x2="6" y1="20" y2="14"></line>
+</svg>
+<span class="nav-label truncate">Reports</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" href="#">
+<svg class="w-[18px] h-[18px] shrink-0 text-secondary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M12 20h9"></path>
+<path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+</svg>
+<span class="nav-label truncate">Audit Logs</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" href="#">
+<svg class="w-[18px] h-[18px] shrink-0 text-secondary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+<circle cx="12" cy="12" r="3"></circle>
+</svg>
+<span class="nav-label truncate">System Settings</span>
+</a>
+</nav>
+</aside>
+<div class="flex-1 flex flex-col min-w-0">
+<header class="h-[60px] bg-surface-container-lowest border-b border-outline-variant/60 px-6 flex items-center justify-between gap-4 shrink-0">
+<div class="flex items-center gap-2 text-sm">
+<span class="text-secondary font-medium">Admin</span>
+<span class="text-outline">/</span>
+<span class="text-on-surface font-semibold">Overview</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative w-72 hidden sm:block">
+<svg class="w-4 h-4 text-secondary absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<circle cx="11" cy="11" r="8"></circle>
+<path d="m21 21-4.3-4.3"></path>
+</svg>
+<input class="w-full h-9 pl-9 pr-12 text-sm bg-background border border-outline-variant/70 rounded-lg text-on-surface placeholder:text-secondary focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="globalSearch" placeholder="Search users, exams, or logs..." type="text"/>
+<kbd class="absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[11px] font-medium text-secondary bg-surface-container-lowest border border-outline-variant/70 rounded">⌘K</kbd>
+</div>
+<button class="flex items-center gap-2.5 pl-2 pr-2.5 py-1.5 rounded-lg hover:bg-surface-container-low transition-colors" type="button">
+<div class="w-7 h-7 rounded-full bg-primary-container text-on-primary text-xs font-semibold flex items-center justify-center shrink-0">
+              TM
+            </div>
+<span class="text-sm font-medium text-on-surface whitespace-nowrap">Dr. Tariq Mahmood <span class="text-secondary font-normal">• Admin</span></span>
+<svg class="w-3.5 h-3.5 text-secondary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="m6 9 6 6 6-6"></path>
+</svg>
+</button>
+</div>
+</header>
+<main class="flex-1 p-6 space-y-6 max-w-[1440px] w-full mx-auto">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-4 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-secondary">Total Users</span>
+<svg class="w-4 h-4 text-secondary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+<circle cx="9" cy="7" r="4"></circle>
+<path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+<path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+</svg>
+</div>
+<div class="mt-3 flex items-baseline justify-between">
+<span class="text-2xl font-semibold tracking-tight text-on-surface tabular-nums">1,248</span>
+<span class="text-xs font-medium text-primary-container">+4.2%</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-4 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-secondary">Active Examinations</span>
+<svg class="w-4 h-4 text-secondary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+<polyline points="14 2 14 8 20 8"></polyline>
+</svg>
+</div>
+<div class="mt-3 flex items-baseline justify-between">
+<span class="text-2xl font-semibold tracking-tight text-on-surface tabular-nums">14</span>
+<span class="text-xs font-medium text-primary-container">Live now</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-4 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-secondary">Submitted Attempts</span>
+<svg class="w-4 h-4 text-secondary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+<polyline points="22 4 12 14.01 9 11.01"></polyline>
+</svg>
+</div>
+<div class="mt-3 flex items-baseline justify-between">
+<span class="text-2xl font-semibold tracking-tight text-on-surface tabular-nums">3,492</span>
+<span class="text-xs font-medium text-primary-container">+12.8%</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-4 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-secondary">Pending Written Reviews</span>
+<svg class="w-4 h-4 text-secondary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+</div>
+<div class="mt-3 flex items-baseline justify-between">
+<span class="text-2xl font-semibold tracking-tight text-on-surface tabular-nums">28</span>
+<span class="text-xs font-medium text-secondary">Due today</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+<div class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-5 flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="text-sm font-semibold text-on-surface">Attempts Over Last 14 Days</h2>
+<p class="text-xs text-secondary mt-0.5">Daily completed examination submissions</p>
+</div>
+<div class="flex items-center gap-4 text-xs text-secondary">
+<span class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container inline-block"></span>
+                  Submitted
+                </span>
+<span class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-tertiary-fixed-dim inline-block"></span>
+                  Auto-Graded
+                </span>
+</div>
+</div>
+<div class="relative h-64 w-full">
+<canvas id="attemptsChart"></canvas>
+</div>
+</div>
+<div class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-5 flex flex-col justify-between space-y-5">
+<div>
+<h2 class="text-sm font-semibold text-on-surface">Role Distribution</h2>
+<p class="text-xs text-secondary mt-0.5">Active accounts across portal roles</p>
+<div class="mt-4 space-y-3">
+<div>
+<div class="flex items-center justify-between text-xs mb-1">
+<span class="font-medium text-on-surface">Students</span>
+<span class="text-secondary tabular-nums">1,120 (89.7%)</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 89.7%"></div>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between text-xs mb-1">
+<span class="font-medium text-on-surface">Instructors</span>
+<span class="text-secondary tabular-nums">84 (6.7%)</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-fixed-dim rounded-full" style="width: 6.7%"></div>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between text-xs mb-1">
+<span class="font-medium text-on-surface">Proctors</span>
+<span class="text-secondary tabular-nums">36 (2.9%)</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 2.9%"></div>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between text-xs mb-1">
+<span class="font-medium text-on-surface">Admins</span>
+<span class="text-secondary tabular-nums">8 (0.7%)</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-on-surface rounded-full" style="width: 1.5%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant/60">
+<h3 class="text-xs font-semibold uppercase tracking-wider text-secondary mb-3">System Health</h3>
+<div class="space-y-2.5">
+<div class="flex items-center justify-between text-xs">
+<span class="text-on-surface font-medium">API Latency</span>
+<span class="flex items-center gap-1.5 text-primary-container font-medium tabular-nums">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                    24 ms
+                  </span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<span class="text-on-surface font-medium">Exam Engine</span>
+<span class="flex items-center gap-1.5 text-primary-container font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                    Operational
+                  </span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<span class="text-on-surface font-medium">Storage</span>
+<span class="flex items-center gap-1.5 text-secondary font-medium tabular-nums">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>
+                    68.4% used
+                  </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl overflow-hidden">
+<div class="px-5 py-4 border-b border-outline-variant/60 flex items-center justify-between">
+<div>
+<h2 class="text-sm font-semibold text-on-surface">Recent System Activity</h2>
+<p class="text-xs text-secondary mt-0.5">Real-time audit trail of administrative and examination events</p>
+</div>
+<button class="text-xs font-medium text-primary-container hover:text-primary transition-colors" type="button">
+              View all logs
+            </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/60 bg-background text-[11px] font-semibold uppercase tracking-wider text-secondary">
+<th class="py-2.5 px-5">Timestamp</th>
+<th class="py-2.5 px-5">Actor</th>
+<th class="py-2.5 px-5">Action</th>
+<th class="py-2.5 px-5">Target</th>
+<th class="py-2.5 px-5">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50 text-sm" id="activityTableBody">
+</tbody>
+</table>
+</div>
+<div class="px-5 py-3 border-t border-outline-variant/60 flex items-center justify-between text-xs text-secondary">
+<span class="tabular-nums" id="paginationInfo">Showing 1–6 of 48</span>
+<div class="flex items-center gap-1">
+<button class="px-2.5 py-1 rounded-lg border border-outline-variant/70 hover:bg-surface-container-low text-on-surface disabled:opacity-40 disabled:pointer-events-none transition-colors" id="prevPageBtn" type="button">Previous</button>
+<button class="page-btn px-2.5 py-1 rounded-lg border border-primary-container bg-primary-fixed/30 text-primary-container font-semibold" data-page="1" type="button">1</button>
+<button class="page-btn px-2.5 py-1 rounded-lg border border-outline-variant/70 hover:bg-surface-container-low text-on-surface transition-colors" data-page="2" type="button">2</button>
+<button class="page-btn px-2.5 py-1 rounded-lg border border-outline-variant/70 hover:bg-surface-container-low text-on-surface transition-colors" data-page="3" type="button">3</button>
+<button class="px-2.5 py-1 rounded-lg border border-outline-variant/70 hover:bg-surface-container-low text-on-surface disabled:opacity-40 disabled:pointer-events-none transition-colors" id="nextPageBtn" type="button">Next</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+<script>
+    const sidebar = document.getElementById('sidebar');
+    const collapseToggle = document.getElementById('collapseToggle');
+
+    collapseToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('sidebar-collapsed');
+    });
+
+    function toggleSidebarIfCollapsed(e) {
+      if (sidebar.classList.contains('sidebar-collapsed')) {
+        e.preventDefault();
+        sidebar.classList.remove('sidebar-collapsed');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        document.getElementById('globalSearch').focus();
+      }
+    });
+
+    const ctx = document.getElementById('attemptsChart').getContext('2d');
+    const labels = [
+      'May 01', 'May 02', 'May 03', 'May 04', 'May 05', 'May 06', 'May 07',
+      'May 08', 'May 09', 'May 10', 'May 11', 'May 12', 'May 13', 'May 14'
+    ];
+    const submittedData = [184, 212, 198, 245, 276, 165, 142, 258, 290, 315, 284, 338, 264, 321];
+    const autoGradedData = [162, 189, 174, 218, 244, 148, 129, 231, 256, 282, 251, 304, 238, 289];
+
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: 'Submitted',
+            data: submittedData,
+            backgroundColor: '#0F766E',
+            borderRadius: 4,
+            barPercentage: 0.65,
+            categoryPercentage: 0.7
+          },
+          {
+            label: 'Auto-Graded',
+            data: autoGradedData,
+            backgroundColor: '#2DD4BF',
+            borderRadius: 4,
+            barPercentage: 0.65,
+            categoryPercentage: 0.7
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#101828',
+            titleFont: { family: 'Inter', size: 12, weight: '600' },
+            bodyFont: { family: 'Inter', size: 12 },
+            padding: 10,
+            cornerRadius: 8
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            border: { display: false },
+            ticks: {
+              color: '#64748B',
+              font: { family: 'Inter', size: 11 }
+            }
+          },
+          y: {
+            beginAtZero: true,
+            border: { display: false },
+            grid: {
+              color: '#E2E8F0',
+              drawTicks: false
+            },
+            ticks: {
+              color: '#64748B',
+              font: { family: 'Inter', size: 11 },
+              padding: 8
+            }
+          }
+        }
+      }
+    });
+
+    const activityPages = {
+      1: [
+        { time: '2025-05-14 14:22:08', actor: 'Dr. Tariq Mahmood', action: 'Published Examination', target: 'CS-401 Final Assessment', status: 'Success' },
+        { time: '2025-05-14 14:15:41', actor: 'Sarah Jenkins', action: 'Updated Role Permissions', target: 'Proctor Role', status: 'Success' },
+        { time: '2025-05-14 13:58:12', actor: 'System Engine', action: 'Auto-Graded Batch', target: '142 Attempts (BIO-204)', status: 'Success' },
+        { time: '2025-05-14 13:40:05', actor: 'Ahmed Al-Mansoor', action: 'Flagged Session', target: 'Attempt #88412', status: 'Review' },
+        { time: '2025-05-14 13:12:33', actor: 'Dr. Elena Rostova', action: 'Imported Question Bank', target: 'Organic Chemistry III', status: 'Success' },
+        { time: '2025-05-14 12:49:19', actor: 'System Engine', action: 'Failed Webhook Delivery', target: 'LMS Sync Endpoint', status: 'Failed' }
+      ],
+      2: [
+        { time: '2025-05-14 12:30:11', actor: 'Dr. Tariq Mahmood', action: 'Created Class Group', target: 'Cohort 2025-B', status: 'Success' },
+        { time: '2025-05-14 12:04:55', actor: 'Marcus Vance', action: 'Reset Student Password', target: 'ID #10492', status: 'Success' },
+        { time: '2025-05-14 11:45:20', actor: 'System Engine', action: 'Completed Daily Backup', target: 'Primary PostgreSQL', status: 'Success' },
+        { time: '2025-05-14 11:22:09', actor: 'Nadia Patel', action: 'Submitted Written Review', target: 'ENG-302 Essay #19', status: 'Success' },
+        { time: '2025-05-14 10:58:44', actor: 'Ahmed Al-Mansoor', action: 'Paused Examination', target: 'MATH-210 Midterm', status: 'Review' },
+        { time: '2025-05-14 10:15:02', actor: 'Dr. Elena Rostova', action: 'Archived Subject', target: 'CHEM-101 (Legacy)', status: 'Success' }
+      ],
+      3: [
+        { time: '2025-05-14 09:50:18', actor: 'System Engine', action: 'Rotated API Signing Keys', target: 'Auth Service', status: 'Success' },
+        { time: '2025-05-14 09:32:47', actor: 'Sarah Jenkins', action: 'Invited 24 Instructors', target: 'Faculty Onboarding', status: 'Success' },
+        { time: '2025-05-14 09:10:03', actor: 'Marcus Vance', action: 'Updated Lock Settings', target: 'SafeClick Browser v4.2', status: 'Success' },
+        { time: '2025-05-14 08:44:29', actor: 'System Engine', action: 'Rate Limit Triggered', target: 'IP 192.168.42.11', status: 'Failed' },
+        { time: '2025-05-14 08:15:00', actor: 'Dr. Tariq Mahmood', action: 'Approved Exam Schedule', target: 'Spring Finals Week', status: 'Success' },
+        { time: '2025-05-14 07:55:12', actor: 'Nadia Patel', action: 'Exported Gradebook CSV', target: 'PHYS-105', status: 'Success' }
+      ]
+    };
+
+    let currentPage = 1;
+    const tbody = document.getElementById('activityTableBody');
+    const paginationInfo = document.getElementById('paginationInfo');
+    const prevBtn = document.getElementById('prevPageBtn');
+    const nextBtn = document.getElementById('nextPageBtn');
+    const pageBtns = document.querySelectorAll('.page-btn');
+
+    function getStatusBadge(status) {
+      if (status === 'Success') {
+        return '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-primary-fixed/40 text-primary-container">Success</span>';
+      }
+      if (status === 'Review') {
+        return '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-secondary-container text-on-secondary-container">Review</span>';
+      }
+      return '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-error-container text-on-error-container">Failed</span>';
+    }
+
+    function renderTable(page) {
+      currentPage = page;
+      const rows = activityPages[page] || [];
+      tbody.innerHTML = rows.map(r => `
+        <tr class="hover:bg-background/70 transition-colors">
+          <td class="py-3 px-5 text-xs text-secondary tabular-nums whitespace-nowrap">${r.time}</td>
+          <td class="py-3 px-5 text-sm font-medium text-on-surface whitespace-nowrap">${r.actor}</td>
+          <td class="py-3 px-5 text-sm text-on-surface-variant whitespace-nowrap">${r.action}</td>
+          <td class="py-3 px-5 text-sm text-secondary whitespace-nowrap">${r.target}</td>
+          <td class="py-3 px-5 whitespace-nowrap">${getStatusBadge(r.status)}</td>
+        </tr>
+      `).join('');
+
+      const start = (page - 1) * 6 + 1;
+      const end = page * 6;
+      paginationInfo.textContent = `Showing ${start}–${end} of 48`;
+
+      prevBtn.disabled = page === 1;
+      nextBtn.disabled = page === 3;
+
+      pageBtns.forEach(btn => {
+        const p = Number(btn.dataset.page);
+        if (p === page) {
+          btn.className = 'page-btn px-2.5 py-1 rounded-lg border border-primary-container bg-primary-fixed/30 text-primary-container font-semibold';
+        } else {
+          btn.className = 'page-btn px-2.5 py-1 rounded-lg border border-outline-variant/70 hover:bg-surface-container-low text-on-surface transition-colors';
+        }
+      });
+    }
+
+    pageBtns.forEach(btn => {
+      btn.addEventListener('click', () => renderTable(Number(btn.dataset.page)));
+    });
+    prevBtn.addEventListener('click', () => {
+      if (currentPage > 1) renderTable(currentPage - 1);
+    });
+    nextBtn.addEventListener('click', () => {
+      if (currentPage < 3) renderTable(currentPage + 1);
+    });
+
+    renderTable(1);
+  </script>
+</body></html>

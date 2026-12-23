@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeClick — CS-204 Midterm Examination</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#bfc6dc",
+            "inverse-surface": "#2d3133",
+            "on-primary-container": "#a3faef",
+            "on-primary-fixed-variant": "#00504a",
+            "primary-fixed": "#9cf2e8",
+            "on-tertiary-container": "#84ffeb",
+            "inverse-on-surface": "#eff1f3",
+            "secondary-container": "#dbe2f9",
+            "surface-tint": "#006a63",
+            "on-error-container": "#93000a",
+            "on-surface": "#191c1e",
+            "on-secondary": "#ffffff",
+            "background": "#f7f9fb",
+            "surface-dim": "#d8dadc",
+            "surface-container-high": "#e6e8ea",
+            "surface": "#f7f9fb",
+            "primary-fixed-dim": "#80d5cb",
+            "on-secondary-container": "#5c6477",
+            "on-tertiary-fixed": "#00201c",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed": "#141b2c",
+            "secondary-fixed": "#dbe2f9",
+            "outline": "#6e7977",
+            "on-tertiary": "#ffffff",
+            "on-background": "#191c1e",
+            "surface-container-lowest": "#ffffff",
+            "on-surface-variant": "#3e4947",
+            "on-secondary-fixed-variant": "#3f4759",
+            "on-tertiary-fixed-variant": "#005047",
+            "secondary": "#565e71",
+            "tertiary-container": "#00776a",
+            "surface-container-highest": "#e0e3e5",
+            "surface-container-low": "#f2f4f6",
+            "surface-container": "#eceef0",
+            "tertiary": "#005c52",
+            "surface-variant": "#e0e3e5",
+            "inverse-primary": "#80d5cb",
+            "tertiary-fixed-dim": "#3cddc7",
+            "error": "#ba1a1a",
+            "on-primary-fixed": "#00201d",
+            "on-error": "#ffffff",
+            "surface-bright": "#f7f9fb",
+            "primary": "#005c55",
+            "primary-container": "#0f766e",
+            "tertiary-fixed": "#62fae3",
+            "outline-variant": "#bdc9c6",
+            "on-primary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Inter"
+            ],
+            "display": [
+              "Inter"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-30 docked full-width h-14 bg-inverse-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline flex justify-between items-center w-full px-6">
+<!-- Left: SafeClick Logo + Exam Title -->
+<div class="flex items-center gap-3 min-w-0">
+<div class="flex items-center gap-2 shrink-0">
+<!-- SafeClick Shield-and-Cursor SVG Mark -->
+<svg aria-hidden="true" class="w-6 h-6 text-inverse-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+<path d="m10 10 5 2-2.2 1.1L11.7 15.3 10 10z" fill="currentColor" stroke="none"></path>
+</svg>
+<span class="text-base font-bold text-inverse-on-surface dark:text-inverse-on-surface tracking-tight">SafeClick</span>
+</div>
+<span class="text-outline-variant/40 select-none">|</span>
+<h1 class="font-body text-sm font-medium text-inverse-on-surface/90 truncate">CS-204 Midterm Examination</h1>
+</div>
+<!-- Center: Timer Pill, Autosave Status, Network Status -->
+<div class="flex items-center gap-3">
+<!-- Countdown Timer Pill -->
+<div class="flex items-center gap-2 bg-on-surface/40 border border-outline/40 rounded-lg px-3 py-1.5">
+<svg class="w-4 h-4 text-inverse-primary shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+<span class="font-body text-sm font-semibold text-inverse-on-surface tabular-nums tracking-tight" id="exam-timer">01:14:22 remaining</span>
+</div>
+<!-- Autosave Status Badge -->
+<div class="hidden lg:flex items-center gap-1.5 bg-on-surface/30 border border-outline/30 rounded-lg px-2.5 py-1.5 text-xs font-medium text-surface-variant">
+<svg class="w-3.5 h-3.5 text-inverse-primary shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+<span>Saved at 13:42 UTC</span>
+</div>
+<!-- Network Status Badge -->
+<div class="hidden lg:flex items-center gap-1.5 bg-on-surface/30 border border-outline/30 rounded-lg px-2.5 py-1.5 text-xs font-medium text-surface-variant">
+<svg class="w-3.5 h-3.5 text-inverse-primary shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+<path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+<path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+<line x1="12" x2="12.01" y1="20" y2="20"></line>
+</svg>
+<span>Online</span>
+</div>
+</div>
+<!-- Right: Submit Exam Action -->
+<div class="flex items-center">
+<button class="bg-primary-container hover:bg-primary text-on-primary font-body text-sm font-medium px-4 py-2 rounded-lg transition-colors duration-150 flex items-center gap-2" id="submit-exam-btn" type="button">
+<span>Submit Exam</span>
+</button>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 w-full max-w-[1200px] mx-auto px-6 py-8">
+<div class="flex flex-col lg:flex-row items-start gap-6">
+<!-- Left/Center: Wide Question Card -->
+<section class="w-full max-w-[860px] flex-1 bg-surface-container-lowest border border-outline-variant rounded-xl flex flex-col">
+<!-- Question Meta Top Bar -->
+<div class="px-6 py-4 border-b border-outline-variant/60 flex items-center justify-between">
+<div class="flex items-center gap-2 text-sm font-medium text-on-surface-variant tabular-nums">
+<span class="text-on-surface font-semibold">Question 4 of 25</span>
+<span class="text-outline-variant">•</span>
+<span>2.00 Marks</span>
+<span class="text-outline-variant">•</span>
+<span>Single-Answer MCQ</span>
+</div>
+<span class="hidden items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-md bg-tertiary-fixed/30 text-on-tertiary-fixed-variant border border-tertiary-container/30" id="review-status-pill">
+<svg class="w-3.5 h-3.5" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path>
+</svg>
+            Marked for Review
+          </span>
+</div>
+<!-- Question Stem & Options -->
+<div class="p-6 space-y-6">
+<div class="text-base leading-relaxed text-on-surface font-normal">
+            In a <span class="font-semibold">B-Tree</span> of order <span class="font-mono text-sm bg-surface-container-low px-1.5 py-0.5 rounded border border-outline-variant/60">m = 5</span>, what is the minimum number of keys that any non-root internal node must contain, and what is the maximum number of children it can reference?
+          </div>
+<!-- 4 Clickable MCQ Radio Option Cards -->
+<div aria-label="Answer choices" class="space-y-3" id="options-container" role="radiogroup">
+<!-- Option A -->
+<button class="option-card w-full text-left p-4 rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low transition-colors duration-150 flex items-center gap-4 group" data-option="A" type="button">
+<span class="option-radio w-5 h-5 rounded-full border border-outline flex items-center justify-center shrink-0 transition-colors">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container hidden"></span>
+</span>
+<span class="w-7 h-7 rounded-md bg-surface-container-low border border-outline-variant/70 text-xs font-semibold text-on-surface-variant flex items-center justify-center shrink-0">A</span>
+<span class="text-sm text-on-surface font-normal">Minimum 1 key; maximum 4 children</span>
+</button>
+<!-- Option B (Selected by default) -->
+<button aria-checked="true" class="option-card w-full text-left p-4 rounded-lg border-2 border-primary-container bg-primary-fixed/25 transition-colors duration-150 flex items-center gap-4 group" data-option="B" type="button">
+<span class="option-radio w-5 h-5 rounded-full border-2 border-primary-container flex items-center justify-center shrink-0 transition-colors">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+</span>
+<span class="w-7 h-7 rounded-md bg-primary-container text-on-primary text-xs font-semibold flex items-center justify-center shrink-0">B</span>
+<span class="text-sm text-on-surface font-medium">Minimum 2 keys; maximum 5 children</span>
+</button>
+<!-- Option C -->
+<button class="option-card w-full text-left p-4 rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low transition-colors duration-150 flex items-center gap-4 group" data-option="C" type="button">
+<span class="option-radio w-5 h-5 rounded-full border border-outline flex items-center justify-center shrink-0 transition-colors">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container hidden"></span>
+</span>
+<span class="w-7 h-7 rounded-md bg-surface-container-low border border-outline-variant/70 text-xs font-semibold text-on-surface-variant flex items-center justify-center shrink-0">C</span>
+<span class="text-sm text-on-surface font-normal">Minimum 3 keys; maximum 5 children</span>
+</button>
+<!-- Option D -->
+<button class="option-card w-full text-left p-4 rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low transition-colors duration-150 flex items-center gap-4 group" data-option="D" type="button">
+<span class="option-radio w-5 h-5 rounded-full border border-outline flex items-center justify-center shrink-0 transition-colors">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container hidden"></span>
+</span>
+<span class="w-7 h-7 rounded-md bg-surface-container-low border border-outline-variant/70 text-xs font-semibold text-on-surface-variant flex items-center justify-center shrink-0">D</span>
+<span class="text-sm text-on-surface font-normal">Minimum 2 keys; maximum 4 children</span>
+</button>
+</div>
+</div>
+<!-- Bottom Toolbar -->
+<div class="px-6 py-4 border-t border-outline-variant/60 bg-surface-container-low/40 rounded-b-xl flex items-center justify-between">
+<button class="px-3.5 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-on-surface text-sm font-medium transition-colors duration-150 flex items-center gap-2" id="mark-review-btn" type="button">
+<svg class="w-4 h-4 text-on-surface-variant" fill="none" id="mark-review-icon" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path>
+</svg>
+<span id="mark-review-label">Mark for Review</span>
+</button>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-on-surface text-sm font-medium transition-colors duration-150 flex items-center gap-1.5" id="prev-btn" type="button">
+<svg class="w-4 h-4 text-on-surface-variant" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+<span>Previous</span>
+</button>
+<button class="px-4 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary text-sm font-medium transition-colors duration-150 flex items-center gap-1.5" id="next-btn" type="button">
+<span>Next</span>
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+</button>
+</div>
+</div>
+</section>
+<!-- Right: 280px Question Navigator Card -->
+<aside class="w-full lg:w-[280px] shrink-0 bg-surface-container-lowest border border-outline-variant rounded-xl p-5 space-y-5">
+<!-- Header & Progress Bar -->
+<div class="space-y-2.5">
+<div class="flex items-center justify-between">
+<h2 class="text-sm font-semibold text-on-surface">Question Navigator</h2>
+<span class="text-xs font-medium text-on-surface-variant tabular-nums">14 of 25 answered</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 56%;"></div>
+</div>
+</div>
+<!-- 5x5 Numbered Grid (1 to 25) -->
+<div class="grid grid-cols-5 gap-2" id="question-grid">
+<!-- 1: Answered -->
+<button class="nav-q-btn relative h-9 rounded-lg bg-primary-container text-on-primary text-xs font-semibold flex items-center justify-center tabular-nums" type="button">
+            1
+            <svg class="w-2.5 h-2.5 absolute top-1 right-1 opacity-90" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+</button>
+<!-- 2: Answered -->
+<button class="nav-q-btn relative h-9 rounded-lg bg-primary-container text-on-primary text-xs font-semibold flex items-center justify-center tabular-nums" type="button">
+            2
+            <svg class="w-2.5 h-2.5 absolute top-1 right-1 opacity-90" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+</button>
+<!-- 3: Answered -->
+<button class="nav-q-btn relative h-9 rounded-lg bg-primary-container text-on-primary text-xs font-semibold flex items-center justify-center tabular-nums" type="button">
+            3
+            <svg class="w-2.5 h-2.5 absolute top-1 right-1 opacity-90" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+</button>
+<!-- 4: Current + Answered -->
+<button class="nav-q-btn relative h-9 rounded-lg bg-primary-container text-on-primary text-xs font-bold flex items-center justify-center tabular-nums ring-2 ring-inverse-surface ring-offset-2" id="q-btn-4" type="button">
+            4
+            <svg class="w-2.5 h-2.5 absolute top-1 right-1 opacity-90" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+</button>
+<!-- 5: Answered -->
+<button class="nav-q-btn relative h-9 rounded-lg bg-primary-container text-on-primary text-xs font-semibold flex items-center justify-center tabular-nums" type="button">
+            5
+            <svg class="w-2.5 h-2.5 absolute top-1 right-1 opacity-90" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+</button>
+<!-- 6: Marked for Review -->
+<button class="nav-q-btn relative h-9 rounded-lg bg-tertiary-fixed/25 border-2 border-tertiary-container text-on-tertiary-fixed-variant text-xs font-semibold flex items-center justify-center tabular-nums" type="button">
+            6
+            <span class="w-1.5 h-1.5 rounded-full bg-tertiary-container absolute top-1 right-1"></span>
+</button>
+<!-- 7: Answered -->
+<button class="nav-q-btn relative h-9 rounded-lg bg-primary-container text-on-primary text-xs font-semibold flex items-center justify-center tabular-nums" type="button">
+            7
+            <svg class="w-2.5 h-2.5 absolute top-1 right-1 opacity-90" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+</button>
+<!-- 8: Answered -->
+<button class="nav-q-btn relative h-9 rounded-lg bg-primary-container text-on-primary text-xs font-semibold flex items-center justify-center tabular-nums" type="button">
+            8
+            <svg class="w-2.5 h-2.5 absolute top-1 right-1 opacity-90" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+</button>
+<!-- 9: Answered -->
+<button class="nav-q-btn relative h-9 rounded-lg bg-primary-container text-on-primary text-xs font-semibold flex items-center justify-center tabular-nums" type="button">
+            9
+            <svg class="w-2.5 h-2.5 absolute top-1 right-1 opacity-90" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+</button>
+<!-- 10: Marked for Review -->
+<button class="nav-q-btn relative h-9 rounded-lg bg-tertiary-fixed/25 border-2 border-tertiary-container text-on-tertiary-fixed-variant text-xs font-semibold flex items-center justify-center tabular-nums" type="button">
+            10
+            <span class="w-1.5 h-1.5 rounded-full bg-tertiary-container absolute top-1 right-1"></span>
+</button>
+<!-- 11: Answered -->
+<button class="nav-q-btn relative h-9 rounded-lg bg-primary-container text-on-primary text-xs font-semibold flex items-center justify-center tabular-nums" type="button">
+            11
+            <svg class="w-2.5 h-2.5 absolute top-1 right-1 opacity-90" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+</button>
+<!-- 12: Answered -->
+<button class="nav-q-btn relative h-9 rounded-lg bg-primary-container text-on-primary text-xs font-semibold flex items-center justify-center tabular-nums" type="button">
+            12
+            <svg class="w-2.5 h-2.5 absolute top-1 right-1 opacity-90" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+</button>
+<!-- 13: Answered -->
+<button class="nav-q-btn relative h-9 rounded-lg bg-primary-container text-on-primary text-xs font-semibold flex items-center justify-center tabular-nums" type="button">
+            13
+            <svg class="w-2.5 h-2.5 absolute top-1 right-1 opacity-90" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+</button>
+<!-- 14: Answered -->
+<button class="nav-q-btn relative h-9 rounded-lg bg-primary-container text-on-primary text-xs font-semibold flex items-center justify-center tabular-nums" type="button">
+            14
+            <svg class="w-2.5 h-2.5 absolute top-1 right-1 opacity-90" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+</button>
+<!-- 15: Answered -->
+<button class="nav-q-btn relative h-9 rounded-lg bg-primary-container text-on-primary text-xs font-semibold flex items-center justify-center tabular-nums" type="button">
+            15
+            <svg class="w-2.5 h-2.5 absolute top-1 right-1 opacity-90" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+</button>
+<!-- 16-25: Unanswered -->
+<button class="nav-q-btn h-9 rounded-lg bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low text-on-surface text-xs font-medium flex items-center justify-center tabular-nums" type="button">16</button>
+<button class="nav-q-btn h-9 rounded-lg bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low text-on-surface text-xs font-medium flex items-center justify-center tabular-nums" type="button">17</button>
+<button class="nav-q-btn h-9 rounded-lg bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low text-on-surface text-xs font-medium flex items-center justify-center tabular-nums" type="button">18</button>
+<button class="nav-q-btn h-9 rounded-lg bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low text-on-surface text-xs font-medium flex items-center justify-center tabular-nums" type="button">19</button>
+<button class="nav-q-btn h-9 rounded-lg bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low text-on-surface text-xs font-medium flex items-center justify-center tabular-nums" type="button">20</button>
+<button class="nav-q-btn h-9 rounded-lg bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low text-on-surface text-xs font-medium flex items-center justify-center tabular-nums" type="button">21</button>
+<button class="nav-q-btn h-9 rounded-lg bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low text-on-surface text-xs font-medium flex items-center justify-center tabular-nums" type="button">22</button>
+<button class="nav-q-btn h-9 rounded-lg bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low text-on-surface text-xs font-medium flex items-center justify-center tabular-nums" type="button">23</button>
+<button class="nav-q-btn h-9 rounded-lg bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low text-on-surface text-xs font-medium flex items-center justify-center tabular-nums" type="button">24</button>
+<button class="nav-q-btn h-9 rounded-lg bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low text-on-surface text-xs font-medium flex items-center justify-center tabular-nums" type="button">25</button>
+</div>
+<!-- Crisp Legend -->
+<div class="pt-4 border-t border-outline-variant/60 grid grid-cols-2 gap-y-2.5 gap-x-3 text-xs text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="w-4 h-4 rounded bg-primary-container flex items-center justify-center shrink-0">
+<svg class="w-2.5 h-2.5 text-on-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+</span>
+<span>Answered</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-4 h-4 rounded bg-surface-container-lowest ring-2 ring-inverse-surface shrink-0"></span>
+<span>Current</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="relative w-4 h-4 rounded bg-tertiary-fixed/25 border-2 border-tertiary-container shrink-0">
+<span class="w-1 h-1 rounded-full bg-tertiary-container absolute top-0.5 right-0.5"></span>
+</span>
+<span>Marked</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-4 h-4 rounded bg-surface-container-lowest border border-outline-variant shrink-0"></span>
+<span>Unanswered</span>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<script>
+    // Countdown timer (01:14:22 = 4462 seconds)
+    let remainingSeconds = 4462;
+    const timerEl = document.getElementById('exam-timer');
+    setInterval(() => {
+      if (remainingSeconds > 0) {
+        remainingSeconds--;
+        const h = String(Math.floor(remainingSeconds / 3600)).padStart(2, '0');
+        const m = String(Math.floor((remainingSeconds % 3600) / 60)).padStart(2, '0');
+        const s = String(remainingSeconds % 60).padStart(2, '0');
+        timerEl.textContent = `${h}:${m}:${s} remaining`;
+      }
+    }, 1000);
+
+    // Interactive MCQ Option Selection
+    const optionCards = document.querySelectorAll('.option-card');
+    optionCards.forEach(card => {
+      card.addEventListener('click', () => {
+        optionCards.forEach(c => {
+          c.setAttribute('aria-checked', 'false');
+          c.className = 'option-card w-full text-left p-4 rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low transition-colors duration-150 flex items-center gap-4 group';
+          const radio = c.querySelector('.option-radio');
+          radio.className = 'option-radio w-5 h-5 rounded-full border border-outline flex items-center justify-center shrink-0 transition-colors';
+          radio.querySelector('span').classList.add('hidden');
+          const badge = c.children[1];
+          badge.className = 'w-7 h-7 rounded-md bg-surface-container-low border border-outline-variant/70 text-xs font-semibold text-on-surface-variant flex items-center justify-center shrink-0';
+          c.children[2].className = 'text-sm text-on-surface font-normal';
+        });
+
+        card.setAttribute('aria-checked', 'true');
+        card.className = 'option-card w-full text-left p-4 rounded-lg border-2 border-primary-container bg-primary-fixed/25 transition-colors duration-150 flex items-center gap-4 group';
+        const radio = card.querySelector('.option-radio');
+        radio.className = 'option-radio w-5 h-5 rounded-full border-2 border-primary-container flex items-center justify-center shrink-0 transition-colors';
+        radio.querySelector('span').classList.remove('hidden');
+        const badge = card.children[1];
+        badge.className = 'w-7 h-7 rounded-md bg-primary-container text-on-primary text-xs font-semibold flex items-center justify-center shrink-0';
+        card.children[2].className = 'text-sm text-on-surface font-medium';
+      });
+    });
+
+    // Mark for Review Toggle
+    let isMarked = false;
+    const markBtn = document.getElementById('mark-review-btn');
+    const markIcon = document.getElementById('mark-review-icon');
+    const markLabel = document.getElementById('mark-review-label');
+    const reviewPill = document.getElementById('review-status-pill');
+
+    markBtn.addEventListener('click', () => {
+      isMarked = !isMarked;
+      if (isMarked) {
+        markIcon.setAttribute('fill', 'currentColor');
+        markIcon.classList.remove('text-on-surface-variant');
+        markIcon.classList.add('text-tertiary-container');
+        markLabel.textContent = 'Marked for Review';
+        reviewPill.classList.remove('hidden');
+        reviewPill.classList.add('inline-flex');
+      } else {
+        markIcon.setAttribute('fill', 'none');
+        markIcon.classList.add('text-on-surface-variant');
+        markIcon.classList.remove('text-tertiary-container');
+        markLabel.textContent = 'Mark for Review';
+        reviewPill.classList.add('hidden');
+        reviewPill.classList.remove('inline-flex');
+      }
+    });
+  </script>
+</body></html>

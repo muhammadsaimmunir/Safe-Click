@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeClick — Secure Online Examination &amp; Assessment Platform</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-container": "#0f766e",
+            "secondary-fixed-dim": "#bfc6dc",
+            "tertiary-fixed-dim": "#3cddc7",
+            "inverse-primary": "#80d5cb",
+            "inverse-surface": "#2d3133",
+            "tertiary-container": "#00776a",
+            "outline": "#6e7977",
+            "surface-container-lowest": "#ffffff",
+            "surface-variant": "#e0e3e5",
+            "on-secondary-container": "#5c6477",
+            "secondary": "#565e71",
+            "surface-container-low": "#f2f4f6",
+            "on-tertiary-fixed": "#00201c",
+            "on-secondary-fixed-variant": "#3f4759",
+            "on-tertiary-container": "#84ffeb",
+            "on-error": "#ffffff",
+            "secondary-container": "#dbe2f9",
+            "on-primary-fixed-variant": "#00504a",
+            "on-background": "#191c1e",
+            "on-surface": "#191c1e",
+            "background": "#f7f9fb",
+            "on-surface-variant": "#3e4947",
+            "error": "#ba1a1a",
+            "surface-container-high": "#e6e8ea",
+            "tertiary-fixed": "#62fae3",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#9cf2e8",
+            "surface-tint": "#006a63",
+            "surface-bright": "#f7f9fb",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a",
+            "primary": "#005c55",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed-variant": "#005047",
+            "surface-container-highest": "#e0e3e5",
+            "inverse-on-surface": "#eff1f3",
+            "primary-fixed-dim": "#80d5cb",
+            "outline-variant": "#bdc9c6",
+            "surface-dim": "#d8dadc",
+            "tertiary": "#005c52",
+            "surface": "#f7f9fb",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed": "#00201d",
+            "on-primary-container": "#a3faef",
+            "surface-container": "#eceef0",
+            "secondary-fixed": "#dbe2f9",
+            "on-secondary-fixed": "#141b2c"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": ["Inter"],
+            "display": ["Inter"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Top Minimal Navbar -->
+<header class="sticky top-0 z-40 w-full bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+<!-- Brand Logo -->
+<a class="flex items-center gap-2.5 group" href="#">
+<svg aria-hidden="true" class="w-7 h-7 text-primary-container" fill="none" viewbox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 2.5L4.5 6.5V13.5C4.5 19.6 8.55 25.15 14 26.5C19.45 25.15 23.5 19.6 23.5 13.5V6.5L14 2.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"></path>
+<path d="M11.5 10.5L18.5 13.5L14.8 14.8L13.5 18.5L11.5 10.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></path>
+</svg>
+<span class="text-xl font-bold tracking-tight text-on-surface dark:text-inverse-on-surface">SafeClick</span>
+</a>
+<!-- Center/Right Navigation Links -->
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8">
+<a class="text-sm text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#features">Features</a>
+<a class="text-sm text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#how-it-works">How It Works</a>
+<a class="text-sm text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#security">Security</a>
+<a class="text-sm text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#help">Help</a>
+</nav>
+<!-- Trailing Primary Action -->
+<div class="flex items-center gap-3">
+<a class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-on-primary bg-primary-container hover:bg-primary rounded-lg transition-colors duration-150 active:scale-95" href="#signin">
+          Sign In
+        </a>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="pt-16 pb-20 sm:pt-24 sm:pb-28 border-b border-outline-variant/60">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="max-w-3xl mx-auto text-center">
+<h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-on-surface leading-[1.12]">
+            Secure assessments. Simplified.
+          </h1>
+<p class="mt-5 text-lg text-on-surface-variant leading-relaxed max-w-2xl mx-auto">
+            Role-based multiple-choice and written examinations built for academic institutions and instructors. Reliable delivery, structured grading, and transparent browser-level monitoring.
+          </p>
+<div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+<a class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-2.5 text-sm font-medium text-on-primary bg-primary-container hover:bg-primary rounded-lg transition-colors duration-150 active:scale-95" href="#signin">
+              Sign In
+            </a>
+<a class="inline-flex items-center gap-1.5 text-sm font-medium text-on-surface-variant hover:text-primary transition-colors duration-150 py-2" href="#help">
+              View Technical Requirements
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M5 12h14"></path>
+<path d="m12 5 7 7-7 7"></path>
+</svg>
+</a>
+</div>
+</div>
+<!-- Product Dashboard Preview Card -->
+<div class="mt-14 max-w-5xl mx-auto">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<!-- Top Bar of Preview -->
+<div class="px-5 py-3.5 bg-surface-container-low border-b border-outline-variant flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<span class="text-sm font-semibold text-on-surface">CS-204 Midterm Examination</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-fixed/60 text-on-primary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                  In Progress
+                </span>
+</div>
+<div class="flex items-center gap-6 text-xs text-on-surface-variant tabular-nums">
+<div>
+<span class="text-on-surface-variant">Active:</span>
+<span class="font-semibold text-on-surface ml-1">42</span>
+</div>
+<div>
+<span class="text-on-surface-variant">Submitted:</span>
+<span class="font-semibold text-on-surface ml-1">18</span>
+</div>
+<div>
+<span class="text-on-surface-variant">Duration:</span>
+<span class="font-semibold text-on-surface ml-1">01:30:00</span>
+</div>
+</div>
+</div>
+<!-- Live Attempt Monitoring Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-lowest text-xs font-medium text-on-surface-variant">
+<th class="py-3 px-5">Student ID</th>
+<th class="py-3 px-5">Progress</th>
+<th class="py-3 px-5">Focus / Tab Status</th>
+<th class="py-3 px-5 text-right">Elapsed Time</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/60 text-sm">
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3.5 px-5 font-medium text-on-surface tabular-nums">STU-2025-0142</td>
+<td class="py-3.5 px-5">
+<div class="flex items-center gap-3">
+<div class="w-28 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 78%"></div>
+</div>
+<span class="text-xs text-on-surface-variant tabular-nums">39 / 50</span>
+</div>
+</td>
+<td class="py-3.5 px-5">
+<span class="inline-flex items-center gap-1.5 text-xs font-medium text-primary">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+<polyline points="22 4 12 14.01 9 11.01"></polyline>
+</svg>
+                        Fullscreen Active
+                      </span>
+</td>
+<td class="py-3.5 px-5 text-right text-on-surface-variant tabular-nums">00:48:12</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3.5 px-5 font-medium text-on-surface tabular-nums">STU-2025-0189</td>
+<td class="py-3.5 px-5">
+<div class="flex items-center gap-3">
+<div class="w-28 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 64%"></div>
+</div>
+<span class="text-xs text-on-surface-variant tabular-nums">32 / 50</span>
+</div>
+</td>
+<td class="py-3.5 px-5">
+<span class="inline-flex items-center gap-1.5 text-xs font-medium text-primary">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+<polyline points="22 4 12 14.01 9 11.01"></polyline>
+</svg>
+                        Fullscreen Active
+                      </span>
+</td>
+<td class="py-3.5 px-5 text-right text-on-surface-variant tabular-nums">00:47:55</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3.5 px-5 font-medium text-on-surface tabular-nums">STU-2025-0204</td>
+<td class="py-3.5 px-5">
+<div class="flex items-center gap-3">
+<div class="w-28 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 44%"></div>
+</div>
+<span class="text-xs text-on-surface-variant tabular-nums">22 / 50</span>
+</div>
+</td>
+<td class="py-3.5 px-5">
+<span class="inline-flex items-center gap-1.5 text-xs font-medium text-error">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="12" x2="12" y1="8" y2="12"></line>
+<line x1="12" x2="12.01" y1="16" y2="16"></line>
+</svg>
+                        Tab Switch Logged (1)
+                      </span>
+</td>
+<td class="py-3.5 px-5 text-right text-on-surface-variant tabular-nums">00:46:30</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3.5 px-5 font-medium text-on-surface tabular-nums">STU-2025-0231</td>
+<td class="py-3.5 px-5">
+<div class="flex items-center gap-3">
+<div class="w-28 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 100%"></div>
+</div>
+<span class="text-xs text-on-surface-variant tabular-nums">50 / 50</span>
+</div>
+</td>
+<td class="py-3.5 px-5">
+<span class="inline-flex items-center gap-1.5 text-xs font-medium text-on-surface-variant">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+                        Submitted
+                      </span>
+</td>
+<td class="py-3.5 px-5 text-right text-on-surface-variant tabular-nums">00:44:18</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Key Features Grid -->
+<section class="py-20 sm:py-24" id="features">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="max-w-2xl">
+<h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-on-surface">
+            Built for academic assessment workflows
+          </h2>
+<p class="mt-3 text-base text-on-surface-variant">
+            Focused tools for authoring, delivering, monitoring, and grading exams without unnecessary complexity.
+          </p>
+</div>
+<div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Feature 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant/60 flex items-center justify-center text-primary-container mb-4">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+<polyline points="14 2 14 8 20 8"></polyline>
+<line x1="16" x2="8" y1="13" y2="13"></line>
+<line x1="16" x2="8" y1="17" y2="17"></line>
+<polyline points="10 9 9 9 8 9"></polyline>
+</svg>
+</div>
+<h3 class="text-base font-semibold text-on-surface">Question Bank &amp; CSV Import</h3>
+<p class="mt-2 text-sm text-on-surface-variant leading-relaxed">
+              Organize multiple-choice and written-response questions by topic or difficulty. Import existing item banks in bulk via structured CSV templates.
+            </p>
+</div>
+<!-- Feature 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant/60 flex items-center justify-center text-primary-container mb-4">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+</div>
+<h3 class="text-base font-semibold text-on-surface">Randomized Timed Exams</h3>
+<p class="mt-2 text-sm text-on-surface-variant leading-relaxed">
+              Configure strict start and end windows, per-attempt timers, question shuffling, and answer option randomization for each student session.
+            </p>
+</div>
+<!-- Feature 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant/60 flex items-center justify-center text-primary-container mb-4">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M9 11l3 3L22 4"></path>
+<path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+</svg>
+</div>
+<h3 class="text-base font-semibold text-on-surface">MCQ Auto-Scoring &amp; Written Grading</h3>
+<p class="mt-2 text-sm text-on-surface-variant leading-relaxed">
+              Objective questions are scored automatically upon submission. Instructors can review, annotate, and assign partial credit to written responses.
+            </p>
+</div>
+<!-- Feature 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant/60 flex items-center justify-center text-primary-container mb-4">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+</svg>
+</div>
+<h3 class="text-base font-semibold text-on-surface">Secure Exam Mode &amp; Activity Logs</h3>
+<p class="mt-2 text-sm text-on-surface-variant leading-relaxed">
+              Enforce fullscreen mode during active attempts and record timestamped browser events—such as tab switches or focus loss—for instructor review.
+            </p>
+</div>
+<!-- Feature 5 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 md:col-span-2 lg:col-span-1">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant/60 flex items-center justify-center text-primary-container mb-4">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<line x1="18" x2="18" y1="20" y2="10"></line>
+<line x1="12" x2="12" y1="20" y2="4"></line>
+<line x1="6" x2="6" y1="20" y2="14"></line>
+</svg>
+</div>
+<h3 class="text-base font-semibold text-on-surface">CSV Exports &amp; Analytics</h3>
+<p class="mt-2 text-sm text-on-surface-variant leading-relaxed">
+              Export gradebooks, question-level accuracy summaries, and attempt activity logs in standard CSV format for institutional LMS integration.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- How SafeClick Works -->
+<section class="py-20 sm:py-24 bg-surface-container-lowest border-y border-outline-variant/60" id="how-it-works">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="max-w-2xl">
+<h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-on-surface">
+            How SafeClick works
+          </h2>
+<p class="mt-3 text-base text-on-surface-variant">
+            A predictable four-step workflow from question preparation to grade export.
+          </p>
+</div>
+<div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+<div class="relative">
+<div class="text-xs font-semibold text-primary-container tracking-wider uppercase mb-2 tabular-nums">Step 01</div>
+<h3 class="text-base font-semibold text-on-surface">Prepare Question Bank</h3>
+<p class="mt-2 text-sm text-on-surface-variant leading-relaxed">
+              Author MCQ and written questions directly in the editor or import them via CSV.
+            </p>
+</div>
+<div class="relative">
+<div class="text-xs font-semibold text-primary-container tracking-wider uppercase mb-2 tabular-nums">Step 02</div>
+<h3 class="text-base font-semibold text-on-surface">Schedule &amp; Assign</h3>
+<p class="mt-2 text-sm text-on-surface-variant leading-relaxed">
+              Set exam duration, availability windows, randomization rules, and assign cohorts.
+            </p>
+</div>
+<div class="relative">
+<div class="text-xs font-semibold text-primary-container tracking-wider uppercase mb-2 tabular-nums">Step 03</div>
+<h3 class="text-base font-semibold text-on-surface">Monitor Secure Attempt</h3>
+<p class="mt-2 text-sm text-on-surface-variant leading-relaxed">
+              Track live submission progress, elapsed time, and browser focus events in real time.
+            </p>
+</div>
+<div class="relative">
+<div class="text-xs font-semibold text-primary-container tracking-wider uppercase mb-2 tabular-nums">Step 04</div>
+<h3 class="text-base font-semibold text-on-surface">Evaluate &amp; Export</h3>
+<p class="mt-2 text-sm text-on-surface-variant leading-relaxed">
+              Review auto-scored MCQs, grade written answers, and download clean CSV reports.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Transparent Security Scope & Browser Limitations -->
+<section class="py-20 sm:py-24" id="security">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="max-w-2xl">
+<h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-on-surface">
+            Transparent security scope
+          </h2>
+<p class="mt-3 text-base text-on-surface-variant">
+            SafeClick provides browser-based deterrence and activity logging. We state clearly what our web environment can monitor and where inherent browser boundaries exist.
+          </p>
+</div>
+<div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- What Browser Mode Monitors -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 sm:p-8">
+<div class="flex items-center gap-2.5 text-primary-container font-semibold text-sm mb-4">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+<polyline points="22 4 12 14.01 9 11.01"></polyline>
+</svg>
+<span>What SafeClick Monitors</span>
+</div>
+<ul class="space-y-3.5 text-sm text-on-surface-variant">
+<li class="flex items-start gap-2.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container mt-2 shrink-0"></span>
+<span><strong class="font-medium text-on-surface">Fullscreen enforcement:</strong> Detects and logs when a student exits fullscreen mode during an active exam.</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container mt-2 shrink-0"></span>
+<span><strong class="font-medium text-on-surface">Tab switching &amp; window focus:</strong> Records timestamped events when the exam tab loses visibility or browser focus.</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container mt-2 shrink-0"></span>
+<span><strong class="font-medium text-on-surface">Clipboard &amp; context menu restrictions:</strong> Disables copy, paste, and right-click actions within the exam viewport.</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container mt-2 shrink-0"></span>
+<span><strong class="font-medium text-on-surface">Session &amp; submission audit trail:</strong> Logs attempt start, reconnection, and final submission timestamps.</span>
+</li>
+</ul>
+</div>
+<!-- Inherent Browser Limitations -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 sm:p-8">
+<div class="flex items-center gap-2.5 text-on-surface font-semibold text-sm mb-4">
+<svg class="w-5 h-5 text-on-surface-variant" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="12" x2="12" y1="8" y2="12"></line>
+<line x1="12" x2="12.01" y1="16" y2="16"></line>
+</svg>
+<span>Inherent Browser Limitations</span>
+</div>
+<ul class="space-y-3.5 text-sm text-on-surface-variant">
+<li class="flex items-start gap-2.5">
+<span class="w-1.5 h-1.5 rounded-full bg-outline mt-2 shrink-0"></span>
+<span><strong class="font-medium text-on-surface">External devices:</strong> Browser-based assessments cannot detect secondary phones, tablets, or physical notes outside the device.</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="w-1.5 h-1.5 rounded-full bg-outline mt-2 shrink-0"></span>
+<span><strong class="font-medium text-on-surface">OS-level applications:</strong> Standard web browsers do not have permission to inspect or terminate background operating system processes.</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="w-1.5 h-1.5 rounded-full bg-outline mt-2 shrink-0"></span>
+<span><strong class="font-medium text-on-surface">No invasive surveillance:</strong> SafeClick does not require kernel-level drivers, webcam recording, or continuous screen capture.</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="w-1.5 h-1.5 rounded-full bg-outline mt-2 shrink-0"></span>
+<span><strong class="font-medium text-on-surface">Human review required:</strong> Logged events serve as indicators for instructors to review alongside exam context, not automated accusations.</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Concise FAQ Accordion -->
+<section class="py-20 sm:py-24 bg-surface-container-lowest border-t border-outline-variant/60" id="help">
+<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-on-surface">
+          Frequently asked questions
+        </h2>
+<p class="mt-3 text-base text-on-surface-variant">
+          Technical requirements, access roles, and operational details.
+        </p>
+<div class="mt-10 divide-y divide-outline-variant border-y border-outline-variant" id="faq-accordion">
+<!-- FAQ 1 -->
+<div class="py-5">
+<button aria-expanded="false" class="faq-toggle w-full flex items-center justify-between text-left gap-4" type="button">
+<span class="text-base font-medium text-on-surface">How does role-based access work?</span>
+<svg class="w-5 h-5 text-on-surface-variant shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+</button>
+<div class="faq-content hidden mt-3 text-sm text-on-surface-variant leading-relaxed">
+              SafeClick separates permissions into Administrator, Instructor, and Student roles. Administrators manage institutional cohorts and accounts; Instructors author question banks, schedule exams, and grade responses; Students only access assigned exams within active windows.
+            </div>
+</div>
+<!-- FAQ 2 -->
+<div class="py-5">
+<button aria-expanded="false" class="faq-toggle w-full flex items-center justify-between text-left gap-4" type="button">
+<span class="text-base font-medium text-on-surface">What are the browser requirements?</span>
+<svg class="w-5 h-5 text-on-surface-variant shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+</button>
+<div class="faq-content hidden mt-3 text-sm text-on-surface-variant leading-relaxed">
+              SafeClick runs in any modern desktop or laptop browser—including recent versions of Chrome, Firefox, Edge, and Safari—with JavaScript and cookies enabled. No browser extensions or native desktop installers are required.
+            </div>
+</div>
+<!-- FAQ 3 -->
+<div class="py-5">
+<button aria-expanded="false" class="faq-toggle w-full flex items-center justify-between text-left gap-4" type="button">
+<span class="text-base font-medium text-on-surface">What happens if a student loses internet connection?</span>
+<svg class="w-5 h-5 text-on-surface-variant shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+</button>
+<div class="faq-content hidden mt-3 text-sm text-on-surface-variant leading-relaxed">
+              Answers are saved incrementally as students progress. If a brief disconnection occurs, the student can reconnect and resume their attempt with previously saved responses intact, subject to the remaining exam timer.
+            </div>
+</div>
+<!-- FAQ 4 -->
+<div class="py-5">
+<button aria-expanded="false" class="faq-toggle w-full flex items-center justify-between text-left gap-4" type="button">
+<span class="text-base font-medium text-on-surface">How are grades and logs exported?</span>
+<svg class="w-5 h-5 text-on-surface-variant shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+</button>
+<div class="faq-content hidden mt-3 text-sm text-on-surface-variant leading-relaxed">
+              Instructors can export finalized scores, per-question breakdowns, and timestamped activity logs as standard UTF-8 CSV files ready for upload into institutional learning management systems.
+            </div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Clean Footer -->
+<footer class="w-full bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant dark:border-outline">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<span class="text-lg font-bold tracking-tight text-on-surface dark:text-inverse-on-surface">SafeClick</span>
+<span class="font-body text-on-surface-variant dark:text-surface-variant text-sm">© 2025 SafeClick. All rights reserved.</span>
+</div>
+<nav aria-label="Footer Navigation" class="flex flex-wrap items-center justify-center gap-6 font-body text-sm">
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#features">Features</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#how-it-works">How It Works</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#security">Security</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#help">Help</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#privacy">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#terms">Terms of Service</a>
+</nav>
+</div>
+</footer>
+<script>
+    document.querySelectorAll('.faq-toggle').forEach(button => {
+      button.addEventListener('click', () => {
+        const expanded = button.getAttribute('aria-expanded') === 'true';
+        const content = button.nextElementSibling;
+        const icon = button.querySelector('svg');
+
+        button.setAttribute('aria-expanded', !expanded);
+        content.classList.toggle('hidden');
+        icon.style.transform = expanded ? 'rotate(0deg)' : 'rotate(180deg)';
+      });
+    });
+  </script>
+</body></html>

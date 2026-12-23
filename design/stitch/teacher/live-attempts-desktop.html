@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeClick Teacher Portal — Live Attempts</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-primary": "#80d5cb",
+            "surface-container": "#eceef0",
+            "surface-container-high": "#e6e8ea",
+            "surface-dim": "#d8dadc",
+            "error-container": "#ffdad6",
+            "on-primary-fixed-variant": "#00504a",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed-variant": "#005047",
+            "on-primary-fixed": "#00201d",
+            "secondary-fixed": "#dbe2f9",
+            "secondary": "#565e71",
+            "on-tertiary-fixed": "#00201c",
+            "tertiary-container": "#00776a",
+            "surface": "#f7f9fb",
+            "on-secondary-fixed-variant": "#3f4759",
+            "primary-fixed": "#9cf2e8",
+            "on-primary-container": "#a3faef",
+            "primary": "#005c55",
+            "outline-variant": "#bdc9c6",
+            "on-tertiary": "#ffffff",
+            "surface-container-low": "#f2f4f6",
+            "inverse-surface": "#2d3133",
+            "on-secondary-container": "#5c6477",
+            "surface-container-lowest": "#ffffff",
+            "error": "#ba1a1a",
+            "background": "#f7f9fb",
+            "primary-container": "#0f766e",
+            "secondary-container": "#dbe2f9",
+            "on-surface-variant": "#3e4947",
+            "tertiary": "#005c52",
+            "secondary-fixed-dim": "#bfc6dc",
+            "tertiary-fixed-dim": "#3cddc7",
+            "inverse-on-surface": "#eff1f3",
+            "surface-container-highest": "#e0e3e5",
+            "on-secondary": "#ffffff",
+            "primary-fixed-dim": "#80d5cb",
+            "tertiary-fixed": "#62fae3",
+            "on-primary": "#ffffff",
+            "outline": "#6e7977",
+            "on-error": "#ffffff",
+            "surface-bright": "#f7f9fb",
+            "on-background": "#191c1e",
+            "on-tertiary-container": "#84ffeb",
+            "on-secondary-fixed": "#141b2c",
+            "on-surface": "#191c1e",
+            "surface-variant": "#e0e3e5",
+            "surface-tint": "#006a63"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": ["Inter"],
+            "display": ["Inter"],
+            "body": ["Inter"],
+            "label": ["Inter"],
+            "mono": ["JetBrains Mono", "monospace"]
+          },
+          "fontSize": {}
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background h-screen overflow-hidden flex">
+<!-- Left Sidebar (SideNavBar) -->
+<aside class="bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline flex flex-col w-[240px] h-screen shrink-0 py-4 px-3">
+<!-- Brand Header -->
+<div class="flex items-center gap-2.5 px-2.5 pb-5 mb-2 border-b border-outline-variant/60">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
+<!-- Shield-and-cursor SafeClick SVG mark -->
+<svg aria-label="SafeClick Logo" class="w-4 h-4 text-on-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+<path d="m10 10 4 2-1.5 1.5L14 16l-2-1-2 1 1.5-2.5L10 10z"></path>
+</svg>
+</div>
+<div class="flex flex-col">
+<span class="text-lg font-semibold tracking-tight text-on-surface dark:text-inverse-on-surface leading-tight">SafeClick</span>
+<span class="text-[11px] font-medium text-on-surface-variant leading-tight">Teacher Portal</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Sidebar Navigation" class="flex-1 space-y-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-2.5 py-2 rounded-lg font-body text-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-2.5 py-2 rounded-lg font-body text-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">quiz</span>
+<span>Question Bank</span>
+</a>
+<a class="flex items-center gap-3 px-2.5 py-2 rounded-lg font-body text-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">upload_file</span>
+<span>Import Questions</span>
+</a>
+<a class="flex items-center gap-3 px-2.5 py-2 rounded-lg font-body text-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span>My Examinations</span>
+</a>
+<a class="flex items-center gap-3 px-2.5 py-2 rounded-lg font-body text-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span>Classes</span>
+</a>
+<!-- Active Tab: Live Attempts -->
+<a aria-current="page" class="flex items-center gap-3 px-2.5 py-2 rounded-lg font-body text-sm bg-surface-container text-primary dark:text-inverse-primary font-semibold transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">podcasts</span>
+<span>Live Attempts</span>
+</a>
+<a class="flex items-center gap-3 px-2.5 py-2 rounded-lg font-body text-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">edit_note</span>
+<span>Written Evaluation</span>
+</a>
+<a class="flex items-center gap-3 px-2.5 py-2 rounded-lg font-body text-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>Results &amp; Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-2.5 py-2 rounded-lg font-body text-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">download</span>
+<span>Exports</span>
+</a>
+<a class="flex items-center gap-3 px-2.5 py-2 rounded-lg font-body text-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Column -->
+<div class="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
+<!-- Top Header Bar (TopNavBar) -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline flex justify-between items-center w-full h-[60px] px-6 shrink-0">
+<div class="flex items-center gap-2 text-sm">
+<span class="text-on-surface-variant">Teacher</span>
+<span class="text-outline">/</span>
+<span class="text-on-surface-variant">Live Attempts</span>
+<span class="text-outline">/</span>
+<span class="font-semibold text-on-surface">CS-204 Midterm</span>
+</div>
+<div class="flex items-center gap-2.5 text-sm text-on-surface font-medium">
+<span>Dr. Elena Rostova • Teacher</span>
+<button aria-label="Dr. Elena Rostova" class="p-1 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined" style="font-size: 24px;">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Workspace Body: Main Content + Docked Right Slide-Over Drawer -->
+<div class="flex-1 flex min-h-0 overflow-hidden">
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto p-6 space-y-5">
+<!-- Page Header -->
+<div class="flex items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<h1 class="text-xl font-semibold tracking-tight text-on-surface">Live Attempts</h1>
+<div class="relative">
+<select aria-label="Select Examination" class="appearance-none bg-surface-container-lowest border border-outline-variant rounded-lg pl-3 pr-9 py-1.5 text-sm font-medium text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary cursor-pointer">
+<option selected="" value="cs204">CS-204 Midterm Examination</option>
+<option value="cs301">CS-301 Data Structures Quiz 2</option>
+<option value="cs410">CS-410 Operating Systems Final</option>
+</select>
+<svg class="w-4 h-4 text-on-surface-variant pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="m6 9 6 6 6-6"></path>
+</svg>
+</div>
+</div>
+<button class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-sm font-medium text-on-surface hover:bg-surface-container transition-colors duration-150" id="refreshBtn" type="button">
+<svg class="w-4 h-4 text-on-surface-variant" fill="none" id="refreshIcon" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+<path d="M21 3v5h-5"></path>
+<path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+<path d="M8 16H3v5"></path>
+</svg>
+<span>Refresh</span>
+</button>
+</div>
+<!-- Top Honest Disclaimer Banner -->
+<div class="flex items-center gap-3 px-4 py-3 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] text-[#1E40AF] text-sm">
+<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<path d="M12 16v-4"></path>
+<path d="M12 8h.01"></path>
+</svg>
+<p class="font-medium">Recorded browser events are observations requiring teacher review, not automatic proof of misconduct.</p>
+</div>
+<!-- 4 Compact KPI Cards -->
+<section aria-label="Attempt Summary Metrics" class="grid grid-cols-4 gap-4">
+<div class="bg-surface-container-lowest border border-outline-variant/80 rounded-xl p-4">
+<p class="text-xs font-medium text-on-surface-variant">Assigned</p>
+<p class="mt-1.5 text-2xl font-semibold text-on-surface tabular-nums">42</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/80 rounded-xl p-4">
+<p class="text-xs font-medium text-on-surface-variant">In Progress</p>
+<p class="mt-1.5 text-2xl font-semibold text-primary tabular-nums">24</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/80 rounded-xl p-4">
+<p class="text-xs font-medium text-on-surface-variant">Submitted</p>
+<p class="mt-1.5 text-2xl font-semibold text-on-surface tabular-nums">16</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/80 rounded-xl p-4">
+<p class="text-xs font-medium text-on-surface-variant">Flagged for Review</p>
+<p class="mt-1.5 text-2xl font-semibold text-error tabular-nums">3</p>
+</div>
+</section>
+<!-- Compact Attempts Table -->
+<section class="bg-surface-container-lowest border border-outline-variant/80 rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/80 bg-surface-container-low/60 text-xs font-medium text-on-surface-variant">
+<th class="py-3 px-4">Student Name</th>
+<th class="py-3 px-4">Attempt Status</th>
+<th class="py-3 px-4">Start Time (UTC)</th>
+<th class="py-3 px-4">Last Activity (UTC)</th>
+<th class="py-3 px-4">Saved Answers</th>
+<th class="py-3 px-4">Interruption Events</th>
+<th class="py-3 px-4 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/60 text-sm" id="attemptsTableBody">
+<!-- Selected Row: Sofia Martinez -->
+<tr class="bg-primary-fixed/20 hover:bg-primary-fixed/30 transition-colors cursor-pointer" data-student-id="2024-1102">
+<td class="py-3 px-4">
+<div class="font-medium text-on-surface">Sofia Martinez</div>
+<div class="text-xs text-on-surface-variant tabular-nums">ID: 2024-1102</div>
+</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-fixed text-on-primary-fixed">In Progress</span>
+</td>
+<td class="py-3 px-4 text-on-surface-variant tabular-nums">14:00:12</td>
+<td class="py-3 px-4 text-on-surface-variant tabular-nums">14:38:45</td>
+<td class="py-3 px-4 font-medium text-on-surface tabular-nums">18/25</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-error-container text-on-error-container">4 flagged</span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="inspect-btn text-xs font-semibold text-primary hover:underline" type="button">Inspect Log</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/70 transition-colors cursor-pointer" data-student-id="2024-1084">
+<td class="py-3 px-4">
+<div class="font-medium text-on-surface">Liam Chen</div>
+<div class="text-xs text-on-surface-variant tabular-nums">ID: 2024-1084</div>
+</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-fixed text-on-primary-fixed">In Progress</span>
+</td>
+<td class="py-3 px-4 text-on-surface-variant tabular-nums">14:00:05</td>
+<td class="py-3 px-4 text-on-surface-variant tabular-nums">14:39:02</td>
+<td class="py-3 px-4 font-medium text-on-surface tabular-nums">21/25</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface-container text-on-surface-variant">0 events</span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="inspect-btn text-xs font-semibold text-primary hover:underline" type="button">Inspect Log</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/70 transition-colors cursor-pointer" data-student-id="2024-1129">
+<td class="py-3 px-4">
+<div class="font-medium text-on-surface">Aisha Patel</div>
+<div class="text-xs text-on-surface-variant tabular-nums">ID: 2024-1129</div>
+</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-container text-on-secondary-container">Submitted</span>
+</td>
+<td class="py-3 px-4 text-on-surface-variant tabular-nums">14:00:18</td>
+<td class="py-3 px-4 text-on-surface-variant tabular-nums">14:32:10</td>
+<td class="py-3 px-4 font-medium text-on-surface tabular-nums">25/25</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface-container text-on-surface-variant">0 events</span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="inspect-btn text-xs font-semibold text-primary hover:underline" type="button">Inspect Log</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/70 transition-colors cursor-pointer" data-student-id="2024-1091">
+<td class="py-3 px-4">
+<div class="font-medium text-on-surface">Marcus Vance</div>
+<div class="text-xs text-on-surface-variant tabular-nums">ID: 2024-1091</div>
+</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-fixed text-on-primary-fixed">In Progress</span>
+</td>
+<td class="py-3 px-4 text-on-surface-variant tabular-nums">14:01:04</td>
+<td class="py-3 px-4 text-on-surface-variant tabular-nums">14:37:51</td>
+<td class="py-3 px-4 font-medium text-on-surface tabular-nums">16/25</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-fixed text-on-secondary-fixed">2 observations</span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="inspect-btn text-xs font-semibold text-primary hover:underline" type="button">Inspect Log</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low/70 transition-colors cursor-pointer" data-student-id="2024-1145">
+<td class="py-3 px-4">
+<div class="font-medium text-on-surface">Hannah Kim</div>
+<div class="text-xs text-on-surface-variant tabular-nums">ID: 2024-1145</div>
+</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface-container-high text-on-surface-variant">Auto-Submitted</span>
+</td>
+<td class="py-3 px-4 text-on-surface-variant tabular-nums">14:00:02</td>
+<td class="py-3 px-4 text-on-surface-variant tabular-nums">14:30:00</td>
+<td class="py-3 px-4 font-medium text-on-surface tabular-nums">23/25</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-error-container text-on-error-container">3 flagged</span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="inspect-btn text-xs font-semibold text-primary hover:underline" type="button">Inspect Log</button>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-surface-container-low/70 transition-colors cursor-pointer" data-student-id="2024-1067">
+<td class="py-3 px-4">
+<div class="font-medium text-on-surface">Noah Lindqvist</div>
+<div class="text-xs text-on-surface-variant tabular-nums">ID: 2024-1067</div>
+</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-container text-on-secondary-container">Submitted</span>
+</td>
+<td class="py-3 px-4 text-on-surface-variant tabular-nums">14:00:29</td>
+<td class="py-3 px-4 text-on-surface-variant tabular-nums">14:35:19</td>
+<td class="py-3 px-4 font-medium text-on-surface tabular-nums">25/25</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-fixed text-on-secondary-fixed">1 observation</span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="inspect-btn text-xs font-semibold text-primary hover:underline" type="button">Inspect Log</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<!-- Right Slide-Over Drawer ('Attempt Observation Log') -->
+<aside class="w-[380px] shrink-0 bg-surface-container-lowest border-l border-outline-variant flex flex-col h-full overflow-hidden" id="observationDrawer">
+<!-- Drawer Header -->
+<div class="px-5 py-4 border-b border-outline-variant/80 flex items-center justify-between shrink-0">
+<h2 class="text-base font-semibold text-on-surface">Attempt Observation Log</h2>
+<button aria-label="Close Drawer" class="p-1 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" id="closeDrawerBtn" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M18 6 6 18"></path>
+<path d="m6 6 12 12"></path>
+</svg>
+</button>
+</div>
+<!-- Selected Student Summary -->
+<div class="px-5 py-4 bg-surface-container-low/60 border-b border-outline-variant/80 shrink-0">
+<div class="flex items-start justify-between gap-2">
+<div>
+<h3 class="text-sm font-semibold text-on-surface" id="drawerStudentName">Sofia Martinez</h3>
+<p class="text-xs text-on-surface-variant tabular-nums mt-0.5" id="drawerStudentId">ID: 2024-1102</p>
+</div>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-fixed text-on-primary-fixed" id="drawerStudentStatus">In Progress</span>
+</div>
+</div>
+<!-- Chronological Event Timeline -->
+<div class="flex-1 overflow-y-auto px-5 py-4">
+<h4 class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-4">Chronological Events (UTC)</h4>
+<ol class="relative border-l border-outline-variant ml-2 space-y-5" id="eventTimeline">
+<li class="ml-4">
+<span class="absolute -left-1.5 mt-1 w-3 h-3 rounded-full bg-error border-2 border-surface-container-lowest"></span>
+<div class="flex items-center justify-between gap-2">
+<span class="font-mono text-xs font-medium px-2 py-0.5 rounded bg-error-container text-on-error-container">fullscreen_exited</span>
+<time class="text-xs text-on-surface-variant tabular-nums">14:18:04</time>
+</div>
+<p class="mt-1 text-xs text-on-surface-variant">Browser exited fullscreen mode.</p>
+</li>
+<li class="ml-4">
+<span class="absolute -left-1.5 mt-1 w-3 h-3 rounded-full bg-primary border-2 border-surface-container-lowest"></span>
+<div class="flex items-center justify-between gap-2">
+<span class="font-mono text-xs font-medium px-2 py-0.5 rounded bg-surface-container text-on-surface">fullscreen_restored</span>
+<time class="text-xs text-on-surface-variant tabular-nums">14:18:19</time>
+</div>
+<p class="mt-1 text-xs text-on-surface-variant">Student returned to fullscreen exam view.</p>
+</li>
+<li class="ml-4">
+<span class="absolute -left-1.5 mt-1 w-3 h-3 rounded-full bg-error border-2 border-surface-container-lowest"></span>
+<div class="flex items-center justify-between gap-2">
+<span class="font-mono text-xs font-medium px-2 py-0.5 rounded bg-error-container text-on-error-container">visibility_hidden</span>
+<time class="text-xs text-on-surface-variant tabular-nums">14:29:42</time>
+</div>
+<p class="mt-1 text-xs text-on-surface-variant">Exam tab lost focus for 11 seconds.</p>
+</li>
+<li class="ml-4">
+<span class="absolute -left-1.5 mt-1 w-3 h-3 rounded-full bg-primary border-2 border-surface-container-lowest"></span>
+<div class="flex items-center justify-between gap-2">
+<span class="font-mono text-xs font-medium px-2 py-0.5 rounded bg-surface-container text-on-surface">network_reconnected</span>
+<time class="text-xs text-on-surface-variant tabular-nums">14:35:10</time>
+</div>
+<p class="mt-1 text-xs text-on-surface-variant">Connection restored; 18/25 answers synced.</p>
+</li>
+</ol>
+</div>
+<!-- Review Note Field -->
+<div class="p-5 border-t border-outline-variant/80 bg-surface-container-lowest shrink-0 space-y-3">
+<div>
+<label class="block text-xs font-medium text-on-surface mb-1.5" for="reviewNote">Teacher Review Note</label>
+<textarea class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-2 text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary resize-none" id="reviewNote" placeholder="Add observation context or follow-up decision..." rows="3"></textarea>
+</div>
+<div class="flex items-center justify-between gap-3">
+<span class="text-xs text-primary font-medium opacity-0 transition-opacity duration-150" id="saveStatus">Note saved</span>
+<button class="px-4 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary text-sm font-medium transition-colors duration-150" id="saveNoteBtn" type="button">Save Note</button>
+</div>
+</div>
+</aside>
+</div>
+</div>
+<script>
+    (function () {
+      const rows = document.querySelectorAll('#attemptsTableBody tr');
+      const drawerName = document.getElementById('drawerStudentName');
+      const drawerId = document.getElementById('drawerStudentId');
+      const drawerStatus = document.getElementById('drawerStudentStatus');
+      const saveNoteBtn = document.getElementById('saveNoteBtn');
+      const saveStatus = document.getElementById('saveStatus');
+      const refreshBtn = document.getElementById('refreshBtn');
+      const refreshIcon = document.getElementById('refreshIcon');
+
+      rows.forEach((row) => {
+        row.addEventListener('click', () => {
+          rows.forEach((r) => r.classList.remove('bg-primary-fixed/20'));
+          row.classList.add('bg-primary-fixed/20');
+
+          const name = row.querySelector('td:first-child .font-medium').textContent;
+          const id = row.querySelector('td:first-child .text-xs').textContent;
+          const status = row.querySelector('td:nth-child(2) span').textContent;
+
+          drawerName.textContent = name;
+          drawerId.textContent = id;
+          drawerStatus.textContent = status;
+        });
+      });
+
+      saveNoteBtn.addEventListener('click', () => {
+        saveStatus.classList.remove('opacity-0');
+        setTimeout(() => {
+          saveStatus.classList.add('opacity-0');
+        }, 2000);
+      });
+
+      refreshBtn.addEventListener('click', () => {
+        refreshIcon.classList.add('animate-spin');
+        setTimeout(() => {
+          refreshIcon.classList.remove('animate-spin');
+        }, 600);
+      });
+    })();
+  </script>
+</body></html>

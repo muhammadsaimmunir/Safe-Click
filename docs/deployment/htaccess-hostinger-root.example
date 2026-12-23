@@ -1,0 +1,17 @@
+# SafeClick Hostinger Fallback Root .htaccess
+# Use ONLY if Hostinger maps public_html/ to the repository root instead of directly to /public.
+# Preferred setup: point the domain document root directly to /path/to/safeclick/public.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct web access to sensitive dotfiles, source, config, storage, and vendor directories
+    RewriteRule ^(\.env|\.git|artisan|composer\.(json|lock)|phpunit\.xml|pint\.json|package\.json|vite\.config\.js) - [F,L,NC]
+    RewriteRule ^(app|bootstrap|config|database|design|docs|resources|routes|storage|tests|vendor)(/|$) - [F,L,NC]
+
+    # Route all remaining requests cleanly into public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+Options -Indexes

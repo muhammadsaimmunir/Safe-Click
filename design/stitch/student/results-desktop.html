@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeClick Student Portal — Results</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed": "#62fae3",
+            "surface-variant": "#e0e3e5",
+            "surface-container": "#eceef0",
+            "primary-container": "#0f766e",
+            "secondary-container": "#dbe2f9",
+            "on-error": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "on-secondary-fixed": "#141b2c",
+            "inverse-surface": "#2d3133",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed-variant": "#3f4759",
+            "on-tertiary-container": "#84ffeb",
+            "tertiary-fixed-dim": "#3cddc7",
+            "tertiary-container": "#00776a",
+            "surface-container-high": "#e6e8ea",
+            "background": "#f7f9fb",
+            "surface": "#f7f9fb",
+            "on-surface-variant": "#3e4947",
+            "inverse-on-surface": "#eff1f3",
+            "surface-dim": "#d8dadc",
+            "primary-fixed": "#9cf2e8",
+            "primary": "#005c55",
+            "on-secondary-container": "#5c6477",
+            "on-secondary": "#ffffff",
+            "on-primary-container": "#a3faef",
+            "outline": "#6e7977",
+            "outline-variant": "#bdc9c6",
+            "primary-fixed-dim": "#80d5cb",
+            "on-tertiary-fixed-variant": "#005047",
+            "secondary": "#565e71",
+            "on-background": "#191c1e",
+            "tertiary": "#005c52",
+            "surface-container-highest": "#e0e3e5",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed": "#00201c",
+            "surface-container-low": "#f2f4f6",
+            "on-primary": "#ffffff",
+            "surface-tint": "#006a63",
+            "error": "#ba1a1a",
+            "inverse-primary": "#80d5cb",
+            "secondary-fixed": "#dbe2f9",
+            "error-container": "#ffdad6",
+            "on-primary-fixed-variant": "#00504a",
+            "on-surface": "#191c1e",
+            "on-primary-fixed": "#00201d",
+            "surface-bright": "#f7f9fb",
+            "secondary-fixed-dim": "#bfc6dc"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": ["Inter"],
+            "display": ["Inter"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          "fontSize": {}
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex">
+<!-- SideNavBar (240px fixed left) -->
+<aside class="w-60 h-screen fixed left-0 top-0 z-40 bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline flex flex-col justify-between p-4">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-2.5 px-2 py-2 mb-6">
+<div aria-label="SafeClick Logo" class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary shrink-0">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="18">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+<path d="m9.5 11.5 2 2 4-4"></path>
+</svg>
+</div>
+<div class="flex flex-col">
+<span class="text-lg font-bold text-on-surface dark:text-inverse-on-surface tracking-tight leading-tight">SafeClick</span>
+<span class="text-xs font-medium text-on-surface-variant dark:text-surface-variant leading-tight">Student Portal</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Student Portal Navigation" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-body text-sm font-medium text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-body text-sm font-medium text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span>My Examinations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-body text-sm font-medium text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="event">event</span>
+<span>Upcoming Exams</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded-lg font-body text-sm bg-surface-container-low text-primary dark:text-inverse-primary font-semibold transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span>Results</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-body text-sm font-medium text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span>Attempt History</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-body text-sm font-medium text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span>Profile</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-body text-sm font-medium text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Help</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Sidebar Footer -->
+<div class="px-3 py-2 border-t border-outline-variant/60">
+<p class="text-xs text-on-surface-variant">Academic Year 2025–2026</p>
+</div>
+</aside>
+<!-- Main Shell Wrapper -->
+<div class="flex-1 ml-60 flex flex-col min-h-screen">
+<!-- TopNavBar (60px sticky) -->
+<header class="w-full sticky top-0 z-30 bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline flex justify-between items-center px-6" style="height: 60px;">
+<div class="flex items-center">
+<span class="text-sm font-medium text-on-surface-variant dark:text-surface-variant">Student / <span class="text-on-surface font-semibold">Results</span></span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-body text-sm font-medium text-on-surface dark:text-inverse-on-surface">Sofia Martinez • Student</span>
+<div aria-label="Sofia Martinez avatar" class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-fixed flex items-center justify-center text-xs font-semibold">
+          SM
+        </div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 p-8 max-w-[1200px] w-full mx-auto space-y-6">
+<!-- Top Row: 2 Compact State Cards -->
+<section aria-label="Submission and Evaluation Status" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Left Card: Successful Submission Confirmation -->
+<div class="rounded-xl p-5 flex items-start gap-3.5" style="background-color: #ECFDF5; border: 1px solid #A7F3D0;">
+<div class="shrink-0 mt-0.5" style="color: #065F46;">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="20">
+<circle cx="12" cy="12" r="10"></circle>
+<path d="m9 12 2 2 4-4"></path>
+</svg>
+</div>
+<div class="space-y-1">
+<h2 class="text-sm font-semibold" style="color: #065F46;">Successful Submission Confirmation</h2>
+<p class="text-sm leading-relaxed tabular-nums" style="color: #065F46;">
+              Attempt Submitted • CS-301 Algorithms Midterm • Submitted at 14:28 UTC • Reference #ATT-8841
+            </p>
+</div>
+</div>
+<!-- Right Card: Pending Teacher Evaluation -->
+<div class="rounded-xl p-5 flex items-start gap-3.5" style="background-color: #FFFBEB; border: 1px solid #FDE68A;">
+<div class="shrink-0 mt-0.5" style="color: #B45309;">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="20">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+</div>
+<div class="space-y-1">
+<h2 class="text-sm font-semibold" style="color: #92400E;">Pending Teacher Evaluation</h2>
+<p class="text-sm leading-relaxed tabular-nums" style="color: #92400E;">
+              Written Responses Pending Review • MCQ Objective Score: 34.00 / 40.00 • Final score and pass/fail status will unlock after instructor grading and release
+            </p>
+</div>
+</div>
+</section>
+<!-- Bottom Section: Full-width Released Examination Result Card -->
+<section aria-labelledby="released-result-title" class="bg-surface-container-lowest rounded-xl p-6 space-y-6" style="border: 1px solid #E2E8F0;">
+<!-- Card Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-outline-variant/50">
+<div class="space-y-1">
+<h1 class="text-lg font-semibold text-on-surface tracking-tight" id="released-result-title">
+              Released Examination Result — CS-204 Midterm Examination
+            </h1>
+<p class="text-sm text-on-surface-variant">
+              Released on Oct 20, 2025
+            </p>
+</div>
+<div>
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold" style="background-color: #ECFDF5; color: #065F46;">
+              Passed
+            </span>
+</div>
+</div>
+<!-- 4 Metric Boxes -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="rounded-lg p-4 bg-surface-container-low/60" style="border: 1px solid #E2E8F0;">
+<p class="text-xs font-medium text-on-surface-variant mb-1.5">Objective Score</p>
+<p class="text-xl font-semibold text-on-surface tabular-nums">36.00 <span class="text-sm font-normal text-on-surface-variant">/ 40</span></p>
+</div>
+<div class="rounded-lg p-4 bg-surface-container-low/60" style="border: 1px solid #E2E8F0;">
+<p class="text-xs font-medium text-on-surface-variant mb-1.5">Written Score</p>
+<p class="text-xl font-semibold text-on-surface tabular-nums">8.50 <span class="text-sm font-normal text-on-surface-variant">/ 10</span></p>
+</div>
+<div class="rounded-lg p-4 bg-surface-container-low/60" style="border: 1px solid #E2E8F0;">
+<p class="text-xs font-medium text-on-surface-variant mb-1.5">Total Score</p>
+<p class="text-xl font-semibold text-on-surface tabular-nums">44.50 <span class="text-sm font-normal text-on-surface-variant">/ 50</span></p>
+</div>
+<div class="rounded-lg p-4 bg-surface-container-low/60" style="border: 1px solid #E2E8F0;">
+<p class="text-xs font-medium text-on-surface-variant mb-1.5">Percentage</p>
+<p class="text-xl font-semibold text-primary tabular-nums">89.0%</p>
+</div>
+</div>
+<!-- Written Question Feedback Section -->
+<div class="pt-2 space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="text-sm font-semibold text-on-surface">Written Question Feedback</h2>
+<span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold tabular-nums bg-surface-container-low text-on-surface" style="border: 1px solid #E2E8F0;">
+              8.50 / 10.00
+            </span>
+</div>
+<div class="rounded-lg p-5 space-y-4 bg-surface" style="border: 1px solid #E2E8F0;">
+<!-- Question Stem -->
+<div class="space-y-1.5">
+<p class="text-xs font-semibold text-on-surface-variant tracking-wide">Question 25</p>
+<p class="text-sm font-medium text-on-surface leading-relaxed">
+                Explain why B+ Trees achieve superior I/O performance for range-scan queries compared to standard B-Trees, addressing internal node fanout and leaf-level traversal.
+              </p>
+</div>
+<!-- Student Response Excerpt -->
+<div class="space-y-1.5 pt-3 border-t border-outline-variant/50">
+<p class="text-xs font-medium text-on-surface-variant">Your Response Excerpt</p>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                "In a B+ Tree, internal nodes store only routing keys and child pointers without full data records, which increases node fanout and reduces overall tree height. For range-scan queries, once the starting key is located in a leaf node, sequential leaf-level pointers allow linear traversal across adjacent leaves without revisiting upper internal nodes."
+              </p>
+</div>
+<!-- Instructor Written Feedback -->
+<div class="space-y-1.5 pt-3 border-t border-outline-variant/50">
+<div class="flex items-center justify-between">
+<p class="text-xs font-semibold text-primary">Instructor Feedback — Dr. Elena Rostova</p>
+</div>
+<p class="text-sm text-on-surface leading-relaxed">
+                Clear and accurate explanation of both internal node fanout and linked leaf traversal. Including a brief note on how reduced tree height directly minimizes disk page fetches during the initial point lookup would have earned full marks.
+              </p>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeClick — Teacher Portal | Overview</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-fixed": "#00201c",
+            "surface-container-high": "#e6e8ea",
+            "on-tertiary-fixed-variant": "#005047",
+            "surface-container-lowest": "#ffffff",
+            "outline-variant": "#bdc9c6",
+            "surface-container": "#eceef0",
+            "on-primary-container": "#a3faef",
+            "on-tertiary": "#ffffff",
+            "inverse-on-surface": "#eff1f3",
+            "on-background": "#191c1e",
+            "inverse-surface": "#2d3133",
+            "tertiary-fixed-dim": "#3cddc7",
+            "on-secondary": "#ffffff",
+            "outline": "#6e7977",
+            "primary-container": "#0f766e",
+            "secondary-fixed": "#dbe2f9",
+            "background": "#f7f9fb",
+            "on-secondary-container": "#5c6477",
+            "on-secondary-fixed-variant": "#3f4759",
+            "on-secondary-fixed": "#141b2c",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "secondary-fixed-dim": "#bfc6dc",
+            "on-primary-fixed-variant": "#00504a",
+            "inverse-primary": "#80d5cb",
+            "on-tertiary-container": "#84ffeb",
+            "surface-dim": "#d8dadc",
+            "surface-tint": "#006a63",
+            "on-primary": "#ffffff",
+            "tertiary-container": "#00776a",
+            "secondary-container": "#dbe2f9",
+            "surface-variant": "#e0e3e5",
+            "primary-fixed-dim": "#80d5cb",
+            "tertiary-fixed": "#62fae3",
+            "surface-container-highest": "#e0e3e5",
+            "on-primary-fixed": "#00201d",
+            "on-error-container": "#93000a",
+            "surface": "#f7f9fb",
+            "error": "#ba1a1a",
+            "on-surface": "#191c1e",
+            "primary": "#005c55",
+            "primary-fixed": "#9cf2e8",
+            "surface-bright": "#f7f9fb",
+            "tertiary": "#005c52",
+            "on-surface-variant": "#3e4947",
+            "surface-container-low": "#f2f4f6",
+            "secondary": "#565e71"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": ["Inter"],
+            "display": ["Inter"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .sidebar-collapsed {
+      width: 72px !important;
+    }
+    .sidebar-collapsed .nav-label,
+    .sidebar-collapsed .brand-text,
+    .sidebar-collapsed .sidebar-footer-text {
+      display: none;
+    }
+    .sidebar-collapsed .nav-item {
+      justify-content: center;
+      padding-left: 0;
+      padding-right: 0;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="flex h-screen w-full overflow-hidden">
+<!-- SideNavBar -->
+<aside class="flex flex-col w-[240px] h-screen shrink-0 py-4 px-3 bg-surface-container-lowest border-r border-outline-variant transition-all duration-150" id="sidebar">
+<!-- Brand Header -->
+<div class="flex items-center justify-between px-2.5 pb-4 mb-2 border-b border-outline-variant/60">
+<div class="flex items-center gap-2.5 overflow-hidden">
+<!-- SafeClick Shield-and-Cursor SVG Mark -->
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
+<svg class="text-on-primary" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+<path d="m9.5 11.5 5 2-2 1-1 2-2-5z"></path>
+</svg>
+</div>
+<div class="brand-text flex flex-col leading-tight">
+<span class="text-lg font-semibold tracking-tight text-on-surface">SafeClick</span>
+<span class="text-[11px] font-medium text-on-surface-variant">Teacher Portal</span>
+</div>
+</div>
+<button aria-label="Toggle sidebar" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" id="sidebarToggle" type="button">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="16">
+<rect height="18" rx="2" width="18" x="3" y="3"></rect>
+<path d="M9 3v18"></path>
+</svg>
+</button>
+</div>
+<!-- Navigation Items -->
+<nav aria-label="Main Navigation" class="flex-1 flex flex-col gap-1 overflow-y-auto py-1">
+<!-- 1. Overview (Active) -->
+<a class="nav-item flex items-center gap-3 px-2.5 py-2 rounded-lg text-sm bg-primary-fixed/30 text-primary font-semibold transition-colors duration-150" href="#">
+<svg class="shrink-0" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="18">
+<rect height="9" rx="1" width="7" x="3" y="3"></rect>
+<rect height="5" rx="1" width="7" x="14" y="3"></rect>
+<rect height="9" rx="1" width="7" x="14" y="12"></rect>
+<rect height="5" rx="1" width="7" x="3" y="16"></rect>
+</svg>
+<span class="nav-label truncate">Overview</span>
+</a>
+<!-- 2. Question Bank -->
+<a class="nav-item flex items-center gap-3 px-2.5 py-2 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<svg class="shrink-0" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="18">
+<circle cx="12" cy="12" r="10"></circle>
+<path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+<path d="M12 17h.01"></path>
+</svg>
+<span class="nav-label truncate">Question Bank</span>
+</a>
+<!-- 3. Import Questions -->
+<a class="nav-item flex items-center gap-3 px-2.5 py-2 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<svg class="shrink-0" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="18">
+<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+<polyline points="14 2 14 8 20 8"></polyline>
+<path d="M12 18v-6"></path>
+<path d="m9 15 3-3 3 3"></path>
+</svg>
+<span class="nav-label truncate">Import Questions</span>
+</a>
+<!-- 4. My Examinations -->
+<a class="nav-item flex items-center gap-3 px-2.5 py-2 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<svg class="shrink-0" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="18">
+<rect height="4" rx="1" ry="1" width="8" x="8" y="2"></rect>
+<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+<path d="M12 11h4"></path>
+<path d="M12 16h4"></path>
+<path d="M8 11h.01"></path>
+<path d="M8 16h.01"></path>
+</svg>
+<span class="nav-label truncate">My Examinations</span>
+</a>
+<!-- 5. Classes -->
+<a class="nav-item flex items-center gap-3 px-2.5 py-2 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<svg class="shrink-0" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="18">
+<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+<circle cx="9" cy="7" r="4"></circle>
+<path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+<path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+</svg>
+<span class="nav-label truncate">Classes</span>
+</a>
+<!-- 6. Live Attempts -->
+<a class="nav-item flex items-center gap-3 px-2.5 py-2 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<svg class="shrink-0" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="18">
+<path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path>
+<path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path>
+<circle cx="12" cy="12" r="2"></circle>
+<path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path>
+<path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path>
+</svg>
+<span class="nav-label truncate">Live Attempts</span>
+</a>
+<!-- 7. Written Evaluation -->
+<a class="nav-item flex items-center gap-3 px-2.5 py-2 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<svg class="shrink-0" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="18">
+<path d="M12 20h9"></path>
+<path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+</svg>
+<span class="nav-label truncate">Written Evaluation</span>
+</a>
+<!-- 8. Results & Analytics -->
+<a class="nav-item flex items-center gap-3 px-2.5 py-2 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<svg class="shrink-0" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="18">
+<path d="M3 3v18h18"></path>
+<path d="m19 9-5 5-4-4-3 3"></path>
+</svg>
+<span class="nav-label truncate">Results &amp; Analytics</span>
+</a>
+<!-- 9. Exports -->
+<a class="nav-item flex items-center gap-3 px-2.5 py-2 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<svg class="shrink-0" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="18">
+<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+<polyline points="7 10 12 15 17 10"></polyline>
+<line x1="12" x2="12" y1="15" y2="3"></line>
+</svg>
+<span class="nav-label truncate">Exports</span>
+</a>
+<!-- 10. Settings -->
+<a class="nav-item flex items-center gap-3 px-2.5 py-2 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<svg class="shrink-0" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="18">
+<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+<circle cx="12" cy="12" r="3"></circle>
+</svg>
+<span class="nav-label truncate">Settings</span>
+</a>
+</nav>
+<!-- Sidebar Footer Status -->
+<div class="pt-3 mt-2 border-t border-outline-variant/60 px-2">
+<div class="flex items-center gap-2 text-xs text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim shrink-0"></span>
+<span class="sidebar-footer-text truncate">Proctor Engine Online</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full h-[60px] px-6 bg-surface-container-lowest border-b border-outline-variant shrink-0">
+<!-- Breadcrumbs -->
+<div class="flex items-center gap-2 text-sm">
+<span class="text-on-surface-variant font-medium">Teacher</span>
+<span class="text-outline">/</span>
+<span class="text-on-surface font-semibold">Overview</span>
+</div>
+<!-- Account Menu -->
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-sm text-on-surface hover:bg-surface-container transition-colors duration-150" type="button">
+<svg class="text-on-surface-variant" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="18">
+<circle cx="12" cy="12" r="10"></circle>
+<circle cx="12" cy="10" r="3"></circle>
+<path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"></path>
+</svg>
+<span class="font-medium text-on-surface">Dr. Elena Rostova</span>
+<span class="text-outline">•</span>
+<span class="text-on-surface-variant">Teacher</span>
+<svg class="text-on-surface-variant ml-0.5" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="14">
+<path d="m6 9 6 6 6-6"></path>
+</svg>
+</button>
+</div>
+</header>
+<!-- Scrollable Main Canvas -->
+<main class="flex-1 overflow-y-auto bg-surface p-6">
+<div class="max-w-[1440px] mx-auto flex flex-col gap-6">
+<!-- Page Header -->
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div>
+<h1 class="text-xl font-semibold tracking-tight text-on-surface">Overview</h1>
+<p class="text-sm text-on-surface-variant mt-0.5">Academic examination status, live proctoring, and evaluation queue.</p>
+</div>
+<div class="flex items-center gap-2.5">
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container transition-colors duration-150" type="button">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="16">
+<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+<polyline points="7 10 12 15 17 10"></polyline>
+<line x1="12" x2="12" y1="15" y2="3"></line>
+</svg>
+<span>Export Report</span>
+</button>
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium bg-primary-container text-on-primary hover:bg-primary transition-colors duration-150" type="button">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="16">
+<path d="M5 12h14"></path>
+<path d="M12 5v14"></path>
+</svg>
+<span>New Examination</span>
+</button>
+</div>
+</div>
+<!-- Top Row: 4 Compact KPI Cards -->
+<section aria-label="Key Performance Indicators" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- KPI 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-on-surface-variant">Active Examinations</span>
+<span class="p-1.5 rounded-lg bg-primary-fixed/30 text-primary">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="16">
+<path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path>
+<path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path>
+<circle cx="12" cy="12" r="2"></circle>
+<path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path>
+<path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path>
+</svg>
+</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="text-2xl font-semibold tracking-tight text-on-surface tabular-nums">2</span>
+<span class="inline-flex items-center gap-1.5 text-xs font-medium text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>
+                  Live now
+                </span>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-on-surface-variant">Upcoming Exams</span>
+<span class="p-1.5 rounded-lg bg-surface-container text-on-surface-variant">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="16">
+<rect height="18" rx="2" ry="2" width="18" x="3" y="4"></rect>
+<line x1="16" x2="16" y1="2" y2="6"></line>
+<line x1="8" x2="8" y1="2" y2="6"></line>
+<line x1="3" x2="21" y1="10" y2="10"></line>
+</svg>
+</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="text-2xl font-semibold tracking-tight text-on-surface tabular-nums">3</span>
+<span class="text-xs text-on-surface-variant tabular-nums">Next in 4h 20m</span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-on-surface-variant">Pending Written Grading</span>
+<span class="p-1.5 rounded-lg bg-surface-container text-on-surface-variant">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="16">
+<path d="M12 20h9"></path>
+<path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+</svg>
+</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="text-2xl font-semibold tracking-tight text-on-surface tabular-nums">18</span>
+<span class="text-xs text-on-surface-variant">Across 2 exams</span>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-on-surface-variant">Participation Rate</span>
+<span class="p-1.5 rounded-lg bg-primary-fixed/30 text-primary">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="16">
+<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+<polyline points="22 4 12 14.01 9 11.01"></polyline>
+</svg>
+</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="text-2xl font-semibold tracking-tight text-on-surface tabular-nums">94.2%</span>
+<span class="text-xs font-medium text-primary tabular-nums">+2.1% vs last term</span>
+</div>
+</div>
+</section>
+<!-- Middle Row: Table (8 cols) + Chart Summary Card (4 cols) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Active & Upcoming Examinations Table -->
+<div class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl flex flex-col overflow-hidden">
+<div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant/60">
+<div>
+<h2 class="text-sm font-semibold text-on-surface">Active &amp; Upcoming Examinations</h2>
+<p class="text-xs text-on-surface-variant mt-0.5">Real-time proctoring windows and scheduled assessments</p>
+</div>
+<a class="text-xs font-medium text-primary hover:underline" href="#">View all</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/60 bg-surface-container-low/60 text-[11px] font-semibold text-on-surface-variant uppercase tracking-wider">
+<th class="py-2.5 px-5">Exam Title</th>
+<th class="py-2.5 px-4">Class</th>
+<th class="py-2.5 px-4">Window UTC</th>
+<th class="py-2.5 px-4">Participation</th>
+<th class="py-2.5 px-4">Status</th>
+<th class="py-2.5 px-5 text-right">Monitor</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50 text-sm">
+<tr class="hover:bg-surface-container-low/40 transition-colors duration-150">
+<td class="py-3 px-5 font-medium text-on-surface">CS-301: Algorithms Midterm</td>
+<td class="py-3 px-4 text-on-surface-variant">CS-301-A</td>
+<td class="py-3 px-4 text-on-surface-variant tabular-nums text-xs">14:00 – 16:00</td>
+<td class="py-3 px-4 text-on-surface tabular-nums">84 / 86</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium bg-primary-fixed/40 text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>
+                          Active
+                        </span>
+</td>
+<td class="py-3 px-5 text-right">
+<button class="inline-flex items-center gap-1 text-xs font-medium text-primary hover:text-primary-container" type="button">
+<span>Monitor</span>
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="14">
+<path d="M5 12h14"></path>
+<path d="m12 5 7 7-7 7"></path>
+</svg>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors duration-150">
+<td class="py-3 px-5 font-medium text-on-surface">DS-204: Statistical Inference Quiz</td>
+<td class="py-3 px-4 text-on-surface-variant">DS-204-B</td>
+<td class="py-3 px-4 text-on-surface-variant tabular-nums text-xs">14:30 – 15:30</td>
+<td class="py-3 px-4 text-on-surface tabular-nums">41 / 45</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium bg-primary-fixed/40 text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>
+                          Active
+                        </span>
+</td>
+<td class="py-3 px-5 text-right">
+<button class="inline-flex items-center gap-1 text-xs font-medium text-primary hover:text-primary-container" type="button">
+<span>Monitor</span>
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="14">
+<path d="M5 12h14"></path>
+<path d="m12 5 7 7-7 7"></path>
+</svg>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors duration-150">
+<td class="py-3 px-5 font-medium text-on-surface">SE-402: Distributed Systems</td>
+<td class="py-3 px-4 text-on-surface-variant">SE-402-A</td>
+<td class="py-3 px-4 text-on-surface-variant tabular-nums text-xs">18:30 – 20:30</td>
+<td class="py-3 px-4 text-on-surface-variant tabular-nums">0 / 62</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-surface-container text-on-surface-variant">
+                          Upcoming
+                        </span>
+</td>
+<td class="py-3 px-5 text-right">
+<button class="inline-flex items-center gap-1 text-xs font-medium text-on-surface-variant hover:text-on-surface" type="button">
+<span>Setup</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors duration-150">
+<td class="py-3 px-5 font-medium text-on-surface">CS-105: Discrete Mathematics</td>
+<td class="py-3 px-4 text-on-surface-variant">CS-105-C</td>
+<td class="py-3 px-4 text-on-surface-variant tabular-nums text-xs">Tomorrow 09:00</td>
+<td class="py-3 px-4 text-on-surface-variant tabular-nums">0 / 110</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-surface-container text-on-surface-variant">
+                          Upcoming
+                        </span>
+</td>
+<td class="py-3 px-5 text-right">
+<button class="inline-flex items-center gap-1 text-xs font-medium text-on-surface-variant hover:text-on-surface" type="button">
+<span>Setup</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors duration-150">
+<td class="py-3 px-5 font-medium text-on-surface">AI-310: Neural Networks Lab</td>
+<td class="py-3 px-4 text-on-surface-variant">AI-310-A</td>
+<td class="py-3 px-4 text-on-surface-variant tabular-nums text-xs">Oct 28 13:00</td>
+<td class="py-3 px-4 text-on-surface-variant tabular-nums">0 / 54</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-surface-container text-on-surface-variant">
+                          Upcoming
+                        </span>
+</td>
+<td class="py-3 px-5 text-right">
+<button class="inline-flex items-center gap-1 text-xs font-medium text-on-surface-variant hover:text-on-surface" type="button">
+<span>Setup</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Participation & Grading Progress Summary Card -->
+<div class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col justify-between gap-5">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="text-sm font-semibold text-on-surface">Participation &amp; Grading Progress</h2>
+<p class="text-xs text-on-surface-variant mt-0.5">Current term completion metrics</p>
+</div>
+<span class="text-xs font-medium text-primary bg-primary-fixed/30 px-2 py-0.5 rounded-md">Fall 2025</span>
+</div>
+<!-- Chart.js Style Visual Bar/Donut Representation -->
+<div class="flex items-center gap-5 py-2">
+<div class="relative w-28 h-28 shrink-0">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 36 36">
+<circle class="stroke-surface-container" cx="18" cy="18" fill="none" r="15.9155" stroke-width="3.2"></circle>
+<circle class="stroke-primary-container" cx="18" cy="18" fill="none" r="15.9155" stroke-dasharray="94.2, 100" stroke-linecap="round" stroke-width="3.2"></circle>
+<circle class="stroke-surface-container" cx="18" cy="18" fill="none" r="11.5" stroke-width="2.8"></circle>
+<circle class="stroke-tertiary-fixed-dim" cx="18" cy="18" fill="none" r="11.5" stroke-dasharray="82, 100" stroke-linecap="round" stroke-width="2.8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-base font-semibold text-on-surface tabular-nums">94.2%</span>
+<span class="text-[10px] text-on-surface-variant">Attended</span>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-3">
+<div>
+<div class="flex items-center justify-between text-xs mb-1">
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+                        Participation
+                      </span>
+<span class="font-semibold text-on-surface tabular-nums">94.2%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 94.2%"></div>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between text-xs mb-1">
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+                        Graded Scripts
+                      </span>
+<span class="font-semibold text-on-surface tabular-nums">82.0%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-fixed-dim rounded-full" style="width: 82%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Summary -->
+<div class="pt-3 border-t border-outline-variant/60 flex items-center justify-between text-xs text-on-surface-variant">
+<span>125 / 131 active examinees</span>
+<span class="font-medium text-on-surface tabular-nums">18 scripts left</span>
+</div>
+</div>
+</section>
+<!-- Bottom Row: Pending Grading Queue & Recent Teacher Activity -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Pending Grading Queue -->
+<div class="lg:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-xl flex flex-col overflow-hidden">
+<div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant/60">
+<div>
+<h2 class="text-sm font-semibold text-on-surface">Pending Grading Queue</h2>
+<p class="text-xs text-on-surface-variant mt-0.5">Written responses awaiting manual evaluation</p>
+</div>
+<span class="text-xs font-medium text-on-surface-variant tabular-nums">18 total</span>
+</div>
+<div class="divide-y divide-outline-variant/50">
+<div class="flex items-center justify-between px-5 py-3.5 hover:bg-surface-container-low/40 transition-colors duration-150">
+<div class="flex flex-col gap-0.5">
+<span class="text-sm font-medium text-on-surface">CS-301: Algorithms Midterm — Q4 Proof</span>
+<span class="text-xs text-on-surface-variant tabular-nums">12 submissions • Submitted 25m ago</span>
+</div>
+<button class="px-3 py-1.5 rounded-lg text-xs font-medium bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container transition-colors duration-150" type="button">
+                    Evaluate
+                  </button>
+</div>
+<div class="flex items-center justify-between px-5 py-3.5 hover:bg-surface-container-low/40 transition-colors duration-150">
+<div class="flex flex-col gap-0.5">
+<span class="text-sm font-medium text-on-surface">DS-204: Statistical Inference — Essay</span>
+<span class="text-xs text-on-surface-variant tabular-nums">6 submissions • Submitted 1h ago</span>
+</div>
+<button class="px-3 py-1.5 rounded-lg text-xs font-medium bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container transition-colors duration-150" type="button">
+                    Evaluate
+                  </button>
+</div>
+</div>
+</div>
+<!-- Recent Teacher Activity Feed -->
+<div class="lg:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-xl flex flex-col overflow-hidden">
+<div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant/60">
+<div>
+<h2 class="text-sm font-semibold text-on-surface">Recent Teacher Activity</h2>
+<p class="text-xs text-on-surface-variant mt-0.5">Audit log of your recent portal actions</p>
+</div>
+<a class="text-xs font-medium text-primary hover:underline" href="#">Full log</a>
+</div>
+<div class="divide-y divide-outline-variant/50">
+<div class="flex items-start gap-3 px-5 py-3.5">
+<span class="p-1.5 rounded-lg bg-primary-fixed/30 text-primary mt-0.5 shrink-0">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="14">
+<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+<polyline points="22 4 12 14.01 9 11.01"></polyline>
+</svg>
+</span>
+<div class="flex-1 min-w-0">
+<p class="text-sm text-on-surface">Published <span class="font-medium">CS-301: Algorithms Midterm</span> for 86 students</p>
+<span class="text-xs text-on-surface-variant tabular-nums">Today, 13:45 UTC</span>
+</div>
+</div>
+<div class="flex items-start gap-3 px-5 py-3.5">
+<span class="p-1.5 rounded-lg bg-surface-container text-on-surface-variant mt-0.5 shrink-0">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="14">
+<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+<polyline points="14 2 14 8 20 8"></polyline>
+</svg>
+</span>
+<div class="flex-1 min-w-0">
+<p class="text-sm text-on-surface">Imported <span class="font-medium">42 MCQ items</span> into Question Bank (SE-402)</p>
+<span class="text-xs text-on-surface-variant tabular-nums">Yesterday, 17:12 UTC</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</div>
+<script>
+    (function () {
+      const sidebar = document.getElementById('sidebar');
+      const toggleBtn = document.getElementById('sidebarToggle');
+      if (sidebar && toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          sidebar.classList.toggle('sidebar-collapsed');
+        });
+      }
+    })();
+  </script>
+</body></html>

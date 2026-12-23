@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Users — SafeClick Administrator Portal</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#bfc6dc",
+            "on-tertiary-fixed-variant": "#005047",
+            "surface-container-highest": "#e0e3e5",
+            "tertiary-container": "#00776a",
+            "on-surface-variant": "#3e4947",
+            "on-tertiary-fixed": "#00201c",
+            "secondary-fixed": "#dbe2f9",
+            "secondary": "#565e71",
+            "secondary-container": "#dbe2f9",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed": "#141b2c",
+            "outline-variant": "#bdc9c6",
+            "primary-container": "#0f766e",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#84ffeb",
+            "surface": "#f7f9fb",
+            "on-surface": "#191c1e",
+            "surface-container": "#eceef0",
+            "primary-fixed": "#9cf2e8",
+            "inverse-primary": "#80d5cb",
+            "tertiary-fixed-dim": "#3cddc7",
+            "background": "#f7f9fb",
+            "surface-variant": "#e0e3e5",
+            "on-primary-fixed-variant": "#00504a",
+            "surface-container-low": "#f2f4f6",
+            "on-error-container": "#93000a",
+            "outline": "#6e7977",
+            "on-secondary-fixed-variant": "#3f4759",
+            "on-primary-container": "#a3faef",
+            "surface-dim": "#d8dadc",
+            "inverse-on-surface": "#eff1f3",
+            "inverse-surface": "#2d3133",
+            "surface-tint": "#006a63",
+            "surface-container-high": "#e6e8ea",
+            "on-secondary": "#ffffff",
+            "tertiary": "#005c52",
+            "on-primary-fixed": "#00201d",
+            "primary-fixed-dim": "#80d5cb",
+            "error": "#ba1a1a",
+            "on-secondary-container": "#5c6477",
+            "on-primary": "#ffffff",
+            "surface-bright": "#f7f9fb",
+            "on-background": "#191c1e",
+            "on-error": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-fixed": "#62fae3",
+            "primary": "#005c55"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": ["Inter"],
+            "display": ["Inter"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="min-h-screen flex">
+<!-- Left Sidebar (240px collapsible) -->
+<aside class="w-60 bg-surface-container-lowest border-r border-outline-variant/60 flex flex-col shrink-0 transition-all duration-200 select-none" id="sidebar">
+<!-- Brand Header -->
+<div class="h-[60px] px-4 flex items-center justify-between border-b border-outline-variant/50">
+<a class="flex items-center gap-2.5 overflow-hidden" href="#">
+<!-- SafeClick Shield-and-Cursor SVG Mark -->
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
+<svg class="w-4 h-4 text-on-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+<path d="m10 10 5 2-2 1 1 3-2-1-2 2v-7z"></path>
+</svg>
+</div>
+<span class="sidebar-label text-base font-bold tracking-tight text-on-surface whitespace-nowrap">SafeClick</span>
+</a>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" id="collapseSidebarBtn" title="Collapse sidebar" type="button">
+<i class="w-4 h-4" data-lucide="panel-left-close"></i>
+</button>
+</div>
+<!-- Navigation -->
+<nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" href="#">
+<i class="w-4 h-4 shrink-0" data-lucide="layout-dashboard"></i>
+<span class="sidebar-label truncate">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold bg-primary-fixed/40 text-primary transition-colors" href="#">
+<i class="w-4 h-4 shrink-0 text-primary-container" data-lucide="users"></i>
+<span class="sidebar-label truncate">Users</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" href="#">
+<i class="w-4 h-4 shrink-0" data-lucide="shield-check"></i>
+<span class="sidebar-label truncate">Roles &amp; Permissions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" href="#">
+<i class="w-4 h-4 shrink-0" data-lucide="book-open"></i>
+<span class="sidebar-label truncate">Subjects</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" href="#">
+<i class="w-4 h-4 shrink-0" data-lucide="layers"></i>
+<span class="sidebar-label truncate">Domains &amp; Topics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" href="#">
+<i class="w-4 h-4 shrink-0" data-lucide="graduation-cap"></i>
+<span class="sidebar-label truncate">Classes &amp; Groups</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" href="#">
+<i class="w-4 h-4 shrink-0" data-lucide="file-check-2"></i>
+<span class="sidebar-label truncate">Examinations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" href="#">
+<i class="w-4 h-4 shrink-0" data-lucide="bar-chart-3"></i>
+<span class="sidebar-label truncate">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" href="#">
+<i class="w-4 h-4 shrink-0" data-lucide="scroll-text"></i>
+<span class="sidebar-label truncate">Audit Logs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" href="#">
+<i class="w-4 h-4 shrink-0" data-lucide="settings"></i>
+<span class="sidebar-label truncate">System Settings</span>
+</a>
+</nav>
+<!-- Sidebar Footer -->
+<div class="p-3 border-t border-outline-variant/50">
+<div class="flex items-center gap-2.5 px-2 py-1.5 rounded-lg bg-surface-container-low">
+<span class="w-2 h-2 rounded-full bg-primary-container shrink-0"></span>
+<span class="sidebar-label text-xs font-medium text-on-surface-variant truncate">Academic Term: Fall 2025</span>
+</div>
+</div>
+</aside>
+<!-- Main Workspace -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- 60px Topbar -->
+<header class="h-[60px] bg-surface-container-lowest border-b border-outline-variant/60 px-6 flex items-center justify-between shrink-0">
+<!-- Breadcrumbs -->
+<div class="flex items-center gap-2 text-sm">
+<span class="text-on-surface-variant font-medium">Admin</span>
+<i class="w-3.5 h-3.5 text-outline" data-lucide="chevron-right"></i>
+<span class="text-on-surface font-semibold">Users</span>
+</div>
+<!-- Global Search & Account Menu -->
+<div class="flex items-center gap-4">
+<div class="relative w-80">
+<i class="w-4 h-4 text-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" data-lucide="search"></i>
+<input class="w-full h-9 pl-9 pr-12 text-sm bg-surface-container-low border border-outline-variant/60 rounded-lg text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" placeholder="Search users, exams, or logs..." type="text"/>
+<kbd class="absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[11px] font-medium text-on-surface-variant bg-surface-container-lowest border border-outline-variant/70 rounded">⌘K</kbd>
+</div>
+<div class="h-5 w-px bg-outline-variant/60"></div>
+<button class="flex items-center gap-2.5 py-1 px-2 rounded-lg hover:bg-surface-container-low transition-colors" type="button">
+<div class="w-7 h-7 rounded-full bg-primary-container text-on-primary text-xs font-semibold flex items-center justify-center">
+              TM
+            </div>
+<span class="text-sm font-medium text-on-surface">Dr. Tariq Mahmood <span class="text-outline font-normal mx-1">•</span> <span class="text-on-surface-variant font-normal">Admin</span></span>
+<i class="w-3.5 h-3.5 text-outline" data-lucide="chevron-down"></i>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 p-6 max-w-[1440px] w-full mx-auto space-y-5">
+<!-- Page Header Row -->
+<div class="flex items-center justify-between">
+<div>
+<h1 class="text-xl font-semibold tracking-tight text-on-surface">Users</h1>
+<p class="text-sm text-on-surface-variant mt-0.5">Manage administrator, instructor, and student accounts across your institution.</p>
+</div>
+<button class="inline-flex items-center gap-2 h-9 px-4 rounded-lg bg-primary-container hover:bg-primary text-on-primary text-sm font-medium transition-colors active:scale-95" id="openCreateDrawerBtn" type="button">
+<i class="w-4 h-4" data-lucide="plus"></i>
+<span>Create User</span>
+</button>
+</div>
+<!-- Filter Toolbar -->
+<div class="flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-3 flex-1 min-w-[320px]">
+<div class="relative w-72">
+<i class="w-4 h-4 text-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" data-lucide="search"></i>
+<input class="w-full h-9 pl-9 pr-3 text-sm bg-surface-container-lowest border border-outline-variant/80 rounded-lg text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="tableSearchInput" placeholder="Search by name or email..." type="text"/>
+</div>
+<select class="h-9 pl-3 pr-8 text-sm bg-surface-container-lowest border border-outline-variant/80 rounded-lg text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="roleFilter">
+<option value="All">All Roles</option>
+<option value="Admin">Admin</option>
+<option value="Teacher">Teacher</option>
+<option value="Student">Student</option>
+</select>
+<select class="h-9 pl-3 pr-8 text-sm bg-surface-container-lowest border border-outline-variant/80 rounded-lg text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="statusFilter">
+<option value="All">All Statuses</option>
+<option value="Active">Active</option>
+<option value="Inactive">Inactive</option>
+</select>
+</div>
+<div class="text-xs font-medium text-on-surface-variant tabular-nums">
+<span id="visibleCountLabel">8</span> results shown
+          </div>
+</div>
+<!-- Users Data Table Card -->
+<div class="bg-surface-container-lowest border border-outline-variant/70 rounded-lg overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/60 bg-surface-container-low/60 text-xs font-semibold text-on-surface-variant uppercase tracking-wider">
+<th class="py-3 px-4">Name</th>
+<th class="py-3 px-4">Email</th>
+<th class="py-3 px-4">Role</th>
+<th class="py-3 px-4">Status</th>
+<th class="py-3 px-4">Last Login (UTC)</th>
+<th class="py-3 px-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50 text-sm" id="usersTableBody">
+<!-- Rows populated by JS -->
+</tbody>
+</table>
+</div>
+<!-- Table Footer & Pagination -->
+<div class="px-4 py-3 border-t border-outline-variant/60 bg-surface-container-lowest flex items-center justify-between">
+<p class="text-xs text-on-surface-variant tabular-nums">
+              Showing <span class="font-medium text-on-surface">1–20</span> of <span class="font-medium text-on-surface">1,248</span> users
+            </p>
+<div class="flex items-center gap-1">
+<button class="h-8 px-2.5 text-xs font-medium text-on-surface-variant bg-surface-container-lowest border border-outline-variant/70 rounded-lg hover:bg-surface-container-low transition-colors disabled:opacity-50" disabled="" type="button">
+                Previous
+              </button>
+<button class="h-8 w-8 text-xs font-semibold text-on-primary bg-primary-container rounded-lg" type="button">
+                1
+              </button>
+<button class="h-8 w-8 text-xs font-medium text-on-surface-variant hover:bg-surface-container-low rounded-lg transition-colors" type="button">
+                2
+              </button>
+<button class="h-8 w-8 text-xs font-medium text-on-surface-variant hover:bg-surface-container-low rounded-lg transition-colors" type="button">
+                3
+              </button>
+<button class="h-8 px-2.5 text-xs font-medium text-on-surface-variant bg-surface-container-lowest border border-outline-variant/70 rounded-lg hover:bg-surface-container-low transition-colors" type="button">
+                Next
+              </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+<!-- Slide-Over Right Drawer: Create / Edit User -->
+<div class="fixed inset-0 bg-on-surface/25 z-40 hidden transition-opacity" id="userDrawerBackdrop"></div>
+<aside class="fixed top-0 right-0 h-full w-full max-w-md bg-surface-container-lowest border-l border-outline-variant/70 z-50 transform translate-x-full transition-transform duration-200 flex flex-col" id="userDrawer">
+<div class="h-[60px] px-6 border-b border-outline-variant/60 flex items-center justify-between shrink-0">
+<h2 class="text-base font-semibold text-on-surface" id="drawerTitle">Create User</h2>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" id="closeDrawerBtn" type="button">
+<i class="w-4 h-4" data-lucide="x"></i>
+</button>
+</div>
+<form class="flex-1 p-6 space-y-5 overflow-y-auto" id="userForm">
+<div>
+<label class="block text-xs font-semibold text-on-surface mb-1.5" for="userNameInput">Full Name</label>
+<input class="w-full h-9 px-3 text-sm bg-surface-container-lowest border border-outline-variant/80 rounded-lg text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="userNameInput" placeholder="e.g., Dr. Elena Rostova" required="" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-semibold text-on-surface mb-1.5" for="userEmailInput">Email Address</label>
+<input class="w-full h-9 px-3 text-sm bg-surface-container-lowest border border-outline-variant/80 rounded-lg text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="userEmailInput" placeholder="e.g., e.rostova@university.edu" required="" type="email"/>
+</div>
+<div>
+<label class="block text-xs font-semibold text-on-surface mb-1.5" for="userRoleSelect">Role</label>
+<select class="w-full h-9 px-3 text-sm bg-surface-container-lowest border border-outline-variant/80 rounded-lg text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="userRoleSelect">
+<option value="Admin">Admin</option>
+<option value="Teacher">Teacher</option>
+<option selected="" value="Student">Student</option>
+</select>
+</div>
+<div class="flex items-center justify-between py-2 px-3 rounded-lg bg-surface-container-low border border-outline-variant/50">
+<div>
+<span class="block text-xs font-semibold text-on-surface">Account Status</span>
+<span class="block text-xs text-on-surface-variant">Allow user to sign in and access examinations</span>
+</div>
+<button aria-checked="true" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-200 focus:outline-none" id="statusToggleBtn" role="switch" type="button">
+<span class="pointer-events-none inline-block h-4 w-4 transform rounded-full bg-on-primary transition duration-200 translate-x-4" id="statusToggleKnob"></span>
+</button>
+</div>
+<div>
+<label class="block text-xs font-semibold text-on-surface mb-1.5" for="userPasswordInput">Initial Password</label>
+<input class="w-full h-9 px-3 text-sm bg-surface-container-lowest border border-outline-variant/80 rounded-lg text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="userPasswordInput" placeholder="Minimum 12 characters" type="password"/>
+<p class="text-[11px] text-on-surface-variant mt-1.5">User will be prompted to update their password on first sign-in.</p>
+</div>
+</form>
+<div class="px-6 py-4 border-t border-outline-variant/60 bg-surface-container-low/50 flex items-center justify-end gap-2.5 shrink-0">
+<button class="h-9 px-4 rounded-lg border border-outline-variant/80 bg-surface-container-lowest text-sm font-medium text-on-surface hover:bg-surface-container-low transition-colors" id="cancelDrawerBtn" type="button">
+        Cancel
+      </button>
+<button class="h-9 px-4 rounded-lg bg-primary-container hover:bg-primary text-on-primary text-sm font-medium transition-colors" form="userForm" id="saveUserBtn" type="submit">
+        Save User
+      </button>
+</div>
+</aside>
+<!-- Confirmation Dialog: Deactivate User Account -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/30 p-4" id="deactivateModal">
+<div class="w-full max-w-sm bg-surface-container-lowest border border-outline-variant/70 rounded-xl p-5 space-y-4">
+<div class="flex items-start gap-3">
+<div class="w-9 h-9 rounded-lg bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+<i class="w-4 h-4" data-lucide="alert-triangle"></i>
+</div>
+<div>
+<h3 class="text-sm font-semibold text-on-surface">Deactivate User Account</h3>
+<p class="text-xs text-on-surface-variant mt-1 leading-relaxed">
+            Are you sure you want to deactivate <span class="font-semibold text-on-surface" id="deactivateTargetName">this account</span>? They will immediately lose access to SafeClick examinations and portals.
+          </p>
+</div>
+</div>
+<div class="flex items-center justify-end gap-2 pt-1">
+<button class="h-8 px-3 rounded-lg border border-outline-variant/80 bg-surface-container-lowest text-xs font-medium text-on-surface hover:bg-surface-container-low transition-colors" id="cancelDeactivateBtn" type="button">
+          Cancel
+        </button>
+<button class="h-8 px-3 rounded-lg bg-error text-on-error text-xs font-medium hover:opacity-90 transition-opacity" id="confirmDeactivateBtn" type="button">
+          Deactivate
+        </button>
+</div>
+</div>
+</div>
+<script>
+    const usersData = [
+      { id: 1, name: "Dr. Tariq Mahmood", email: "t.mahmood@safeclick.edu", role: "Admin", status: "Active", lastLogin: "2025-05-14 09:42 UTC" },
+      { id: 2, name: "Prof. Elena Rostova", email: "e.rostova@safeclick.edu", role: "Teacher", status: "Active", lastLogin: "2025-05-14 08:15 UTC" },
+      { id: 3, name: "Dr. Marcus Vance", email: "m.vance@safeclick.edu", role: "Teacher", status: "Active", lastLogin: "2025-05-13 17:30 UTC" },
+      { id: 4, name: "Amina Patel", email: "a.patel24@student.safeclick.edu", role: "Student", status: "Active", lastLogin: "2025-05-14 10:04 UTC" },
+      { id: 5, name: "Lucas Meyer", email: "l.meyer25@student.safeclick.edu", role: "Student", status: "Active", lastLogin: "2025-05-12 14:22 UTC" },
+      { id: 6, name: "Sarah Jenkins", email: "s.jenkins@safeclick.edu", role: "Admin", status: "Active", lastLogin: "2025-05-14 07:50 UTC" },
+      { id: 7, name: "Kenji Takahashi", email: "k.takahashi@student.safeclick.edu", role: "Student", status: "Inactive", lastLogin: "2025-04-28 11:19 UTC" },
+      { id: 8, name: "Dr. Nadia Al-Mansoor", email: "n.almansoor@safeclick.edu", role: "Teacher", status: "Active", lastLogin: "2025-05-13 19:05 UTC" }
+    ];
+
+    const tableBody = document.getElementById("usersTableBody");
+    const searchInput = document.getElementById("tableSearchInput");
+    const roleFilter = document.getElementById("roleFilter");
+    const statusFilter = document.getElementById("statusFilter");
+    const visibleCountLabel = document.getElementById("visibleCountLabel");
+
+    function getRoleBadge(role) {
+      if (role === "Admin") {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-fixed/50 text-on-primary-fixed-variant border border-primary-container/20">
+          <i data-lucide="shield" class="w-3 h-3"></i>Admin
+        </span>`;
+      }
+      if (role === "Teacher") {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-container text-on-secondary-fixed-variant border border-outline-variant/40">
+          <i data-lucide="book-open" class="w-3 h-3"></i>Teacher
+        </span>`;
+      }
+      return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface-container text-on-surface-variant border border-outline-variant/50">
+        <i data-lucide="graduation-cap" class="w-3 h-3"></i>Student
+      </span>`;
+    }
+
+    function getStatusPill(status) {
+      if (status === "Active") {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-fixed/40 text-primary">
+          <span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>Active
+        </span>`;
+      }
+      return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface-container text-on-surface-variant">
+        <span class="w-1.5 h-1.5 rounded-full bg-outline"></span>Inactive
+      </span>`;
+    }
+
+    function renderTable() {
+      const query = searchInput.value.toLowerCase().trim();
+      const roleVal = roleFilter.value;
+      const statusVal = statusFilter.value;
+
+      const filtered = usersData.filter(u => {
+        const matchesQuery = u.name.toLowerCase().includes(query) || u.email.toLowerCase().includes(query);
+        const matchesRole = roleVal === "All" || u.role === roleVal;
+        const matchesStatus = statusVal === "All" || u.status === statusVal;
+        return matchesQuery && matchesRole && matchesStatus;
+      });
+
+      visibleCountLabel.textContent = filtered.length;
+
+      tableBody.innerHTML = filtered.map(user => `
+        <tr class="hover:bg-surface-container-low/50 transition-colors">
+          <td class="py-3 px-4 font-medium text-on-surface whitespace-nowrap">${user.name}</td>
+          <td class="py-3 px-4 text-on-surface-variant whitespace-nowrap">${user.email}</td>
+          <td class="py-3 px-4 whitespace-nowrap">${getRoleBadge(user.role)}</td>
+          <td class="py-3 px-4 whitespace-nowrap">${getStatusPill(user.status)}</td>
+          <td class="py-3 px-4 text-on-surface-variant tabular-nums whitespace-nowrap">${user.lastLogin}</td>
+          <td class="py-3 px-4 text-right whitespace-nowrap relative">
+            <div class="inline-block relative">
+              <button type="button" onclick="toggleActionMenu(${user.id}, event)" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+                <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+              </button>
+              <div id="actionMenu-${user.id}" class="action-menu hidden absolute right-0 mt-1 w-40 bg-surface-container-lowest border border-outline-variant/70 rounded-lg py-1 z-30 text-left">
+                <button type="button" onclick="openEditDrawer(${user.id})" class="w-full px-3 py-1.5 text-xs font-medium text-on-surface hover:bg-surface-container-low flex items-center gap-2">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5 text-on-surface-variant"></i>Edit
+                </button>
+                <button type="button" onclick="openEditDrawer(${user.id})" class="w-full px-3 py-1.5 text-xs font-medium text-on-surface hover:bg-surface-container-low flex items-center gap-2">
+                  <i data-lucide="shield" class="w-3.5 h-3.5 text-on-surface-variant"></i>Assign Role
+                </button>
+                <div class="my-1 border-t border-outline-variant/50"></div>
+                <button type="button" onclick="openDeactivateModal(${user.id})" class="w-full px-3 py-1.5 text-xs font-medium text-error hover:bg-error-container/40 flex items-center gap-2">
+                  <i data-lucide="user-x" class="w-3.5 h-3.5"></i>Deactivate
+                </button>
+              </div>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+
+      lucide.createIcons();
+    }
+
+    // Action menu toggle
+    window.toggleActionMenu = function(id, event) {
+      event.stopPropagation();
+      document.querySelectorAll(".action-menu").forEach(m => {
+        if (m.id !== `actionMenu-${id}`) m.classList.add("hidden");
+      });
+      const menu = document.getElementById(`actionMenu-${id}`);
+      if (menu) menu.classList.toggle("hidden");
+    };
+
+    document.addEventListener("click", () => {
+      document.querySelectorAll(".action-menu").forEach(m => m.classList.add("hidden"));
+    });
+
+    // Sidebar collapse
+    const sidebar = document.getElementById("sidebar");
+    const collapseBtn = document.getElementById("collapseSidebarBtn");
+    let isCollapsed = false;
+    collapseBtn.addEventListener("click", () => {
+      isCollapsed = !isCollapsed;
+      sidebar.classList.toggle("w-60", !isCollapsed);
+      sidebar.classList.toggle("w-16", isCollapsed);
+      document.querySelectorAll(".sidebar-label").forEach(el => {
+        el.classList.toggle("hidden", isCollapsed);
+      });
+    });
+
+    // Slide-over Drawer
+    const drawer = document.getElementById("userDrawer");
+    const drawerBackdrop = document.getElementById("userDrawerBackdrop");
+    const drawerTitle = document.getElementById("drawerTitle");
+    const userNameInput = document.getElementById("userNameInput");
+    const userEmailInput = document.getElementById("userEmailInput");
+    const userRoleSelect = document.getElementById("userRoleSelect");
+    const statusToggleBtn = document.getElementById("statusToggleBtn");
+    const statusToggleKnob = document.getElementById("statusToggleKnob");
+    let isStatusActive = true;
+
+    function setToggleState(active) {
+      isStatusActive = active;
+      statusToggleBtn.setAttribute("aria-checked", active ? "true" : "false");
+      statusToggleBtn.classList.toggle("bg-primary-container", active);
+      statusToggleBtn.classList.toggle("bg-outline-variant", !active);
+      statusToggleKnob.classList.toggle("translate-x-4", active);
+      statusToggleKnob.classList.toggle("translate-x-0", !active);
+    }
+
+    statusToggleBtn.addEventListener("click", () => setToggleState(!isStatusActive));
+
+    function openDrawer() {
+      drawerBackdrop.classList.remove("hidden");
+      drawer.classList.remove("translate-x-full");
+    }
+
+    function closeDrawer() {
+      drawerBackdrop.classList.add("hidden");
+      drawer.classList.add("translate-x-full");
+    }
+
+    document.getElementById("openCreateDrawerBtn").addEventListener("click", () => {
+      drawerTitle.textContent = "Create User";
+      userNameInput.value = "";
+      userEmailInput.value = "";
+      userRoleSelect.value = "Student";
+      setToggleState(true);
+      openDrawer();
+    });
+
+    window.openEditDrawer = function(id) {
+      const user = usersData.find(u => u.id === id);
+      if (!user) return;
+      drawerTitle.textContent = "Edit User";
+      userNameInput.value = user.name;
+      userEmailInput.value = user.email;
+      userRoleSelect.value = user.role;
+      setToggleState(user.status === "Active");
+      openDrawer();
+    };
+
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+    document.getElementById("cancelDrawerBtn").addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", closeDrawer);
+
+    document.getElementById("userForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      closeDrawer();
+    });
+
+    // Deactivate Modal
+    const deactivateModal = document.getElementById("deactivateModal");
+    const deactivateTargetName = document.getElementById("deactivateTargetName");
+
+    window.openDeactivateModal = function(id) {
+      const user = usersData.find(u => u.id === id);
+      deactivateTargetName.textContent = user ? user.name : "this account";
+      deactivateModal.classList.remove("hidden");
+      deactivateModal.classList.add("flex");
+    };
+
+    function closeDeactivateModal() {
+      deactivateModal.classList.add("hidden");
+      deactivateModal.classList.remove("flex");
+    }
+
+    document.getElementById("cancelDeactivateBtn").addEventListener("click", closeDeactivateModal);
+    document.getElementById("confirmDeactivateBtn").addEventListener("click", closeDeactivateModal);
+
+    // Filters
+    searchInput.addEventListener("input", renderTable);
+    roleFilter.addEventListener("change", renderTable);
+    statusFilter.addEventListener("change", renderTable);
+
+    // Initial render
+    renderTable();
+  </script>
+</body></html>

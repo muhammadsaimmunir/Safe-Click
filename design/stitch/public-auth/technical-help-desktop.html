@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Technical Requirements &amp; Examination Help — SafeClick</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-container": "#a3faef",
+            "on-primary": "#ffffff",
+            "outline-variant": "#bdc9c6",
+            "surface-container-lowest": "#ffffff",
+            "secondary-fixed-dim": "#bfc6dc",
+            "on-tertiary-fixed-variant": "#005047",
+            "secondary-fixed": "#dbe2f9",
+            "on-error": "#ffffff",
+            "on-secondary-fixed": "#141b2c",
+            "on-secondary-fixed-variant": "#3f4759",
+            "surface-container-high": "#e6e8ea",
+            "primary-container": "#0f766e",
+            "tertiary-fixed": "#62fae3",
+            "on-primary-fixed-variant": "#00504a",
+            "surface-container-highest": "#e0e3e5",
+            "surface-variant": "#e0e3e5",
+            "error": "#ba1a1a",
+            "on-primary-fixed": "#00201d",
+            "on-tertiary": "#ffffff",
+            "outline": "#6e7977",
+            "error-container": "#ffdad6",
+            "inverse-surface": "#2d3133",
+            "on-tertiary-container": "#84ffeb",
+            "primary-fixed": "#9cf2e8",
+            "tertiary-fixed-dim": "#3cddc7",
+            "on-background": "#191c1e",
+            "tertiary-container": "#00776a",
+            "on-secondary": "#ffffff",
+            "inverse-on-surface": "#eff1f3",
+            "on-surface-variant": "#3e4947",
+            "surface-tint": "#006a63",
+            "on-error-container": "#93000a",
+            "primary-fixed-dim": "#80d5cb",
+            "primary": "#005c55",
+            "secondary-container": "#dbe2f9",
+            "secondary": "#565e71",
+            "on-secondary-container": "#5c6477",
+            "background": "#f7f9fb",
+            "surface-container-low": "#f2f4f6",
+            "on-tertiary-fixed": "#00201c",
+            "surface": "#f7f9fb",
+            "surface-container": "#eceef0",
+            "surface-dim": "#d8dadc",
+            "inverse-primary": "#80d5cb",
+            "tertiary": "#005c52",
+            "surface-bright": "#f7f9fb",
+            "on-surface": "#191c1e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Inter"
+            ],
+            "display": [
+              "Inter"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="bg-surface-container-lowest sticky top-0 z-30 shadow-sm">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+<!-- SafeClick Brand Mark -->
+<a class="flex items-center gap-2.5 group" href="#">
+<span class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+<path d="m9.5 11.5 2 2 4-4"></path>
+</svg>
+</span>
+<span class="text-xl font-bold tracking-tight text-on-surface">SafeClick</span>
+</a>
+<!-- Right Navigation Links -->
+<nav class="flex items-center gap-6">
+<a class="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors duration-150" href="#">
+          Back to Home
+        </a>
+<a class="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold rounded-lg bg-primary-container text-on-primary hover:bg-primary transition-colors duration-150 active:scale-95" href="#">
+          Sign In
+        </a>
+</nav>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+<!-- Page Header -->
+<div class="max-w-3xl mb-10 sm:mb-12">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant/50 text-xs font-medium text-primary mb-4">
+<i class="w-3.5 h-3.5" data-lucide="shield-check" stroke-width="1.75"></i>
+<span>System &amp; Examination Guidelines</span>
+</div>
+<h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-on-surface mb-3">
+        Technical Requirements &amp; Examination Help
+      </h1>
+<p class="text-base sm:text-lg text-on-surface-variant leading-relaxed">
+        Verify your browser, network stability, and secure exam mode settings before starting your assessment.
+      </p>
+</div>
+<!-- Structured Bento Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Card 1: Supported Desktop Browsers -->
+<section class="lg:col-span-6 bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-6 sm:p-7 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-4 mb-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant/40 flex items-center justify-center text-primary">
+<i class="w-5 h-5" data-lucide="monitor" stroke-width="1.75"></i>
+</div>
+<div>
+<h2 class="text-lg font-semibold text-on-surface">Supported Desktop Browsers</h2>
+<p class="text-xs text-on-surface-variant">Desktop-first environment required</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-md bg-primary-fixed/40 text-on-primary-fixed-variant text-xs font-medium">
+              Desktop Only
+            </span>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-5">
+            SafeClick is engineered for desktop and laptop computers. Mobile phones and tablets are not recommended for timed examinations due to viewport constraints and OS-level tab switching behavior.
+          </p>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+<div class="p-3.5 rounded-lg bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center gap-2 text-sm font-semibold text-on-surface mb-1">
+<i class="w-4 h-4 text-primary" data-lucide="globe" stroke-width="1.75"></i>
+<span>Google Chrome</span>
+</div>
+<p class="text-xs text-on-surface-variant">Latest 2 versions</p>
+</div>
+<div class="p-3.5 rounded-lg bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center gap-2 text-sm font-semibold text-on-surface mb-1">
+<i class="w-4 h-4 text-primary" data-lucide="compass" stroke-width="1.75"></i>
+<span>Microsoft Edge</span>
+</div>
+<p class="text-xs text-on-surface-variant">Latest 2 versions</p>
+</div>
+<div class="p-3.5 rounded-lg bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center gap-2 text-sm font-semibold text-on-surface mb-1">
+<i class="w-4 h-4 text-primary" data-lucide="flame" stroke-width="1.75"></i>
+<span>Mozilla Firefox</span>
+</div>
+<p class="text-xs text-on-surface-variant">Latest 2 versions</p>
+</div>
+</div>
+</div>
+<div class="flex items-start gap-2.5 pt-4 border-t border-outline-variant/40 text-xs text-on-surface-variant">
+<i class="w-4 h-4 text-primary shrink-0 mt-0.5" data-lucide="info" stroke-width="1.75"></i>
+<span>Ensure JavaScript and cookies are enabled, and disable aggressive ad-blockers or script-blocking extensions during the exam.</span>
+</div>
+</section>
+<!-- Card 2: Connectivity & Autosave Behavior -->
+<section class="lg:col-span-6 bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-6 sm:p-7 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-4 mb-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant/40 flex items-center justify-center text-primary">
+<i class="w-5 h-5" data-lucide="wifi" stroke-width="1.75"></i>
+</div>
+<div>
+<h2 class="text-lg font-semibold text-on-surface">Connectivity &amp; Autosave Behavior</h2>
+<p class="text-xs text-on-surface-variant">Resilient response synchronization</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-md bg-surface-container-low border border-outline-variant/40 text-on-surface-variant text-xs font-medium tabular-nums">
+              Every 15s
+            </span>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-5">
+            Your answers are continuously protected against brief network interruptions. SafeClick automatically saves progress locally and synchronizes with the exam server.
+          </p>
+<div class="space-y-3 mb-5">
+<div class="flex items-start gap-3 p-3.5 rounded-lg bg-surface-container-low border border-outline-variant/40">
+<i class="w-4 h-4 text-primary shrink-0 mt-0.5" data-lucide="cloud-upload" stroke-width="1.75"></i>
+<div>
+<h3 class="text-sm font-semibold text-on-surface">Periodic Autosave</h3>
+<p class="text-xs text-on-surface-variant mt-0.5">Responses are saved automatically every 15 seconds and immediately upon navigating between questions.</p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3.5 rounded-lg bg-surface-container-low border border-outline-variant/40">
+<i class="w-4 h-4 text-primary shrink-0 mt-0.5" data-lucide="refresh-cw" stroke-width="1.75"></i>
+<div>
+<h3 class="text-sm font-semibold text-on-surface">Automatic Reconnection Recovery</h3>
+<p class="text-xs text-on-surface-variant mt-0.5">If your internet drops, a non-intrusive banner appears. Unsaved responses remain buffered and sync automatically once connection is restored.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-start gap-2.5 pt-4 border-t border-outline-variant/40 text-xs text-on-surface-variant">
+<i class="w-4 h-4 text-primary shrink-0 mt-0.5" data-lucide="clock" stroke-width="1.75"></i>
+<span>The exam timer continues running during brief disconnections. Use a stable wired or 5GHz Wi-Fi connection whenever possible.</span>
+</div>
+</section>
+<!-- Card 3: Secure Exam Mode Behavior -->
+<section class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-6 sm:p-7 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-3 mb-5">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant/40 flex items-center justify-center text-primary">
+<i class="w-5 h-5" data-lucide="lock" stroke-width="1.75"></i>
+</div>
+<div>
+<h2 class="text-lg font-semibold text-on-surface">Secure Exam Mode Behavior</h2>
+<p class="text-xs text-on-surface-variant">Integrity &amp; focus enforcement</p>
+</div>
+</div>
+<ul class="space-y-3.5 text-sm text-on-surface-variant mb-6">
+<li class="flex items-start gap-3">
+<i class="w-4 h-4 text-primary shrink-0 mt-0.5" data-lucide="maximize-2" stroke-width="1.75"></i>
+<div>
+<span class="font-medium text-on-surface">User-Triggered Fullscreen:</span>
+<span> Clicking "Start Exam" transitions your browser into fullscreen mode to minimize distractions.</span>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<i class="w-4 h-4 text-primary shrink-0 mt-0.5" data-lucide="alert-triangle" stroke-width="1.75"></i>
+<div>
+<span class="font-medium text-on-surface">10-Second Interruption Overlay:</span>
+<span> Exiting fullscreen or switching tabs triggers a mandatory 10-second countdown overlay and logs the event for your proctor.</span>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<i class="w-4 h-4 text-primary shrink-0 mt-0.5" data-lucide="clipboard-x" stroke-width="1.75"></i>
+<div>
+<span class="font-medium text-on-surface">Clipboard &amp; Context Menu Lock:</span>
+<span> Copy, paste, cut, and right-click context menus are disabled inside the exam canvas.</span>
+</div>
+</li>
+</ul>
+</div>
+<!-- Honest Browser Limitation Note -->
+<div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant/50">
+<div class="flex items-center gap-2 text-xs font-semibold text-on-surface mb-1">
+<i class="w-4 h-4 text-primary" data-lucide="shield-alert" stroke-width="1.75"></i>
+<span>Browser Limitation Note</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+            SafeClick operates within standard web browser security sandboxes. It does not install kernel-level drivers or access files outside the active exam tab.
+          </p>
+</div>
+</section>
+<!-- Card 4: Pre-Exam Readiness Checklist & Troubleshooting Accordion -->
+<section class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-6 sm:p-7 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-4 mb-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant/40 flex items-center justify-center text-primary">
+<i class="w-5 h-5" data-lucide="check-square" stroke-width="1.75"></i>
+</div>
+<div>
+<h2 class="text-lg font-semibold text-on-surface">Pre-Exam Readiness Checklist</h2>
+<p class="text-xs text-on-surface-variant">Complete these steps before launching</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-md bg-surface-container-low border border-outline-variant/40 text-xs font-semibold text-primary tabular-nums" id="checklist-counter">
+              0 / 4 Ready
+            </span>
+</div>
+<!-- Interactive Checklist -->
+<div class="space-y-2.5 mb-7" id="readiness-checklist">
+<label class="flex items-center gap-3 p-3 rounded-lg border border-outline-variant/40 hover:bg-surface-container-low/60 cursor-pointer transition-colors">
+<input class="checklist-item rounded border-outline-variant text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+<span class="text-sm text-on-surface">Close all unnecessary browser tabs, messaging apps, and background downloads.</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg border border-outline-variant/40 hover:bg-surface-container-low/60 cursor-pointer transition-colors">
+<input class="checklist-item rounded border-outline-variant text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+<span class="text-sm text-on-surface">Connect your laptop to a power source and verify battery level is above 50%.</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg border border-outline-variant/40 hover:bg-surface-container-low/60 cursor-pointer transition-colors">
+<input class="checklist-item rounded border-outline-variant text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+<span class="text-sm text-on-surface">Disable OS notifications (Do Not Disturb / Focus Assist) to prevent pop-up interruptions.</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg border border-outline-variant/40 hover:bg-surface-container-low/60 cursor-pointer transition-colors">
+<input class="checklist-item rounded border-outline-variant text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+<span class="text-sm text-on-surface">Confirm you are using the latest version of Chrome, Edge, or Firefox on a desktop device.</span>
+</label>
+</div>
+<!-- Troubleshooting Accordion -->
+<div class="pt-5 border-t border-outline-variant/40">
+<h3 class="text-sm font-semibold text-on-surface mb-3 flex items-center gap-2">
+<i class="w-4 h-4 text-primary" data-lucide="help-circle" stroke-width="1.75"></i>
+<span>Troubleshooting &amp; Common Questions</span>
+</h3>
+<div class="divide-y divide-outline-variant/40 border border-outline-variant/40 rounded-lg overflow-hidden">
+<!-- FAQ 1 -->
+<div class="accordion-item bg-surface-container-lowest">
+<button aria-expanded="false" class="accordion-trigger w-full flex items-center justify-between px-4 py-3 text-left text-sm font-medium text-on-surface hover:bg-surface-container-low/60 transition-colors" type="button">
+<span>What happens if I accidentally press Escape or switch tabs?</span>
+<i class="accordion-icon w-4 h-4 text-on-surface-variant transition-transform duration-200" data-lucide="chevron-down" stroke-width="1.75"></i>
+</button>
+<div class="accordion-content hidden px-4 pb-3.5 text-xs text-on-surface-variant leading-relaxed">
+                  A 10-second interruption overlay will appear and pause your view of the exam. Once the countdown finishes, you can click "Return to Fullscreen" to resume. The event is recorded in your session log.
+                </div>
+</div>
+<!-- FAQ 2 -->
+<div class="accordion-item bg-surface-container-lowest">
+<button aria-expanded="false" class="accordion-trigger w-full flex items-center justify-between px-4 py-3 text-left text-sm font-medium text-on-surface hover:bg-surface-container-low/60 transition-colors" type="button">
+<span>Will I lose my answers if my Wi-Fi disconnects mid-exam?</span>
+<i class="accordion-icon w-4 h-4 text-on-surface-variant transition-transform duration-200" data-lucide="chevron-down" stroke-width="1.75"></i>
+</button>
+<div class="accordion-content hidden px-4 pb-3.5 text-xs text-on-surface-variant leading-relaxed">
+                  No. SafeClick buffers your responses locally in your browser and automatically syncs them with our servers as soon as your connection is restored. Do not close the browser tab while offline.
+                </div>
+</div>
+<!-- FAQ 3 -->
+<div class="accordion-item bg-surface-container-lowest">
+<button aria-expanded="false" class="accordion-trigger w-full flex items-center justify-between px-4 py-3 text-left text-sm font-medium text-on-surface hover:bg-surface-container-low/60 transition-colors" type="button">
+<span>Why is fullscreen mode not activating when I click Start?</span>
+<i class="accordion-icon w-4 h-4 text-on-surface-variant transition-transform duration-200" data-lucide="chevron-down" stroke-width="1.75"></i>
+</button>
+<div class="accordion-content hidden px-4 pb-3.5 text-xs text-on-surface-variant leading-relaxed">
+                  Ensure no browser extension is blocking fullscreen permissions, and make sure you are clicking the "Start Exam" button directly. On macOS, check that your browser is not already in a split-screen Space.
+                </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Minimal Footer -->
+<footer class="bg-surface-container-lowest mt-auto">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+<p class="text-sm text-on-surface-variant">
+        © 2025 SafeClick. All rights reserved.
+      </p>
+<div class="flex items-center gap-6 text-sm">
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-150" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-150" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+<script>
+    // Initialize Lucide icons with 1.75px stroke
+    lucide.createIcons();
+
+    // Interactive Readiness Checklist Counter
+    const checkboxes = document.querySelectorAll('.checklist-item');
+    const counter = document.getElementById('checklist-counter');
+
+    function updateCounter() {
+      const checked = document.querySelectorAll('.checklist-item:checked').length;
+      counter.textContent = `${checked} / ${checkboxes.length} Ready`;
+      if (checked === checkboxes.length) {
+        counter.classList.add('bg-primary-fixed/40', 'text-on-primary-fixed-variant');
+        counter.classList.remove('bg-surface-container-low', 'text-primary');
+      } else {
+        counter.classList.remove('bg-primary-fixed/40', 'text-on-primary-fixed-variant');
+        counter.classList.add('bg-surface-container-low', 'text-primary');
+      }
+    }
+
+    checkboxes.forEach(cb => cb.addEventListener('change', updateCounter));
+
+    // Troubleshooting Accordion
+    const triggers = document.querySelectorAll('.accordion-trigger');
+    triggers.forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+        const content = trigger.nextElementSibling;
+        const icon = trigger.querySelector('.accordion-icon');
+
+        trigger.setAttribute('aria-expanded', !isExpanded);
+        content.classList.toggle('hidden');
+        icon.classList.toggle('rotate-180');
+      });
+    });
+  </script>
+</body></html>

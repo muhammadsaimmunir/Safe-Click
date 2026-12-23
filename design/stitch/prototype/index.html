@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeClick — Clickable UI/UX Prototype Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sc-primary: #0F766E;
+      --sc-primary-hover: #115E59;
+      --sc-navy: #101828;
+      --sc-accent: #2DD4BF;
+      --sc-bg: #F8FAFC;
+      --sc-surface: #FFFFFF;
+      --sc-border: #E2E8F0;
+      --sc-text-secondary: #64748B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--sc-bg);
+      color: var(--sc-navy);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      height: 56px;
+      background: var(--sc-navy);
+      color: #F8FAFC;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      gap: 16px;
+      border-bottom: 1px solid #1E293B;
+      flex-shrink: 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; }
+    .workflow-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab-btn {
+      background: transparent;
+      color: #CBD5E1;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .tab-btn.active {
+      background: var(--sc-primary);
+      border-color: var(--sc-primary);
+      color: #FFFFFF;
+    }
+    .controls { display: flex; align-items: center; gap: 8px; }
+    .btn-sm {
+      background: #1E293B;
+      color: #F8FAFC;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-sm.primary { background: var(--sc-primary); border-color: var(--sc-primary); }
+    .subbar {
+      background: var(--sc-surface);
+      border-bottom: 1px solid var(--sc-border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .steps { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .step-pill {
+      border: 1px solid var(--sc-border);
+      background: var(--sc-bg);
+      color: var(--sc-navy);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .step-pill.active {
+      background: #F0FDFA;
+      border-color: var(--sc-primary);
+      color: var(--sc-primary);
+      font-weight: 600;
+    }
+    .meta { font-size: 12px; color: var(--sc-text-secondary); }
+    .meta code { background: #F1F5F9; padding: 2px 6px; border-radius: 4px; color: var(--sc-navy); }
+    .frame-wrap { flex: 1; padding: 12px; background: #E2E8F0; display: flex; }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 1px solid var(--sc-border);
+      border-radius: 10px;
+      background: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="../../brand/safeclick-icon.svg" alt="SafeClick" width="26" height="26">
+      <span>SafeClick Prototype Hub</span>
+    </div>
+    <nav class="workflow-tabs" aria-label="Prototype Workflows">
+      <button class="tab-btn active" data-flow="public">1. Public &amp; Auth</button>
+      <button class="tab-btn" data-flow="admin">2. Admin Portal</button>
+      <button class="tab-btn" data-flow="teacher">3. Teacher Portal</button>
+      <button class="tab-btn" data-flow="student">4. Student &amp; Exam Room</button>
+    </nav>
+    <div class="controls">
+      <button class="btn-sm" id="prevBtn" type="button">Previous Step</button>
+      <button class="btn-sm primary" id="nextBtn" type="button">Next Step</button>
+      <a class="btn-sm" id="openTabLink" href="#" target="_blank" rel="noopener">Open Full Tab</a>
+    </div>
+  </header>
+
+  <div class="subbar">
+    <div class="steps" id="stepStrip"></div>
+    <div class="meta" id="screenMeta"></div>
+  </div>
+
+  <main class="frame-wrap">
+    <iframe id="previewFrame" title="SafeClick Screen Prototype"></iframe>
+  </main>
+
+  <script>
+    const workflows = {
+      public: [
+        { label: "Landing Page", route: "GET /", role: "Public", src: "../public-auth/landing-desktop.html" },
+        { label: "Technical Help", route: "GET /help/technical-requirements", role: "Public", src: "../public-auth/technical-help-desktop.html" },
+        { label: "Institution Login", route: "GET /login", role: "Guest", src: "../public-auth/login-desktop.html" }
+      ],
+      admin: [
+        { label: "Admin Overview", route: "GET /admin/dashboard", role: "Admin", src: "../admin/overview-desktop.html" },
+        { label: "Users Management", route: "GET /admin/users", role: "Admin", src: "../admin/users-desktop.html" }
+      ],
+      teacher: [
+        { label: "Teacher Overview", route: "GET /teacher/dashboard", role: "Teacher", src: "../teacher/overview-desktop.html" },
+        { label: "Question Bank", route: "GET /teacher/questions", role: "Teacher", src: "../teacher/question-bank-desktop.html" },
+        { label: "Live Attempts & Logs", route: "GET /teacher/attempts", role: "Teacher", src: "../teacher/live-attempts-desktop.html" },
+        { label: "Written Evaluation", route: "GET /teacher/evaluation", role: "Teacher", src: "../teacher/written-evaluation-desktop.html" }
+      ],
+      student: [
+        { label: "Student Overview", route: "GET /student/dashboard", role: "Student", src: "../student/overview-desktop.html" },
+        { label: "Exam Instructions", route: "GET /student/exams/{id}/instructions", role: "Student", src: "../student/instructions-desktop.html" },
+        { label: "Secure Exam Room", route: "GET /attempts/{id}", role: "Student", src: "../student/exam-room-desktop.html" },
+        { label: "10s Interruption Overlay", route: "Client Overlay (FR-13)", role: "Student", src: "../student/fullscreen-interruption-desktop.html" },
+        { label: "Released Results", route: "GET /student/results", role: "Student", src: "../student/results-desktop.html" }
+      ]
+    };
+
+    let currentFlow = "public";
+    let currentIdx = 0;
+
+    const frame = document.getElementById("previewFrame");
+    const stepStrip = document.getElementById("stepStrip");
+    const screenMeta = document.getElementById("screenMeta");
+    const openTabLink = document.getElementById("openTabLink");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function render() {
+      const steps = workflows[currentFlow];
+      const active = steps[currentIdx];
+      frame.src = active.src;
+      openTabLink.href = active.src;
+      screenMeta.innerHTML = `Role: <strong>${active.role}</strong> &bull; Route: <code>${active.route}</code>`;
+
+      stepStrip.innerHTML = "";
+      steps.forEach((s, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "step-pill" + (i === currentIdx ? " active" : "");
+        btn.textContent = `${i + 1}. ${s.label}`;
+        btn.onclick = () => { currentIdx = i; render(); };
+        stepStrip.appendChild(btn);
+      });
+
+      prevBtn.disabled = currentIdx === 0;
+      nextBtn.disabled = currentIdx === steps.length - 1;
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.flow === currentFlow);
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentFlow = btn.dataset.flow;
+        currentIdx = 0;
+        render();
+      });
+    });
+
+    prevBtn.addEventListener("click", () => { if (currentIdx > 0) { currentIdx--; render(); } });
+    nextBtn.addEventListener("click", () => { if (currentIdx < workflows[currentFlow].length - 1) { currentIdx++; render(); } });
+
+    render();
+  </script>
+</body>
+</html>

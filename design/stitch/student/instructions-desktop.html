@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeClick — CS-204 Midterm Examination Instructions</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface-variant": "#3e4947",
+            "on-secondary-container": "#5c6477",
+            "error": "#ba1a1a",
+            "on-error-container": "#93000a",
+            "surface-container-lowest": "#ffffff",
+            "outline-variant": "#bdc9c6",
+            "on-tertiary-fixed": "#00201c",
+            "secondary-fixed": "#dbe2f9",
+            "tertiary": "#005c52",
+            "surface": "#f7f9fb",
+            "tertiary-fixed": "#62fae3",
+            "surface-bright": "#f7f9fb",
+            "on-error": "#ffffff",
+            "primary-container": "#0f766e",
+            "on-secondary-fixed": "#141b2c",
+            "secondary-container": "#dbe2f9",
+            "on-tertiary-fixed-variant": "#005047",
+            "surface-container-highest": "#e0e3e5",
+            "primary": "#005c55",
+            "surface-dim": "#d8dadc",
+            "inverse-on-surface": "#eff1f3",
+            "error-container": "#ffdad6",
+            "on-tertiary": "#ffffff",
+            "on-primary": "#ffffff",
+            "primary-fixed-dim": "#80d5cb",
+            "on-secondary": "#ffffff",
+            "on-tertiary-container": "#84ffeb",
+            "surface-variant": "#e0e3e5",
+            "surface-tint": "#006a63",
+            "on-primary-fixed": "#00201d",
+            "surface-container-low": "#f2f4f6",
+            "surface-container": "#eceef0",
+            "tertiary-fixed-dim": "#3cddc7",
+            "on-primary-container": "#a3faef",
+            "outline": "#6e7977",
+            "tertiary-container": "#00776a",
+            "primary-fixed": "#9cf2e8",
+            "on-secondary-fixed-variant": "#3f4759",
+            "on-primary-fixed-variant": "#00504a",
+            "secondary": "#565e71",
+            "inverse-primary": "#80d5cb",
+            "background": "#f7f9fb",
+            "inverse-surface": "#2d3133",
+            "on-surface": "#191c1e",
+            "secondary-fixed-dim": "#bfc6dc",
+            "surface-container-high": "#e6e8ea",
+            "on-background": "#191c1e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": ["Inter"],
+            "display": ["Inter"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Minimal Top Bar -->
+<header class="bg-surface-container-lowest sticky top-0 z-30 h-16 w-full shadow-[0_1px_2px_0_rgba(16,24,40,0.04)]">
+<div class="max-w-[1440px] mx-auto px-6 h-full flex items-center justify-between">
+<div class="flex items-center gap-6">
+<!-- SafeClick Shield Logo -->
+<a class="flex items-center gap-2.5 group" href="#">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary shadow-sm">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+<path d="m9 12 2 2 4-4"></path>
+</svg>
+</div>
+<span class="text-base font-bold tracking-tight text-on-surface">SafeClick</span>
+</a>
+<span class="h-4 w-px bg-outline-variant/60 hidden sm:inline-block"></span>
+<!-- Back Link -->
+<a class="inline-flex items-center gap-1.5 text-sm font-medium text-on-surface-variant hover:text-primary transition-colors duration-150" href="#">
+<i class="w-4 h-4 stroke-[1.75]" data-lucide="arrow-left"></i>
+<span>Back to My Examinations</span>
+</a>
+</div>
+<!-- Student Identity -->
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-surface-container-high border border-outline-variant/60 flex items-center justify-center text-xs font-semibold text-on-surface-variant">
+          SM
+        </div>
+<span class="text-sm font-medium text-on-surface">Sofia Martinez</span>
+</div>
+</div>
+</header>
+<!-- Main Centered Content Canvas (max-w 880px) -->
+<main class="flex-1 w-full max-w-[880px] mx-auto px-6 py-8 space-y-5">
+<!-- 1. Header Card -->
+<section class="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between gap-4">
+<span class="inline-flex items-center gap-1.5 text-xs font-medium text-primary bg-primary-fixed/40 px-2.5 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+            Examination Instructions
+          </span>
+<span class="text-xs font-medium text-on-surface-variant tabular-nums">Spring Semester</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight text-on-surface mt-1">CS-204 Midterm Examination</h1>
+<p class="text-sm text-on-surface-variant">Instructor: Dr. Elena Rostova</p>
+</div>
+<!-- 4 Metric Pills -->
+<div class="mt-5 pt-5 border-t border-outline-variant/40 flex flex-wrap items-center gap-2.5">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant/50 text-xs font-medium text-on-surface tabular-nums">
+<i class="w-3.5 h-3.5 text-primary stroke-[1.75]" data-lucide="clock"></i>
+<span>Duration: 90 Minutes</span>
+</div>
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant/50 text-xs font-medium text-on-surface tabular-nums">
+<i class="w-3.5 h-3.5 text-primary stroke-[1.75]" data-lucide="award"></i>
+<span>Total Marks: 50</span>
+</div>
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant/50 text-xs font-medium text-on-surface tabular-nums">
+<i class="w-3.5 h-3.5 text-primary stroke-[1.75]" data-lucide="list-checks"></i>
+<span>Questions: 25</span>
+</div>
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant/50 text-xs font-medium text-on-surface tabular-nums">
+<i class="w-3.5 h-3.5 text-primary stroke-[1.75]" data-lucide="rotate-ccw"></i>
+<span>Attempt Limit: 1 Attempt</span>
+</div>
+</div>
+</section>
+<!-- 2. Structured Policy Cards (4 clear cards) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<!-- Card 1: Marking & Negative Marking Rules -->
+<section class="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-5 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2.5 mb-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-low border border-outline-variant/50 flex items-center justify-center text-primary">
+<i class="w-4 h-4 stroke-[1.75]" data-lucide="calculator"></i>
+</div>
+<h2 class="text-sm font-semibold text-on-surface">Marking &amp; Negative Marking Rules</h2>
+</div>
+<ul class="space-y-2.5 text-xs text-on-surface-variant leading-relaxed">
+<li class="flex items-start gap-2">
+<i class="w-3.5 h-3.5 text-primary mt-0.5 shrink-0 stroke-[2]" data-lucide="check"></i>
+<span><strong class="font-medium text-on-surface">Section Breakdown:</strong> 20 Multiple-Choice Questions (MCQ) and 5 Written Response questions.</span>
+</li>
+<li class="flex items-start gap-2">
+<i class="w-3.5 h-3.5 text-error mt-0.5 shrink-0 stroke-[2]" data-lucide="minus-circle"></i>
+<span><strong class="font-medium text-on-surface">Negative Marking:</strong> <span class="tabular-nums font-medium text-error">-0.25</span> mark penalty for each incorrect MCQ answer.</span>
+</li>
+<li class="flex items-start gap-2">
+<i class="w-3.5 h-3.5 text-on-surface-variant mt-0.5 shrink-0 stroke-[2]" data-lucide="circle-dashed"></i>
+<span><strong class="font-medium text-on-surface">Unanswered:</strong> <span class="tabular-nums font-medium text-on-surface">0</span> marks deducted for skipped or unanswered questions.</span>
+</li>
+<li class="flex items-start gap-2">
+<i class="w-3.5 h-3.5 text-primary mt-0.5 shrink-0 stroke-[2]" data-lucide="target"></i>
+<span><strong class="font-medium text-on-surface">Pass Threshold:</strong> Minimum <span class="tabular-nums font-medium text-on-surface">50%</span> (25 / 50 marks) required to pass.</span>
+</li>
+</ul>
+</div>
+</section>
+<!-- Card 2: Browser Compatibility & Technical Requirements -->
+<section class="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-5 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2.5 mb-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-low border border-outline-variant/50 flex items-center justify-center text-primary">
+<i class="w-4 h-4 stroke-[1.75]" data-lucide="laptop"></i>
+</div>
+<h2 class="text-sm font-semibold text-on-surface">Browser Compatibility &amp; Technical Requirements</h2>
+</div>
+<ul class="space-y-2.5 text-xs text-on-surface-variant leading-relaxed">
+<li class="flex items-start gap-2">
+<i class="w-3.5 h-3.5 text-primary mt-0.5 shrink-0 stroke-[2]" data-lucide="globe"></i>
+<span><strong class="font-medium text-on-surface">Supported Browsers:</strong> Latest desktop versions of Google Chrome, Microsoft Edge, or Mozilla Firefox are strongly recommended.</span>
+</li>
+<li class="flex items-start gap-2">
+<i class="w-3.5 h-3.5 text-primary mt-0.5 shrink-0 stroke-[2]" data-lucide="wifi"></i>
+<span><strong class="font-medium text-on-surface">Connectivity:</strong> A stable, uninterrupted broadband internet connection is required throughout the 90-minute session.</span>
+</li>
+<li class="flex items-start gap-2">
+<i class="w-3.5 h-3.5 text-primary mt-0.5 shrink-0 stroke-[2]" data-lucide="monitor"></i>
+<span><strong class="font-medium text-on-surface">Environment:</strong> Close unnecessary background tabs, notifications, and screen-sharing utilities before starting.</span>
+</li>
+</ul>
+</div>
+</section>
+<!-- Card 3: Secure Exam Mode & Honest Monitoring Disclosure -->
+<section class="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-5 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2.5 mb-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-low border border-outline-variant/50 flex items-center justify-center text-primary">
+<i class="w-4 h-4 stroke-[1.75]" data-lucide="shield-check"></i>
+</div>
+<h2 class="text-sm font-semibold text-on-surface">Secure Exam Mode &amp; Honest Monitoring Disclosure</h2>
+</div>
+<ul class="space-y-2.5 text-xs text-on-surface-variant leading-relaxed">
+<li class="flex items-start gap-2">
+<i class="w-3.5 h-3.5 text-primary mt-0.5 shrink-0 stroke-[2]" data-lucide="maximize-2"></i>
+<span><strong class="font-medium text-on-surface">Fullscreen &amp; Input Controls:</strong> Requests fullscreen mode on start and restricts copy, paste, and right-click actions on the exam page.</span>
+</li>
+<li class="flex items-start gap-2">
+<i class="w-3.5 h-3.5 text-primary mt-0.5 shrink-0 stroke-[2]" data-lucide="eye"></i>
+<span><strong class="font-medium text-on-surface">Activity Logging:</strong> Fullscreen exits and tab visibility changes are timestamped and logged for instructor review.</span>
+</li>
+<li class="flex items-start gap-2">
+<i class="w-3.5 h-3.5 text-on-surface-variant mt-0.5 shrink-0 stroke-[2]" data-lucide="info"></i>
+<span><strong class="font-medium text-on-surface">Honest Disclosure:</strong> Browser-level controls cannot block all operating system actions or guarantee complete cheating prevention.</span>
+</li>
+</ul>
+</div>
+</section>
+<!-- Card 4: Interruption & Reconnection Policy -->
+<section class="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-5 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2.5 mb-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-low border border-outline-variant/50 flex items-center justify-center text-primary">
+<i class="w-4 h-4 stroke-[1.75]" data-lucide="refresh-cw"></i>
+</div>
+<h2 class="text-sm font-semibold text-on-surface">Interruption &amp; Reconnection Policy</h2>
+</div>
+<ul class="space-y-2.5 text-xs text-on-surface-variant leading-relaxed">
+<li class="flex items-start gap-2">
+<i class="w-3.5 h-3.5 text-primary mt-0.5 shrink-0 stroke-[2]" data-lucide="lock"></i>
+<span><strong class="font-medium text-on-surface">Fullscreen Exit Lock:</strong> Exiting fullscreen triggers a <span class="tabular-nums font-medium text-on-surface">10-second</span> locked overlay before you can resume the exam.</span>
+</li>
+<li class="flex items-start gap-2">
+<i class="w-3.5 h-3.5 text-primary mt-0.5 shrink-0 stroke-[2]" data-lucide="timer"></i>
+<span><strong class="font-medium text-on-surface">Server Timer:</strong> The official examination countdown runs on the server and continues running during disconnections.</span>
+</li>
+<li class="flex items-start gap-2">
+<i class="w-3.5 h-3.5 text-primary mt-0.5 shrink-0 stroke-[2]" data-lucide="save"></i>
+<span><strong class="font-medium text-on-surface">Autosave Preservation:</strong> All selected and written responses are autosaved continuously and preserved upon reconnection.</span>
+</li>
+</ul>
+</div>
+</section>
+</div>
+<!-- 3. Bottom Readiness Card -->
+<section class="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+<label class="flex items-start gap-3 cursor-pointer select-none group" for="readiness-checkbox">
+<input class="mt-0.5 h-4 w-4 rounded border-outline-variant text-primary-container focus:ring-primary-container focus:ring-offset-0 cursor-pointer" id="readiness-checkbox" type="checkbox"/>
+<span class="text-sm text-on-surface leading-snug group-hover:text-on-surface">
+            I have read the instructions, marking rules, and monitoring notice, and I am ready to enter fullscreen.
+          </span>
+</label>
+<button class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-primary-container text-on-primary hover:bg-primary transition-all duration-150 shrink-0 disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:bg-primary-container focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" disabled="" id="start-exam-btn" type="button">
+<span>Start Exam</span>
+<i class="w-4 h-4 stroke-[2]" data-lucide="arrow-right"></i>
+</button>
+</div>
+</section>
+</main>
+<script>
+    lucide.createIcons();
+
+    const checkbox = document.getElementById('readiness-checkbox');
+    const startBtn = document.getElementById('start-exam-btn');
+
+    checkbox.addEventListener('change', () => {
+      startBtn.disabled = !checkbox.checked;
+    });
+
+    startBtn.addEventListener('click', () => {
+      if (!checkbox.checked) return;
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+    });
+  </script>
+</body></html>

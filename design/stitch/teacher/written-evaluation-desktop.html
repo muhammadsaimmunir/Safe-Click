@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeClick — Written Evaluation</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#6e7977",
+            "secondary-fixed-dim": "#bfc6dc",
+            "surface-container-highest": "#e0e3e5",
+            "primary-fixed-dim": "#80d5cb",
+            "surface-container-lowest": "#ffffff",
+            "primary": "#005c55",
+            "on-primary": "#ffffff",
+            "surface-dim": "#d8dadc",
+            "on-background": "#191c1e",
+            "tertiary-fixed": "#62fae3",
+            "on-primary-fixed": "#00201d",
+            "background": "#f7f9fb",
+            "secondary": "#565e71",
+            "tertiary": "#005c52",
+            "error-container": "#ffdad6",
+            "on-surface": "#191c1e",
+            "tertiary-container": "#00776a",
+            "tertiary-fixed-dim": "#3cddc7",
+            "secondary-fixed": "#dbe2f9",
+            "surface-bright": "#f7f9fb",
+            "on-secondary-container": "#5c6477",
+            "on-primary-fixed-variant": "#00504a",
+            "on-tertiary": "#ffffff",
+            "surface-container-low": "#f2f4f6",
+            "on-tertiary-fixed-variant": "#005047",
+            "surface-container-high": "#e6e8ea",
+            "primary-container": "#0f766e",
+            "primary-fixed": "#9cf2e8",
+            "outline-variant": "#bdc9c6",
+            "inverse-surface": "#2d3133",
+            "on-secondary": "#ffffff",
+            "inverse-primary": "#80d5cb",
+            "on-primary-container": "#a3faef",
+            "error": "#ba1a1a",
+            "on-surface-variant": "#3e4947",
+            "on-secondary-fixed-variant": "#3f4759",
+            "surface": "#f7f9fb",
+            "on-error": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-container": "#eceef0",
+            "surface-variant": "#e0e3e5",
+            "surface-tint": "#006a63",
+            "on-tertiary-container": "#84ffeb",
+            "on-secondary-fixed": "#141b2c",
+            "on-tertiary-fixed": "#00201c",
+            "inverse-on-surface": "#eff1f3",
+            "secondary-container": "#dbe2f9"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": ["Inter"],
+            "display": ["Inter"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="flex h-screen w-full overflow-hidden">
+<!-- Left 240px Teacher Portal Sidebar (SideNavBar) -->
+<aside class="bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline flex flex-col w-[240px] h-screen shrink-0 py-4 px-3">
+<!-- Brand Header -->
+<div class="flex items-center gap-2.5 px-3 pb-5 mb-2 border-b border-outline-variant/50">
+<div class="flex items-center justify-center w-8 h-8 rounded-lg bg-primary-container text-on-primary shrink-0">
+<svg aria-label="SafeClick Logo" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+<path d="m9 12 2 2 4-4"></path>
+</svg>
+</div>
+<div class="flex flex-col">
+<span class="text-lg font-semibold tracking-tight text-on-surface dark:text-inverse-on-surface leading-tight">SafeClick</span>
+<span class="text-xs text-on-surface-variant font-medium">Teacher Portal</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Teacher Portal Navigation" class="flex-1 overflow-y-auto space-y-0.5">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">quiz</span>
+<span>Question Bank</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">upload_file</span>
+<span>Import Questions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span>My Examinations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span>Classes</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">podcasts</span>
+<span>Live Attempts</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm bg-primary-fixed/30 text-primary dark:text-inverse-primary font-semibold transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">edit_note</span>
+<span>Written Evaluation</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>Results &amp; Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">download</span>
+<span>Exports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Right Column -->
+<div class="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
+<!-- Top 60px Topbar (TopNavBar) -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline flex justify-between items-center w-full h-[60px] px-6 shrink-0">
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span>Teacher</span>
+<span class="text-outline-variant">/</span>
+<span>Written Evaluation</span>
+<span class="text-outline-variant">/</span>
+<span class="font-medium text-on-surface">CS-204 Midterm</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-sm font-medium text-on-surface">Dr. Elena Rostova <span class="text-on-surface-variant font-normal">• Teacher</span></span>
+<button aria-label="Dr. Elena Rostova" class="flex items-center justify-center w-8 h-8 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Main Workspace -->
+<main class="flex-1 flex flex-col min-h-0 p-6 gap-5 overflow-hidden">
+<!-- Main Content Header -->
+<div class="flex flex-wrap items-center justify-between gap-4 shrink-0">
+<div class="flex items-center gap-4">
+<h1 class="text-xl font-semibold tracking-tight text-on-surface">Written Evaluation</h1>
+<div class="relative">
+<select class="appearance-none bg-surface-container-lowest border border-outline-variant rounded-lg pl-3 pr-9 py-1.5 text-sm font-medium text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container cursor-pointer" id="exam-selector">
+<option value="cs204">CS-204 Midterm Examination</option>
+<option value="cs301">CS-301 Operating Systems Quiz</option>
+<option value="cs102">CS-102 Data Structures Final</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-size: 18px;">expand_more</span>
+</div>
+</div>
+<!-- Grading Progress Bar -->
+<div class="flex items-center gap-4 bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-2">
+<div class="flex flex-col gap-1 min-w-[240px]">
+<div class="flex items-center justify-between text-xs">
+<span class="font-medium text-on-surface tabular-nums" id="progress-label">14 of 28 written responses graded • 50%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full transition-all duration-300" id="progress-fill" style="width: 50%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Master-Detail Layout -->
+<div class="flex-1 flex gap-5 min-h-0">
+<!-- Left 280px Queue Panel -->
+<section class="w-[280px] shrink-0 bg-surface-container-lowest border border-outline-variant rounded-xl flex flex-col overflow-hidden">
+<div class="px-4 py-3 border-b border-outline-variant flex items-center justify-between shrink-0">
+<h2 class="text-sm font-semibold text-on-surface">Evaluation Queue</h2>
+<label class="inline-flex items-center gap-1.5 text-xs font-medium text-on-surface-variant cursor-pointer select-none">
+<input class="rounded border-outline-variant text-primary-container focus:ring-primary-container w-3.5 h-3.5 cursor-pointer" id="pending-only-toggle" type="checkbox"/>
+<span>Pending Only</span>
+</label>
+</div>
+<div class="flex-1 overflow-y-auto divide-y divide-outline-variant/60" id="queue-list">
+<!-- Populated by JS -->
+</div>
+</section>
+<!-- Right Grading Workspace -->
+<section class="flex-1 bg-surface-container-lowest border border-outline-variant rounded-xl flex flex-col overflow-hidden">
+<div class="flex-1 overflow-y-auto p-6 space-y-5">
+<!-- Question Stem & Max Marks -->
+<div class="flex items-start justify-between gap-4 pb-4 border-b border-outline-variant/60">
+<div class="space-y-1.5">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-surface-container text-on-surface tabular-nums" id="active-question-badge">Q4</span>
+<span class="text-xs font-medium text-on-surface-variant">Written Response</span>
+</div>
+<p class="text-sm font-medium text-on-surface leading-relaxed" id="question-stem">
+                    Explain how a B-Tree maintains balance during insertion and why it is preferred over a standard Binary Search Tree for disk-based database indexing.
+                  </p>
+</div>
+<span class="inline-flex items-center shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-surface-container-low border border-outline-variant text-on-surface tabular-nums">
+                  Max Marks: 10.00
+                </span>
+</div>
+<!-- Collapsible Reference Rubric -->
+<details class="group bg-surface-container-low border border-outline-variant/80 rounded-lg" open="">
+<summary class="flex items-center justify-between px-4 py-2.5 text-xs font-semibold text-on-surface cursor-pointer select-none list-none">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" style="font-size: 16px;">fact_check</span>
+                    Reference Rubric
+                  </span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-150 group-open:rotate-180" style="font-size: 18px;">expand_more</span>
+</summary>
+<div class="px-4 pb-3 pt-1 text-xs text-on-surface-variant border-t border-outline-variant/50">
+                  4 pts: B-Tree node invariant; 3 pts: Disk I/O comparison; 3 pts: Complexity analysis
+                </div>
+</details>
+<!-- Student Written Response Card -->
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<h3 class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
+                    Student Response — <span class="text-on-surface normal-case tracking-normal font-semibold" id="active-student-name">Sofia Martinez</span>
+</h3>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-surface-container text-on-surface-variant" id="active-student-status">Pending</span>
+</div>
+<div class="bg-surface border border-outline-variant/80 rounded-lg p-4 text-sm text-on-surface leading-relaxed space-y-3" id="student-response-body">
+<p>A B-Tree maintains balance during insertion by growing upward from the leaves rather than downward. Every node (except the root) must stay at least half full, and all leaf nodes remain at the exact same depth. When an insertion causes a node to exceed its maximum capacity of keys, the node splits into two nodes around its median key, and that median key is promoted to the parent node. If the parent also overflows, the split propagates upward, potentially creating a new root.</p>
+<p>For disk-based database indexing, a B-Tree is preferred over a standard Binary Search Tree (BST) because disk I/O operations are orders of magnitude slower than in-memory operations. A standard BST has a branching factor of 2, leading to a tall tree where each node visit may require a separate disk read. In contrast, a B-Tree has a high branching factor sized to match disk block/page sizes (e.g., 4KB), storing hundreds of keys per node.</p>
+<p>This high fan-out keeps the tree height logarithmic with a large base (O(log_m N)), meaning even millions of records can be located in 3 to 4 disk seeks, minimizing expensive disk I/O.</p>
+</div>
+</div>
+<!-- Grading Form -->
+<form class="pt-2 space-y-4 border-t border-outline-variant/60" id="grading-form">
+<div class="grid grid-cols-12 gap-5">
+<div class="col-span-4 space-y-1.5">
+<label class="block text-xs font-semibold text-on-surface" for="awarded-marks">Awarded Marks</label>
+<div class="relative flex items-center">
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 text-sm text-on-surface tabular-nums focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" id="awarded-marks" max="10" min="0" placeholder="e.g., 8.5 / 10.00" step="0.25" type="number"/>
+<span class="absolute right-3 text-xs font-medium text-on-surface-variant tabular-nums">/ 10.00</span>
+</div>
+<p class="text-xs text-on-surface-variant" id="marks-validation">Enter a value between 0.00 and 10.00</p>
+</div>
+<div class="col-span-8 space-y-1.5">
+<label class="block text-xs font-semibold text-on-surface" for="teacher-feedback">Teacher Feedback</label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container resize-none" id="teacher-feedback" placeholder="Add constructive evaluation comments for the student..." rows="3"></textarea>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center justify-end gap-3 pt-2">
+<button class="px-4 py-2 rounded-lg text-sm font-medium border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-colors duration-150" id="save-draft-btn" type="button">
+                    Save Draft
+                  </button>
+<button class="px-4 py-2 rounded-lg text-sm font-medium bg-primary-container text-on-primary hover:bg-primary transition-colors duration-150" id="save-next-btn" type="submit">
+                    Save &amp; Next Pending
+                  </button>
+</div>
+</form>
+</div>
+</section>
+</div>
+</main>
+</div>
+</div>
+<script>
+    const submissions = [
+      {
+        id: 1,
+        name: "Sofia Martinez",
+        question: "Q4",
+        status: "Pending",
+        marks: "",
+        feedback: "",
+        stem: "Explain how a B-Tree maintains balance during insertion and why it is preferred over a standard Binary Search Tree for disk-based database indexing.",
+        response: [
+          "A B-Tree maintains balance during insertion by growing upward from the leaves rather than downward. Every node (except the root) must stay at least half full, and all leaf nodes remain at the exact same depth. When an insertion causes a node to exceed its maximum capacity of keys, the node splits into two nodes around its median key, and that median key is promoted to the parent node. If the parent also overflows, the split propagates upward, potentially creating a new root.",
+          "For disk-based database indexing, a B-Tree is preferred over a standard Binary Search Tree (BST) because disk I/O operations are orders of magnitude slower than in-memory operations. A standard BST has a branching factor of 2, leading to a tall tree where each node visit may require a separate disk read. In contrast, a B-Tree has a high branching factor sized to match disk block/page sizes (e.g., 4KB), storing hundreds of keys per node.",
+          "This high fan-out keeps the tree height logarithmic with a large base (O(log_m N)), meaning even millions of records can be located in 3 to 4 disk seeks, minimizing expensive disk I/O."
+        ]
+      },
+      {
+        id: 2,
+        name: "Liam Chen",
+        question: "Q4",
+        status: "Pending",
+        marks: "",
+        feedback: "",
+        stem: "Explain how a B-Tree maintains balance during insertion and why it is preferred over a standard Binary Search Tree for disk-based database indexing.",
+        response: [
+          "In a B-Tree, balance is preserved by splitting full nodes on insertion and pushing the middle key up to the parent. Because all leaves are at the same level, the tree never becomes skewed like an unbalanced BST.",
+          "Disk-based databases use B-Trees because each node corresponds to a disk page. A BST only holds one key per node, which causes far too many disk reads. A B-Tree's high fan-out reduces tree height and disk seeks."
+        ]
+      },
+      {
+        id: 3,
+        name: "Marcus Vance",
+        question: "Q5",
+        status: "Pending",
+        marks: "",
+        feedback: "",
+        stem: "Compare optimistic and pessimistic concurrency control in relational databases, detailing a scenario where each is optimal.",
+        response: [
+          "Pessimistic concurrency control assumes conflicts are likely and acquires locks (shared or exclusive) before reading or modifying data. This prevents conflicting transactions from proceeding simultaneously, which is ideal in high-contention environments like banking ledgers.",
+          "Optimistic concurrency control (OCC) assumes conflicts are rare. Transactions execute without locks and validate at commit time whether another transaction modified the data. OCC is optimal for read-heavy workloads with low contention, such as content management systems."
+        ]
+      },
+      {
+        id: 4,
+        name: "Aisha Patel",
+        question: "Q4",
+        status: "Graded",
+        marks: "9.50",
+        feedback: "Excellent explanation of node splitting, disk block alignment, and O(log_m N) complexity.",
+        stem: "Explain how a B-Tree maintains balance during insertion and why it is preferred over a standard Binary Search Tree for disk-based database indexing.",
+        response: [
+          "A B-Tree enforces balance by ensuring all leaf nodes reside at the same depth. During insertion, if a node overflows, it splits into two and promotes its median key to the parent, propagating upward if necessary.",
+          "Compared to a BST, a B-Tree minimizes disk I/O by packing many keys into a single disk block, achieving a high branching factor and shallow height O(log_m N)."
+        ]
+      },
+      {
+        id: 5,
+        name: "Hannah Kim",
+        question: "Q5",
+        status: "Graded",
+        marks: "8.75",
+        feedback: "Clear distinction between locking overhead and validation-phase aborts.",
+        stem: "Compare optimistic and pessimistic concurrency control in relational databases, detailing a scenario where each is optimal.",
+        response: [
+          "Pessimistic locking blocks concurrent access upfront using 2PL, preventing wasted work under high contention. Optimistic control defers conflict detection to commit time, avoiding lock overhead when conflicts are rare."
+        ]
+      },
+      {
+        id: 6,
+        name: "Noah Lindqvist",
+        question: "Q4",
+        status: "Pending",
+        marks: "",
+        feedback: "",
+        stem: "Explain how a B-Tree maintains balance during insertion and why it is preferred over a standard Binary Search Tree for disk-based database indexing.",
+        response: [
+          "B-Trees stay balanced by splitting nodes when they exceed 2t-1 keys and moving the median up. They are better than BSTs on disk because each node fits a full disk page, reducing the number of disk accesses needed."
+        ]
+      },
+      {
+        id: 7,
+        name: "Priya Nair",
+        question: "Q5",
+        status: "Pending",
+        marks: "",
+        feedback: "",
+        stem: "Compare optimistic and pessimistic concurrency control in relational databases, detailing a scenario where each is optimal.",
+        response: [
+          "Pessimistic concurrency uses locks to prevent conflicts before they happen, best for inventory/ticketing systems. Optimistic concurrency checks for conflicts at commit, best for analytics or read-mostly apps."
+        ]
+      }
+    ];
+
+    let activeId = 1;
+    let pendingOnly = false;
+    let gradedCount = 14;
+    const totalCount = 28;
+
+    const queueListEl = document.getElementById("queue-list");
+    const pendingToggleEl = document.getElementById("pending-only-toggle");
+    const marksInputEl = document.getElementById("awarded-marks");
+    const feedbackInputEl = document.getElementById("teacher-feedback");
+    const marksValidationEl = document.getElementById("marks-validation");
+    const progressLabelEl = document.getElementById("progress-label");
+    const progressFillEl = document.getElementById("progress-fill");
+
+    function renderQueue() {
+      const filtered = pendingOnly ? submissions.filter(s => s.status === "Pending") : submissions;
+      queueListEl.innerHTML = filtered.map(item => {
+        const isActive = item.id === activeId;
+        const isPending = item.status === "Pending";
+        const pillClasses = isPending
+          ? "bg-surface-container text-on-surface-variant border border-outline-variant/60"
+          : "bg-primary-fixed/40 text-primary border border-primary-fixed-dim/60";
+
+        return `
+          <button
+            type="button"
+            onclick="selectSubmission(${item.id})"
+            class="w-full text-left px-4 py-3 flex items-center justify-between gap-2 transition-colors duration-150 ${
+              isActive
+                ? "bg-primary-fixed/20 border-l-2 border-l-primary-container"
+                : "hover:bg-surface-container-low"
+            }"
+          >
+            <div class="min-w-0">
+              <div class="text-sm font-medium text-on-surface truncate">${item.name}</div>
+              <div class="text-xs text-on-surface-variant tabular-nums mt-0.5">${item.question}</div>
+            </div>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium shrink-0 ${pillClasses}">
+              ${item.status}
+            </span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderWorkspace() {
+      const item = submissions.find(s => s.id === activeId);
+      if (!item) return;
+
+      document.getElementById("active-question-badge").textContent = item.question;
+      document.getElementById("question-stem").textContent = item.stem;
+      document.getElementById("active-student-name").textContent = item.name;
+
+      const statusEl = document.getElementById("active-student-status");
+      statusEl.textContent = item.status;
+      statusEl.className = item.status === "Pending"
+        ? "inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-surface-container text-on-surface-variant"
+        : "inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-primary-fixed/40 text-primary";
+
+      document.getElementById("student-response-body").innerHTML = item.response
+        .map(p => `<p>${p}</p>`)
+        .join("");
+
+      marksInputEl.value = item.marks;
+      feedbackInputEl.value = item.feedback;
+      marksValidationEl.textContent = "Enter a value between 0.00 and 10.00";
+      marksValidationEl.className = "text-xs text-on-surface-variant";
+    }
+
+    function selectSubmission(id) {
+      activeId = id;
+      renderQueue();
+      renderWorkspace();
+    }
+
+    function updateProgress() {
+      const pct = Math.round((gradedCount / totalCount) * 100);
+      progressLabelEl.textContent = `${gradedCount} of ${totalCount} written responses graded \u2022 ${pct}%`;
+      progressFillEl.style.width = `${pct}%`;
+    }
+
+    pendingToggleEl.addEventListener("change", (e) => {
+      pendingOnly = e.target.checked;
+      renderQueue();
+    });
+
+    document.getElementById("save-draft-btn").addEventListener("click", () => {
+      const item = submissions.find(s => s.id === activeId);
+      if (!item) return;
+      item.marks = marksInputEl.value;
+      item.feedback = feedbackInputEl.value;
+      marksValidationEl.textContent = "Draft saved locally.";
+      marksValidationEl.className = "text-xs text-primary font-medium";
+    });
+
+    document.getElementById("grading-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = parseFloat(marksInputEl.value);
+      if (isNaN(val) || val < 0 || val > 10) {
+        marksValidationEl.textContent = "Please enter a valid mark between 0.00 and 10.00.";
+        marksValidationEl.className = "text-xs text-error font-medium";
+        marksInputEl.focus();
+        return;
+      }
+
+      const item = submissions.find(s => s.id === activeId);
+      if (item) {
+        if (item.status === "Pending") {
+          gradedCount = Math.min(totalCount, gradedCount + 1);
+          updateProgress();
+        }
+        item.status = "Graded";
+        item.marks = val.toFixed(2);
+        item.feedback = feedbackInputEl.value;
+      }
+
+      const nextPending = submissions.find(s => s.status === "Pending");
+      if (nextPending) {
+        activeId = nextPending.id;
+      }
+      renderQueue();
+      renderWorkspace();
+    });
+
+    renderQueue();
+    renderWorkspace();
+  </script>
+</body></html>

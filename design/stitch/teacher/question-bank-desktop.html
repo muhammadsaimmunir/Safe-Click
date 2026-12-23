@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeClick — Question Bank</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-fixed-variant": "#00504a",
+            "on-primary": "#ffffff",
+            "primary-container": "#0f766e",
+            "on-primary-container": "#a3faef",
+            "surface-bright": "#f7f9fb",
+            "tertiary-fixed-dim": "#3cddc7",
+            "tertiary-fixed": "#62fae3",
+            "inverse-surface": "#2d3133",
+            "surface-container": "#eceef0",
+            "on-tertiary-fixed-variant": "#005047",
+            "surface-container-highest": "#e0e3e5",
+            "surface-container-low": "#f2f4f6",
+            "on-secondary-fixed": "#141b2c",
+            "on-secondary-fixed-variant": "#3f4759",
+            "error": "#ba1a1a",
+            "on-background": "#191c1e",
+            "secondary-container": "#dbe2f9",
+            "on-tertiary": "#ffffff",
+            "surface": "#f7f9fb",
+            "on-surface-variant": "#3e4947",
+            "secondary-fixed-dim": "#bfc6dc",
+            "on-tertiary-fixed": "#00201c",
+            "tertiary-container": "#00776a",
+            "on-primary-fixed": "#00201d",
+            "secondary": "#565e71",
+            "on-secondary-container": "#5c6477",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed-dim": "#80d5cb",
+            "on-error": "#ffffff",
+            "outline": "#6e7977",
+            "surface-dim": "#d8dadc",
+            "surface-container-high": "#e6e8ea",
+            "on-tertiary-container": "#84ffeb",
+            "secondary-fixed": "#dbe2f9",
+            "on-secondary": "#ffffff",
+            "background": "#f7f9fb",
+            "error-container": "#ffdad6",
+            "tertiary": "#005c52",
+            "on-surface": "#191c1e",
+            "surface-tint": "#006a63",
+            "outline-variant": "#bdc9c6",
+            "primary-fixed": "#9cf2e8",
+            "surface-variant": "#e0e3e5",
+            "inverse-on-surface": "#eff1f3",
+            "primary": "#005c55",
+            "on-error-container": "#93000a",
+            "inverse-primary": "#80d5cb"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": ["Inter"],
+            "display": ["Inter"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="flex h-screen w-full overflow-hidden">
+<!-- Left Sidebar (SideNavBar) -->
+<aside class="flex flex-col w-[240px] h-screen shrink-0 py-4 px-3 bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline font-body text-sm text-on-surface dark:text-inverse-on-surface">
+<!-- Brand Header -->
+<div class="flex items-center gap-2.5 px-2.5 pb-5 mb-2 border-b border-outline-variant/60">
+<div class="flex items-center justify-center w-8 h-8 rounded-lg bg-primary-container text-on-primary shrink-0">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+<path d="m9 12 2 2 4-4"></path>
+</svg>
+</div>
+<div class="flex flex-col leading-tight">
+<span class="text-lg font-semibold tracking-tight text-on-surface dark:text-inverse-on-surface">SafeClick</span>
+<span class="text-[11px] font-medium text-on-surface-variant">Teacher Portal</span>
+</div>
+</div>
+<!-- Navigation Items -->
+<nav class="flex-1 space-y-0.5 overflow-y-auto">
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg bg-surface-container-low text-primary dark:text-inverse-primary font-semibold transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">quiz</span>
+<span>Question Bank</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">upload_file</span>
+<span>Import Questions</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span>My Examinations</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span>Classes</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">podcasts</span>
+<span>Live Attempts</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">edit_note</span>
+<span>Written Evaluation</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>Results &amp; Analytics</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">download</span>
+<span>Exports</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Column -->
+<div class="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full h-[60px] px-6 shrink-0 bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline font-body text-sm text-on-surface dark:text-inverse-on-surface">
+<div class="flex items-center gap-2 text-sm">
+<span class="text-on-surface-variant">Teacher</span>
+<span class="text-outline">/</span>
+<span class="font-semibold text-on-surface">Question Bank</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-sm font-medium text-on-surface">Dr. Elena Rostova • Teacher</span>
+<button aria-label="Dr. Elena Rostova" class="flex items-center justify-center w-8 h-8 rounded-full text-on-surface-variant hover:bg-surface-container transition-colors duration-150" type="button">
+<span class="material-symbols-outlined" style="font-size: 22px;">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Workspace Body (Main Area + Right Slide-Over Drawer) -->
+<div class="flex-1 flex min-h-0 overflow-hidden">
+<!-- Main Content Canvas -->
+<main class="flex-1 overflow-y-auto px-6 py-6 space-y-5">
+<!-- Page Header -->
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div>
+<h1 class="text-xl font-semibold tracking-tight text-on-surface">Question Bank</h1>
+<p class="text-sm text-on-surface-variant mt-0.5">Manage, organize, and preview assessment items across your subjects.</p>
+</div>
+<div class="flex items-center gap-2.5">
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-150" type="button">
+<svg class="w-4 h-4 text-on-surface-variant" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+<polyline points="17 8 12 3 7 8"></polyline>
+<line x1="12" x2="12" y1="3" y2="15"></line>
+</svg>
+                Import CSV
+              </button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium bg-primary-container text-on-primary hover:bg-primary transition-colors duration-150" type="button">
+<span>+ Create Question</span>
+</button>
+</div>
+</div>
+<!-- Filter Bar -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-3">
+<div class="flex flex-wrap items-center gap-2.5">
+<!-- Search -->
+<div class="relative flex-1 min-w-[220px]">
+<svg class="w-4 h-4 text-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<circle cx="11" cy="11" r="8"></circle>
+<path d="m21 21-4.3-4.3"></path>
+</svg>
+<input class="w-full pl-9 pr-3 py-1.5 text-sm bg-surface-container-lowest border border-outline-variant rounded-lg text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" placeholder="Search question text or tags..." type="text"/>
+</div>
+<!-- Subject -->
+<select class="text-sm bg-surface-container-lowest border border-outline-variant rounded-lg px-2.5 py-1.5 text-on-surface focus:outline-none focus:border-primary-container">
+<option>All Subjects</option>
+<option>CS-301 Data Structures</option>
+<option>CS-204 Algorithms</option>
+<option>CS-402 Operating Systems</option>
+</select>
+<!-- Domain -->
+<select class="text-sm bg-surface-container-lowest border border-outline-variant rounded-lg px-2.5 py-1.5 text-on-surface focus:outline-none focus:border-primary-container">
+<option>All Domains</option>
+<option>Trees &amp; Graphs</option>
+<option>Dynamic Programming</option>
+<option>Memory Management</option>
+</select>
+<!-- Topic -->
+<select class="text-sm bg-surface-container-lowest border border-outline-variant rounded-lg px-2.5 py-1.5 text-on-surface focus:outline-none focus:border-primary-container">
+<option>All Topics</option>
+<option>Red-Black Trees</option>
+<option>Graph Traversal</option>
+<option>Virtual Memory</option>
+</select>
+<!-- Difficulty -->
+<select class="text-sm bg-surface-container-lowest border border-outline-variant rounded-lg px-2.5 py-1.5 text-on-surface focus:outline-none focus:border-primary-container">
+<option>All Difficulties</option>
+<option>Easy</option>
+<option>Medium</option>
+<option>Hard</option>
+</select>
+<!-- Type -->
+<select class="text-sm bg-surface-container-lowest border border-outline-variant rounded-lg px-2.5 py-1.5 text-on-surface focus:outline-none focus:border-primary-container">
+<option>All Types</option>
+<option>Single MCQ</option>
+<option>Short Answer</option>
+<option>Descriptive</option>
+</select>
+<!-- Status -->
+<select class="text-sm bg-surface-container-lowest border border-outline-variant rounded-lg px-2.5 py-1.5 text-on-surface focus:outline-none focus:border-primary-container">
+<option>Active</option>
+<option>Archived</option>
+</select>
+</div>
+</section>
+<!-- Question Bank Table -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-low/60 text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant">
+<th class="py-2.5 px-4">Question Stem</th>
+<th class="py-2.5 px-3">Topic</th>
+<th class="py-2.5 px-3">Type</th>
+<th class="py-2.5 px-3">Difficulty</th>
+<th class="py-2.5 px-3 text-right">Marks</th>
+<th class="py-2.5 px-3">Version</th>
+<th class="py-2.5 px-3">Status</th>
+<th class="py-2.5 px-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/70 text-sm">
+<!-- Row 1 (Selected/Active Preview) -->
+<tr class="bg-primary-fixed/15 hover:bg-primary-fixed/25 transition-colors">
+<td class="py-3 px-4 max-w-[280px]">
+<p class="font-medium text-on-surface truncate">Which time complexity best describes the worst-case lookup performance of a balanced Red-Black Tree?</p>
+</td>
+<td class="py-3 px-3 text-on-surface-variant whitespace-nowrap">Red-Black Trees</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-secondary-container text-on-secondary-container">Single MCQ</span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-surface-container text-on-surface-variant">Medium</span>
+</td>
+<td class="py-3 px-3 text-right tabular-nums font-medium text-on-surface">2</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="text-xs font-medium text-on-surface-variant tabular-nums">v2</span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium bg-primary-fixed/50 text-on-primary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                        Active
+                      </span>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-md text-primary bg-primary-fixed/40 hover:bg-primary-fixed/70 transition-colors" title="Preview" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+</button>
+<button class="p-1.5 rounded-md text-on-surface-variant hover:bg-surface-container transition-colors" title="Edit" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path></svg>
+</button>
+<button class="p-1.5 rounded-md text-on-surface-variant hover:bg-surface-container transition-colors" title="Archive" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><rect height="5" rx="1" width="20" x="2" y="3"></rect><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"></path><path d="M10 12h4"></path></svg>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-4 max-w-[280px]">
+<p class="font-medium text-on-surface truncate">Explain how Dijkstra's algorithm handles negative edge weights and why Bellman-Ford is preferred in such cases.</p>
+</td>
+<td class="py-3 px-3 text-on-surface-variant whitespace-nowrap">Graph Traversal</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-surface-container text-on-surface-variant">Descriptive</span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-error-container/60 text-on-error-container">Hard</span>
+</td>
+<td class="py-3 px-3 text-right tabular-nums font-medium text-on-surface">10</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="text-xs font-medium text-on-surface-variant tabular-nums">v1</span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium bg-primary-fixed/50 text-on-primary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                        Active
+                      </span>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-md text-on-surface-variant hover:bg-surface-container transition-colors" title="Preview" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+</button>
+<button class="p-1.5 rounded-md text-on-surface-variant hover:bg-surface-container transition-colors" title="Edit" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path></svg>
+</button>
+<button class="p-1.5 rounded-md text-on-surface-variant hover:bg-surface-container transition-colors" title="Archive" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><rect height="5" rx="1" width="20" x="2" y="3"></rect><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"></path><path d="M10 12h4"></path></svg>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-4 max-w-[280px]">
+<p class="font-medium text-on-surface truncate">What is the primary purpose of a Translation Lookaside Buffer (TLB) in virtual memory systems?</p>
+</td>
+<td class="py-3 px-3 text-on-surface-variant whitespace-nowrap">Virtual Memory</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-surface-container-high text-on-surface">Short Answer</span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-tertiary-fixed/50 text-on-tertiary-fixed-variant">Easy</span>
+</td>
+<td class="py-3 px-3 text-right tabular-nums font-medium text-on-surface">3</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="text-xs font-medium text-on-surface-variant tabular-nums">v2</span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium bg-primary-fixed/50 text-on-primary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                        Active
+                      </span>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-md text-on-surface-variant hover:bg-surface-container transition-colors" title="Preview" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+</button>
+<button class="p-1.5 rounded-md text-on-surface-variant hover:bg-surface-container transition-colors" title="Edit" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path></svg>
+</button>
+<button class="p-1.5 rounded-md text-on-surface-variant hover:bg-surface-container transition-colors" title="Archive" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><rect height="5" rx="1" width="20" x="2" y="3"></rect><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"></path><path d="M10 12h4"></path></svg>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-4 max-w-[280px]">
+<p class="font-medium text-on-surface truncate">Which recurrence relation corresponds to the standard recursive Merge Sort algorithm?</p>
+</td>
+<td class="py-3 px-3 text-on-surface-variant whitespace-nowrap">Divide &amp; Conquer</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-secondary-container text-on-secondary-container">Single MCQ</span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-tertiary-fixed/50 text-on-tertiary-fixed-variant">Easy</span>
+</td>
+<td class="py-3 px-3 text-right tabular-nums font-medium text-on-surface">1</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="text-xs font-medium text-on-surface-variant tabular-nums">v1</span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium bg-primary-fixed/50 text-on-primary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                        Active
+                      </span>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-md text-on-surface-variant hover:bg-surface-container transition-colors" title="Preview" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+</button>
+<button class="p-1.5 rounded-md text-on-surface-variant hover:bg-surface-container transition-colors" title="Edit" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path></svg>
+</button>
+<button class="p-1.5 rounded-md text-on-surface-variant hover:bg-surface-container transition-colors" title="Archive" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><rect height="5" rx="1" width="20" x="2" y="3"></rect><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"></path><path d="M10 12h4"></path></svg>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-4 max-w-[280px]">
+<p class="font-medium text-on-surface truncate">State the conditions required for a deadlock to occur in a multi-threaded operating system.</p>
+</td>
+<td class="py-3 px-3 text-on-surface-variant whitespace-nowrap">Concurrency</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-surface-container-high text-on-surface">Short Answer</span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-surface-container text-on-surface-variant">Medium</span>
+</td>
+<td class="py-3 px-3 text-right tabular-nums font-medium text-on-surface">4</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="text-xs font-medium text-on-surface-variant tabular-nums">v1</span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium bg-surface-container text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                        Archived
+                      </span>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-md text-on-surface-variant hover:bg-surface-container transition-colors" title="Preview" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+</button>
+<button class="p-1.5 rounded-md text-on-surface-variant hover:bg-surface-container transition-colors" title="Edit" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path></svg>
+</button>
+<button class="p-1.5 rounded-md text-on-surface-variant hover:bg-surface-container transition-colors" title="Archive" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><rect height="5" rx="1" width="20" x="2" y="3"></rect><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"></path><path d="M10 12h4"></path></svg>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-4 max-w-[280px]">
+<p class="font-medium text-on-surface truncate">Analyze the space-time tradeoff between memoization and bottom-up tabulation in 0/1 Knapsack.</p>
+</td>
+<td class="py-3 px-3 text-on-surface-variant whitespace-nowrap">Dynamic Prog.</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-surface-container text-on-surface-variant">Descriptive</span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-error-container/60 text-on-error-container">Hard</span>
+</td>
+<td class="py-3 px-3 text-right tabular-nums font-medium text-on-surface">8</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="text-xs font-medium text-on-surface-variant tabular-nums">v2</span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium bg-primary-fixed/50 text-on-primary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                        Active
+                      </span>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-md text-on-surface-variant hover:bg-surface-container transition-colors" title="Preview" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+</button>
+<button class="p-1.5 rounded-md text-on-surface-variant hover:bg-surface-container transition-colors" title="Edit" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path></svg>
+</button>
+<button class="p-1.5 rounded-md text-on-surface-variant hover:bg-surface-container transition-colors" title="Archive" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><rect height="5" rx="1" width="20" x="2" y="3"></rect><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"></path><path d="M10 12h4"></path></svg>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="flex items-center justify-between px-4 py-3 border-t border-outline-variant bg-surface-container-lowest text-xs text-on-surface-variant">
+<span class="tabular-nums">Showing 1–6 of 142 questions</span>
+<div class="inline-flex items-center gap-1">
+<button class="px-2.5 py-1 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low transition-colors" type="button">Previous</button>
+<button class="px-2.5 py-1 rounded-md bg-primary-container text-on-primary font-medium tabular-nums" type="button">1</button>
+<button class="px-2.5 py-1 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low tabular-nums transition-colors" type="button">2</button>
+<button class="px-2.5 py-1 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low tabular-nums transition-colors" type="button">3</button>
+<button class="px-2.5 py-1 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors" type="button">Next</button>
+</div>
+</div>
+</section>
+<!-- Subtle Preview Strips (Archive Confirmation Modal & Skeleton/Empty State) -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2">
+<!-- Archive Confirmation Modal Preview Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant">State Preview • Archive Confirmation</span>
+<span class="text-[11px] text-outline">Modal</span>
+</div>
+<div class="border border-outline-variant/80 rounded-lg p-3.5 bg-surface-container-low/40">
+<div class="flex items-start gap-3">
+<div class="p-2 rounded-lg bg-error-container/60 text-on-error-container shrink-0">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><rect height="5" rx="1" width="20" x="2" y="3"></rect><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"></path><path d="M10 12h4"></path></svg>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="text-sm font-semibold text-on-surface">Archive this question?</h3>
+<p class="text-xs text-on-surface-variant mt-0.5">Archived questions are hidden from new exams but preserved in past attempt records.</p>
+<div class="flex items-center justify-end gap-2 mt-3">
+<button class="px-2.5 py-1 rounded-md text-xs font-medium border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low" type="button">Cancel</button>
+<button class="px-2.5 py-1 rounded-md text-xs font-medium bg-error text-on-error hover:opacity-90" type="button">Archive Question</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Skeleton / Empty State Preview Strip -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant">State Preview • Loading &amp; Empty</span>
+<span class="text-[11px] text-outline">Strip</span>
+</div>
+<div class="space-y-2.5">
+<!-- Skeleton Row -->
+<div class="flex items-center gap-3 p-2.5 rounded-lg border border-outline-variant/60 bg-surface-container-low/30">
+<div class="h-3 w-1/2 rounded bg-surface-container-high animate-pulse"></div>
+<div class="h-3 w-16 rounded bg-surface-container-high animate-pulse"></div>
+<div class="h-4 w-12 rounded-full bg-surface-container-high animate-pulse ml-auto"></div>
+</div>
+<!-- Empty State Compact -->
+<div class="flex items-center justify-between p-2.5 rounded-lg border border-dashed border-outline-variant bg-surface-container-low/20">
+<div class="flex items-center gap-2 text-xs text-on-surface-variant">
+<svg class="w-4 h-4 text-outline" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+<span>No questions match the selected filters.</span>
+</div>
+<button class="text-xs font-medium text-primary hover:underline" type="button">Reset filters</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Right Slide-Over 'Question Preview' Drawer (420px) -->
+<aside class="w-[420px] shrink-0 bg-surface-container-lowest border-l border-outline-variant flex flex-col h-full overflow-hidden">
+<!-- Drawer Header -->
+<div class="px-5 py-4 border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-2">
+<h2 class="text-sm font-semibold text-on-surface">Question Preview</h2>
+<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-secondary-container text-on-secondary-container">Single MCQ</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-surface-container text-on-surface-variant">Medium</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium border border-outline-variant text-on-surface-variant tabular-nums">v2</span>
+</div>
+<button aria-label="Close preview" class="p-1 rounded-md text-on-surface-variant hover:bg-surface-container transition-colors" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M18 6 6 18"></path>
+<path d="m6 6 12 12"></path>
+</svg>
+</button>
+</div>
+<!-- Drawer Body -->
+<div class="flex-1 overflow-y-auto p-5 space-y-5">
+<!-- Question Stem -->
+<div>
+<span class="text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant">Question Stem</span>
+<p class="mt-1.5 text-sm font-medium text-on-surface leading-relaxed">
+                Which time complexity best describes the worst-case lookup performance of a balanced Red-Black Tree?
+              </p>
+</div>
+<!-- MCQ Options -->
+<div class="space-y-2">
+<span class="text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant">Options</span>
+<div class="space-y-2 mt-1">
+<!-- Option A -->
+<div class="flex items-center gap-3 p-2.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-sm">
+<span class="w-6 h-6 rounded-md bg-surface-container flex items-center justify-center text-xs font-semibold text-on-surface-variant shrink-0">A</span>
+<span class="text-on-surface">O(1)</span>
+</div>
+<!-- Option B (Correct) -->
+<div class="flex items-center justify-between gap-3 p-2.5 rounded-lg border border-primary-container bg-primary-fixed/25 text-sm">
+<div class="flex items-center gap-3">
+<span class="w-6 h-6 rounded-md bg-primary-container text-on-primary flex items-center justify-center text-xs font-semibold shrink-0">B</span>
+<span class="font-medium text-on-surface">O(log n)</span>
+</div>
+<span class="inline-flex items-center gap-1 text-xs font-semibold text-primary">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    Correct
+                  </span>
+</div>
+<!-- Option C -->
+<div class="flex items-center gap-3 p-2.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-sm">
+<span class="w-6 h-6 rounded-md bg-surface-container flex items-center justify-center text-xs font-semibold text-on-surface-variant shrink-0">C</span>
+<span class="text-on-surface">O(n)</span>
+</div>
+<!-- Option D -->
+<div class="flex items-center gap-3 p-2.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-sm">
+<span class="w-6 h-6 rounded-md bg-surface-container flex items-center justify-center text-xs font-semibold text-on-surface-variant shrink-0">D</span>
+<span class="text-on-surface">O(n log n)</span>
+</div>
+</div>
+</div>
+<!-- Explanation Block -->
+<div class="p-3.5 rounded-lg bg-surface-container-low border border-outline-variant/80">
+<span class="text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant">Explanation</span>
+<p class="mt-1 text-xs text-on-surface-variant leading-relaxed">
+                A Red-Black Tree maintains height balance such that the longest path from the root to a leaf is at most twice the shortest path, guaranteeing O(log n) worst-case lookup, insertion, and deletion.
+              </p>
+</div>
+<!-- Tags & Source Attribution -->
+<div class="space-y-3 pt-1 border-t border-outline-variant/70">
+<div>
+<span class="text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant">Tags</span>
+<div class="flex flex-wrap gap-1.5 mt-1.5">
+<span class="px-2 py-0.5 rounded-md text-xs bg-surface-container text-on-surface-variant">trees</span>
+<span class="px-2 py-0.5 rounded-md text-xs bg-surface-container text-on-surface-variant">complexity</span>
+<span class="px-2 py-0.5 rounded-md text-xs bg-surface-container text-on-surface-variant">midterm-2025</span>
+</div>
+</div>
+<div>
+<span class="text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant">Source Attribution</span>
+<p class="text-xs text-on-surface-variant mt-1">Imported via CSV • CS-301 Fall 2025</p>
+</div>
+</div>
+</div>
+<!-- Drawer Footer -->
+<div class="px-5 py-3 border-t border-outline-variant bg-surface-container-low/40 flex items-center justify-between">
+<span class="text-xs text-on-surface-variant tabular-nums">Marks: <strong class="text-on-surface">2</strong></span>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg text-xs font-medium border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors" type="button">Edit Question</button>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</div>
+</body></html>
